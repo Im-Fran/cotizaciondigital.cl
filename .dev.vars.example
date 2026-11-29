@@ -1,0 +1,2 @@
+# Copia a .dev.vars. Valores locales; nunca se sube este archivo como secretos de deploy.
+# Fase 1: sin secretos. Las claves aparecen en la fase 2 (SSO) y 5 (correo).

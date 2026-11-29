@@ -1,0 +1,75 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "cotizaciondigital",
+  "compatibility_date": "2026-03-12",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "vike:server-entry",
+  "observability": { "enabled": true },
+
+  // Nombres de los secretos, no sus valores. Fuente de `Env` para `wrangler types`.
+  // Se rellenan en la fase 2 (SSO) y 5 (correo): hoy no hay ninguno.
+  "secrets": { "required": [] },
+
+  // Configuración pública por ambiente. `vars` NO se hereda entre bloques `env.*`: se repite entera.
+  // ENVIRONMENT identifica el ambiente en runtime; SSO_ISSUER y EMAIL_DOMAIN salen de PROMPT.md §1/§3/§4.
+  "vars": {
+    "ENVIRONMENT": "local",
+    "SITE_URL": "http://localhost:3000",
+    "SSO_ISSUER": "https://api-dev.franciscosolis.cl/auth",
+    "SSO_CLIENT_ID": "cotizaciondigital",
+    "EMAIL_DOMAIN": "mail-dev.cotizaciondigital.cl",
+  },
+
+  // Ids locales: Miniflare los emula en `.wrangler/state` sin tocar ninguna cuenta real.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cotizaciondigital",
+      "database_id": "cotizaciondigital-local",
+      "migrations_dir": "database/migrations",
+    },
+  ],
+
+  // Los bloques env.* repiten TODO (vars, secrets, bindings): no se heredan y el deploy sale "OK"
+  // con el binding perdido. Los ids reales de D1 los entrega `wrangler d1 create` (ver PROJECT.md).
+  "env": {
+    "dev": {
+      "name": "cotizaciondigital-dev",
+      "secrets": { "required": [] },
+      "vars": {
+        "ENVIRONMENT": "dev",
+        "SITE_URL": "https://dev.cotizaciondigital.cl",
+        "SSO_ISSUER": "https://api-dev.franciscosolis.cl/auth",
+        "SSO_CLIENT_ID": "cotizaciondigital",
+        "EMAIL_DOMAIN": "mail-dev.cotizaciondigital.cl",
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "cotizaciondigital-dev",
+          "database_id": "TODO-wrangler-d1-create-cotizaciondigital-dev",
+          "migrations_dir": "database/migrations",
+        },
+      ],
+    },
+    "prod": {
+      "name": "cotizaciondigital",
+      "secrets": { "required": [] },
+      "vars": {
+        "ENVIRONMENT": "prod",
+        "SITE_URL": "https://cotizaciondigital.cl",
+        "SSO_ISSUER": "https://api.franciscosolis.cl/auth",
+        "SSO_CLIENT_ID": "cotizaciondigital",
+        "EMAIL_DOMAIN": "mail.cotizaciondigital.cl",
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "cotizaciondigital",
+          "database_id": "TODO-wrangler-d1-create-cotizaciondigital",
+          "migrations_dir": "database/migrations",
+        },
+      ],
+    },
+  },
+}
