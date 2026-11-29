@@ -1,0 +1,21 @@
+import { healthHandler } from "./api/health";
+import { dbMiddleware } from "./db-middleware";
+import vike from "@vikejs/hono";
+import { Hono } from "hono";
+import { secureHeaders } from "hono/secure-headers";
+
+function getApp() {
+  const app = new Hono();
+
+  // Cabeceras de seguridad en toda respuesta. Va ANTES de `vike(...)`: en Hono un `app.use` solo
+  // envuelve a los handlers registrados después. La CSP NO va acá: la emite
+  // pages/+headersResponse.ts con el nonce por request (secureHeaders la sobrescribiría).
+  app.use("*", secureHeaders({ xFrameOptions: "DENY" }));
+
+  // Todo se registra dentro de `vike(...)` para que toda respuesta pase por el mismo pipeline.
+  vike(app, [dbMiddleware, healthHandler]);
+
+  return app;
+}
+
+export const app = getApp();
