@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Selección de negocio</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+            background: #fffaf6;
+          }
+          a {
+            color: #c2410c;
+          }
+          .cd-neg:hover {
+            border-color: #ff6a13 !important;
+          }
+          .cd-cta:hover {
+            background: #9a3412 !important;
+          }
+        </style>
+      </helmet>
+      <div
+        style="
+          min-height: 800px;
+          font-family: Manrope, system-ui, sans-serif;
+          color: #1f1611;
+          background: #fffaf6;
+          display: flex;
+          flex-direction: column;
+        "
+      >
+        <header
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 32px;
+            border-bottom: 1px solid #ead9cb;
+            background: #ffffff;
+            flex-wrap: wrap;
+            gap: 12px;
+          "
+        >
+          <img
+            src="/_blob/04eb0db1226204305ba6242c13541f0d"
+            alt="CotizacionDigital"
+            style="height: 28px; width: auto"
+          />
+          <div style="display: flex; align-items: center; gap: 10px">
+            <span style="font-size: 13px; color: #6b5b50">Francisco Solís</span>
+            <span
+              style="
+                width: 36px;
+                height: 36px;
+                border-radius: 999px;
+                background: #1f1611;
+                color: #ffffff;
+                font-size: 13px;
+                font-weight: 700;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+              >FS</span
+            >
+          </div>
+        </header>
+        <main
+          style="
+            flex: 1;
+            width: 100%;
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 56px 24px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+          "
+        >
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <h1
+              style="
+                margin: 0;
+                font-size: 30px;
+                line-height: 36px;
+                font-weight: 700;
+                letter-spacing: -0.015em;
+              "
+            >
+              Hola, Francisco. ¿Con qué negocio trabajas hoy?
+            </h1>
+            <p style="margin: 0; font-size: 15px; line-height: 22px; color: #6b5b50">
+              Cada negocio tiene sus propias cotizaciones, contactos y productos. Puedes cambiar de
+              negocio cuando quieras desde el encabezado.
+            </p>
+          </div>
+          <sc-if value="{{vacio}}" hint-placeholder-val="{{ false }}">
+            <div
+              style="
+                background: #ffffff;
+                border: 1px dashed #a8988c;
+                border-radius: 16px;
+                padding: 48px 32px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 16px;
+                text-align: center;
+              "
+            >
+              <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
+                <rect width="56" height="56" rx="16" fill="#fff1e6" />
+                <path
+                  d="M18 38V22l10-6 10 6v16M24 38v-8h8v8"
+                  fill="none"
+                  stroke="#c2410c"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <h2 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 700">
+                Aún no tienes negocios
+              </h2>
+              <p
+                style="
+                  margin: 0;
+                  max-width: 420px;
+                  font-size: 15px;
+                  line-height: 22px;
+                  color: #6b5b50;
+                "
+              >
+                Crea tu negocio con nombre y RUT para empezar a cotizar. El logo es opcional: si no
+                tienes, te generamos uno.
+              </p>
+              <a
+                href="NuevoNegocio.dc.html"
+                class="cd-cta"
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 8px;
+                  height: 44px;
+                  padding: 0 20px;
+                  border-radius: 10px;
+                  background: #c2410c;
+                  color: #ffffff;
+                  font-size: 15px;
+                  font-weight: 600;
+                  text-decoration: none;
+                "
+                >Crear mi negocio</a
+              >
+            </div>
+          </sc-if>
+          <sc-if value="{{conNegocios}}" hint-placeholder-val="{{ true }}">
+            <div
+              style="
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+                gap: 16px;
+              "
+            >
+              <sc-for list="{{negocios}}" as="n" hint-placeholder-count="2">
+                <a
+                  href="Cotizaciones.dc.html"
+                  class="cd-neg"
+                  style="
+                    background: #ffffff;
+                    border: 1px solid #ead9cb;
+                    border-radius: 16px;
+                    padding: 24px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 16px;
+                    text-decoration: none;
+                    color: #1f1611;
+                    box-shadow:
+                      0 1px 2px rgba(31, 22, 17, 0.06),
+                      0 4px 16px rgba(31, 22, 17, 0.05);
+                  "
+                >
+                  <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
+                    <rect width="56" height="56" rx="16" fill="{{n.c1}}" />
+                    <rect
+                      x="{{n.bx}}"
+                      y="{{n.by}}"
+                      width="30"
+                      height="30"
+                      rx="{{n.br}}"
+                      fill="{{n.c2}}"
+                    />
+                    <text
+                      x="18"
+                      y="38"
+                      font-family="Manrope, sans-serif"
+                      font-size="24"
+                      font-weight="800"
+                      fill="{{n.tinta}}"
+                      text-anchor="middle"
+                    >
+                      {{n.inicial}}
+                    </text>
+                  </svg>
+                  <div style="display: flex; flex-direction: column; gap: 4px">
+                    <span style="font-size: 17px; font-weight: 700">{{n.nombre}}</span>
+                    <span
+                      style="font-size: 13px; color: #6b5b50; font-variant-numeric: tabular-nums"
+                      >RUT {{n.rut}}</span
+                    >
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      font-size: 13px;
+                      color: #6b5b50;
+                      border-top: 1px solid #ead9cb;
+                      padding-top: 12px;
+                    "
+                  >
+                    <span>{{n.detalle}}</span
+                    ><span style="color: #c2410c; font-weight: 600">Entrar →</span>
+                  </div>
+                </a>
+              </sc-for>
+              <a
+                href="NuevoNegocio.dc.html"
+                class="cd-neg"
+                style="
+                  border: 1px dashed #a8988c;
+                  border-radius: 16px;
+                  padding: 24px;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  justify-content: center;
+                  gap: 12px;
+                  text-decoration: none;
+                  color: #c2410c;
+                  min-height: 200px;
+                  box-sizing: border-box;
+                "
+              >
+                <svg
+                  width="40"
+                  height="40"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+                <span style="font-size: 15px; font-weight: 600">Crear otro negocio</span>
+              </a>
+            </div>
+          </sc-if>
+        </main>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"vacio":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":800}}'
+    >
+      class Component extends DCLogic {
+      renderVals() {
+      const vacio = this.props.vacio ?? false;
+      const negocios = [
+        { nombre: 'Panadería Los Aromos', rut: '76.123.456-7', detalle: '12 cotizaciones · 3 pendientes', c1: '#ffe4d1', c2: '#ff6a13', bx: 26, by: 0, br: 15, tinta: '#1f1611' },
+        { nombre: 'Taller Nogal SpA', rut: '77.894.210-3', detalle: '5 cotizaciones · 1 pendiente', c1: '#c2410c', c2: '#ffe4d1', bx: 26, by: 26, br: 8, tinta: '#ffffff' }
+      ].map((n) => ({ ...n, inicial: n.nombre.charAt(0) }));
+      return { vacio, conNegocios: !vacio, negocios };
+      }
+      }
+    </script>
+  </body>
+</html>

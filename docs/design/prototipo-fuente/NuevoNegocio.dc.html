@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Crear negocio</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+            background: #fffaf6;
+          }
+          a {
+            color: #c2410c;
+          }
+          a:hover {
+            color: #9a3412;
+          }
+          input:focus {
+            outline: none;
+            border-color: #c2410c !important;
+            box-shadow: 0 0 0 3px #ffe4d1;
+          }
+          .cd-cta:hover {
+            background: #9a3412 !important;
+          }
+          .cd-sec:hover {
+            background: #fff1e6 !important;
+          }
+        </style>
+      </helmet>
+      <div
+        style="
+          min-height: 900px;
+          font-family: Manrope, system-ui, sans-serif;
+          color: #1f1611;
+          background: #fffaf6;
+        "
+      >
+        <header
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 32px;
+            border-bottom: 1px solid #ead9cb;
+            background: #ffffff;
+            flex-wrap: wrap;
+            gap: 12px;
+          "
+        >
+          <img
+            src="/_blob/04eb0db1226204305ba6242c13541f0d"
+            alt="CotizacionDigital"
+            style="height: 28px; width: auto"
+          />
+          <a
+            href="Negocios.dc.html"
+            style="font-size: 14px; font-weight: 600; text-decoration: none"
+            >← Volver a mis negocios</a
+          >
+        </header>
+        <main
+          style="
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 48px 24px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+          "
+        >
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: #9a3412"
+              >PASO 1 DE 1</span
+            >
+            <h1
+              style="
+                margin: 0;
+                font-size: 30px;
+                line-height: 36px;
+                font-weight: 700;
+                letter-spacing: -0.015em;
+              "
+            >
+              Crea tu negocio
+            </h1>
+            <p style="margin: 0; font-size: 15px; line-height: 22px; color: #6b5b50">
+              Con estos datos armamos el encabezado de tus cotizaciones. Puedes completar dirección,
+              giro y firma después, en Ajustes.
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+            <form
+              style="
+                flex: 999 1 480px;
+                min-width: 0;
+                background: #ffffff;
+                border: 1px solid #ead9cb;
+                border-radius: 16px;
+                padding: 28px;
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+                box-shadow:
+                  0 1px 2px rgba(31, 22, 17, 0.06),
+                  0 4px 16px rgba(31, 22, 17, 0.05);
+              "
+            >
+              <div style="display: grid; gap: 6px">
+                <label for="nn" style="font-size: 13px; font-weight: 600">Nombre del negocio</label>
+                <input
+                  id="nn"
+                  value="{{nombre}}"
+                  onChange="{{setNombre}}"
+                  placeholder="Panadería Los Aromos"
+                  style="
+                    height: 44px;
+                    padding: 0 12px;
+                    border: 1px solid #a8988c;
+                    border-radius: 10px;
+                    font:
+                      400 15px Manrope,
+                      sans-serif;
+                    color: #1f1611;
+                  "
+                />
+                <small style="font-size: 13px; color: #6b5b50"
+                  >Como quieres que lo vean tus clientes.</small
+                >
+              </div>
+              <div style="display: grid; gap: 6px">
+                <label for="nr" style="font-size: 13px; font-weight: 600">RUT</label>
+                <input
+                  id="nr"
+                  value="{{rut}}"
+                  onChange="{{setRut}}"
+                  placeholder="76.123.456-7"
+                  style="
+                    height: 44px;
+                    padding: 0 12px;
+                    border: 1px solid #a8988c;
+                    border-radius: 10px;
+                    font:
+                      400 15px Manrope,
+                      sans-serif;
+                    color: #1f1611;
+                    font-variant-numeric: tabular-nums;
+                  "
+                />
+                <small style="font-size: 13px; color: #6b5b50"
+                  >De la empresa o persona natural que emite. Con puntos y guion.</small
+                >
+              </div>
+              <fieldset style="border: 0; padding: 0; margin: 0; display: grid; gap: 10px">
+                <legend style="font-size: 13px; font-weight: 600; padding: 0; margin-bottom: 10px">
+                  Logo
+                </legend>
+                <div style="display: flex; flex-wrap: wrap; gap: 12px">
+                  <button type="button" onClick="{{usarGenerado}}" style="{{estiloGenerado}}">
+                    <span style="font-weight: 600">Generar uno</span
+                    ><span style="font-size: 13px; color: #6b5b50"
+                      >Abstracto, con los colores de CotizacionDigital</span
+                    >
+                  </button>
+                  <button type="button" onClick="{{usarPropio}}" style="{{estiloPropio}}">
+                    <span style="font-weight: 600">Subir el mío</span
+                    ><span style="font-size: 13px; color: #6b5b50"
+                      >PNG, SVG o JPG, ideal cuadrado</span
+                    >
+                  </button>
+                </div>
+                <sc-if value="{{propio}}" hint-placeholder-val="{{ false }}">
+                  <div
+                    style="
+                      border: 1px dashed #a8988c;
+                      border-radius: 12px;
+                      padding: 24px;
+                      display: flex;
+                      flex-direction: column;
+                      align-items: center;
+                      gap: 6px;
+                      text-align: center;
+                      background: #fffaf6;
+                    "
+                  >
+                    <svg
+                      width="28"
+                      height="28"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#c2410c"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 16V4M7 9l5-5 5 5M5 20h14" />
+                    </svg>
+                    <span style="font-size: 15px; font-weight: 600">Arrastra tu logo aquí</span>
+                    <span style="font-size: 13px; color: #6b5b50"
+                      >o haz clic para elegir un archivo (máx. 2 MB)</span
+                    >
+                  </div>
+                </sc-if>
+              </fieldset>
+              <div
+                style="
+                  display: flex;
+                  justify-content: flex-end;
+                  gap: 8px;
+                  flex-wrap: wrap;
+                  border-top: 1px solid #ead9cb;
+                  padding-top: 20px;
+                "
+              >
+                <a
+                  href="Negocios.dc.html"
+                  class="cd-sec"
+                  style="
+                    display: inline-flex;
+                    align-items: center;
+                    height: 44px;
+                    padding: 0 18px;
+                    border: 1px solid #a8988c;
+                    border-radius: 10px;
+                    color: #1f1611;
+                    font-size: 15px;
+                    font-weight: 600;
+                    text-decoration: none;
+                    background: #ffffff;
+                  "
+                  >Cancelar</a
+                >
+                <a
+                  href="Cotizaciones.dc.html"
+                  class="cd-cta"
+                  style="
+                    display: inline-flex;
+                    align-items: center;
+                    height: 44px;
+                    padding: 0 20px;
+                    border-radius: 10px;
+                    background: #c2410c;
+                    color: #ffffff;
+                    font-size: 15px;
+                    font-weight: 600;
+                    text-decoration: none;
+                  "
+                  >Crear negocio</a
+                >
+              </div>
+            </form>
+            <aside
+              style="
+                flex: 1 1 300px;
+                min-width: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+              "
+            >
+              <span
+                style="font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: #6b5b50"
+                >ASÍ SE VERÁ EN TUS COTIZACIONES</span
+              >
+              <div
+                style="
+                  background: #ffffff;
+                  border: 1px solid #ead9cb;
+                  border-radius: 16px;
+                  padding: 24px;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 20px;
+                  box-shadow:
+                    0 1px 2px rgba(31, 22, 17, 0.06),
+                    0 4px 16px rgba(31, 22, 17, 0.05);
+                "
+              >
+                <div style="display: flex; align-items: center; gap: 14px">
+                  <sc-if value="{{generado}}" hint-placeholder-val="{{ true }}">
+                    <svg
+                      width="64"
+                      height="64"
+                      viewBox="0 0 64 64"
+                      role="img"
+                      aria-label="Logo generado"
+                    >
+                      <rect width="64" height="64" rx="{{logo.r0}}" fill="{{logo.c1}}" />
+                      <rect
+                        x="{{logo.x}}"
+                        y="{{logo.y}}"
+                        width="{{logo.s}}"
+                        height="{{logo.s}}"
+                        rx="{{logo.r1}}"
+                        fill="{{logo.c2}}"
+                      />
+                      <rect
+                        x="{{logo.x2}}"
+                        y="{{logo.y2}}"
+                        width="18"
+                        height="18"
+                        rx="9"
+                        fill="{{logo.c3}}"
+                      />
+                      <text
+                        x="{{logo.tx}}"
+                        y="{{logo.ty}}"
+                        font-family="Manrope, sans-serif"
+                        font-size="26"
+                        font-weight="800"
+                        fill="{{logo.tinta}}"
+                        text-anchor="middle"
+                      >
+                        {{inicial}}
+                      </text>
+                    </svg>
+                  </sc-if>
+                  <sc-if value="{{propio}}" hint-placeholder-val="{{ false }}">
+                    <div
+                      style="
+                        width: 64px;
+                        height: 64px;
+                        border-radius: 16px;
+                        background: #fffaf6;
+                        border: 1px dashed #a8988c;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 11px;
+                        color: #6b5b50;
+                      "
+                    >
+                      Tu logo
+                    </div>
+                  </sc-if>
+                  <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+                    <span style="font-size: 17px; font-weight: 700">{{nombreVista}}</span>
+                    <span
+                      style="font-size: 13px; color: #6b5b50; font-variant-numeric: tabular-nums"
+                      >RUT {{rutVista}}</span
+                    >
+                  </div>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 8px">
+                  <div
+                    style="height: 10px; border-radius: 5px; background: #ead9cb; width: 80%"
+                  ></div>
+                  <div
+                    style="height: 10px; border-radius: 5px; background: #ead9cb; width: 60%"
+                  ></div>
+                  <div
+                    style="height: 10px; border-radius: 5px; background: #ead9cb; width: 70%"
+                  ></div>
+                </div>
+                <sc-if value="{{generado}}" hint-placeholder-val="{{ true }}">
+                  <button
+                    type="button"
+                    onClick="{{regenerar}}"
+                    class="cd-sec"
+                    style="
+                      align-self: flex-start;
+                      display: inline-flex;
+                      align-items: center;
+                      gap: 8px;
+                      height: 36px;
+                      padding: 0 14px;
+                      border: 1px solid #a8988c;
+                      border-radius: 10px;
+                      background: #ffffff;
+                      color: #1f1611;
+                      font:
+                        600 13px Manrope,
+                        sans-serif;
+                      cursor: pointer;
+                    "
+                  >
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" />
+                    </svg>
+                    Generar otra variante
+                  </button>
+                </sc-if>
+              </div>
+              <p style="margin: 0; font-size: 13px; line-height: 18px; color: #6b5b50">
+                El logo generado usa tu RUT como semilla: siempre sale igual para tu negocio, y
+                puedes probar otras variantes.
+              </p>
+            </aside>
+          </div>
+        </main>
+      </div>
+    </x-dc>
+    <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+      class Component extends DCLogic {
+      constructor(props) {
+      super(props);
+      this.state = { nombre: 'Panadería Los Aromos', rut: '76.123.456-7', modo: 'generado', variante: 0 };
+      }
+      renderVals() {
+      const s = this.state;
+      const semilla = (s.rut || s.nombre || 'x') + '#' + s.variante;
+      let h = 0;
+      for (let i = 0; i < semilla.length; i++) h = (h * 31 + semilla.charCodeAt(i)) >>> 0;
+      const paletas = [
+        ['#ffe4d1', '#ff6a13', '#c2410c', '#1f1611'],
+        ['#c2410c', '#ffe4d1', '#ff6a13', '#ffffff'],
+        ['#1f1611', '#ff6a13', '#ffe4d1', '#ffffff'],
+        ['#fff1e6', '#c2410c', '#ff6a13', '#1f1611'],
+        ['#ff6a13', '#1f1611', '#fff1e6', '#1f1611']
+      ];
+      const p = paletas[h % paletas.length];
+      const Q = [[0, 0], [34, 0], [0, 34], [34, 34]];
+      const qb = 1 + ((h >> 3) % 3);
+      const qc = (qb + 1 + ((h >> 4) % 2)) % 4 === 0 ? (qb === 1 ? 2 : 1) : (qb + 1 + ((h >> 4) % 2)) % 4;
+      const qt = [0, 1, 2, 3].find((q) => q !== qb && q !== qc);
+      const radios = [6, 10, 15, 30];
+      const logo = {
+        c1: p[0], c2: p[1], c3: p[2], tinta: p[3],
+        r0: [12, 16, 32][(h >> 5) % 3],
+        s: 30, x: Q[qb][0], y: Q[qb][1], r1: radios[(h >> 7) % radios.length],
+        x2: Q[qc][0] + 6, y2: Q[qc][1] + 6,
+        tx: Q[qt][0] + 15, ty: Q[qt][1] + 24
+      };
+      const nombre = s.nombre;
+      return {
+        nombre, rut: s.rut, logo,
+        inicial: (nombre.trim().charAt(0) || '?').toUpperCase(),
+        nombreVista: nombre.trim() || 'Nombre de tu negocio',
+        rutVista: s.rut.trim() || '00.000.000-0',
+        generado: s.modo === 'generado', propio: s.modo === 'propio',
+        setNombre: (ev) => this.setState({ nombre: ev.target.value }),
+        setRut: (ev) => this.setState({ rut: ev.target.value }),
+        usarGenerado: () => this.setState({ modo: 'generado' }),
+        usarPropio: () => this.setState({ modo: 'propio' }),
+        regenerar: () => this.setState({ variante: s.variante + 1 }),
+        estiloGenerado: this.opcion(s.modo === 'generado'),
+        estiloPropio: this.opcion(s.modo === 'propio')
+      };
+      }
+      opcion(activa) {
+      return 'flex: 1 1 200px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 14px 16px; border-radius: 12px; font: 400 15px Manrope, sans-serif; color: #1f1611; text-align: left; cursor: pointer; background: ' + (activa ? '#fff1e6; border: 2px solid #c2410c;' : '#ffffff; border: 2px solid #ead9cb;');
+      }
+      }
+    </script>
+  </body>
+</html>

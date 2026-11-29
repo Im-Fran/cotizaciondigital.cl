@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Contactos</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+            background: #fffaf6;
+          }
+          a {
+            color: #c2410c;
+          }
+          a:hover {
+            color: #9a3412;
+          }
+          input:focus {
+            outline: none;
+          }
+          .cd-cta:hover {
+            background: #9a3412 !important;
+          }
+          .cd-sec:hover {
+            background: #fff1e6 !important;
+          }
+          .cd-item:hover {
+            background: #fffaf6 !important;
+          }
+        </style>
+      </helmet>
+      <div
+        style="
+          min-height: 860px;
+          font-family: Manrope, system-ui, sans-serif;
+          color: #1f1611;
+          background: #fffaf6;
+        "
+      >
+        <dc-import name="Encabezado" activo="contactos" hint-size="100%,72px"></dc-import>
+        <main
+          style="
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 32px 48px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+          "
+        >
+          <div
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              justify-content: space-between;
+              align-items: flex-end;
+              gap: 16px;
+            "
+          >
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <h1
+                style="
+                  margin: 0;
+                  font-size: 30px;
+                  line-height: 36px;
+                  font-weight: 700;
+                  letter-spacing: -0.015em;
+                "
+              >
+                Contactos
+              </h1>
+              <p style="margin: 0; font-size: 15px; color: #6b5b50">
+                Las personas y empresas a las que les envías cotizaciones.
+              </p>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap">
+              <button
+                type="button"
+                class="cd-sec"
+                style="
+                  height: 44px;
+                  padding: 0 18px;
+                  border: 1px solid #a8988c;
+                  border-radius: 10px;
+                  background: #ffffff;
+                  font:
+                    600 15px Manrope,
+                    sans-serif;
+                  color: #1f1611;
+                  cursor: pointer;
+                "
+              >
+                Importar CSV
+              </button>
+              <button
+                type="button"
+                class="cd-cta"
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 8px;
+                  height: 44px;
+                  padding: 0 20px;
+                  border: 0;
+                  border-radius: 10px;
+                  background: #c2410c;
+                  color: #ffffff;
+                  font:
+                    600 15px Manrope,
+                    sans-serif;
+                  cursor: pointer;
+                "
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 5v14M5 12h14" /></svg
+                >Agregar contacto
+              </button>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+            <section
+              style="
+                flex: 999 1 520px;
+                min-width: 0;
+                background: #ffffff;
+                border: 1px solid #ead9cb;
+                border-radius: 16px;
+                overflow: hidden;
+              "
+            >
+              <div style="padding: 14px 16px; border-bottom: 1px solid #ead9cb">
+                <label
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    height: 40px;
+                    padding: 0 12px;
+                    border: 1px solid #a8988c;
+                    border-radius: 10px;
+                  "
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#6b5b50"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="M20 20l-3.5-3.5" />
+                  </svg>
+                  <span style="position: absolute; left: -9999px">Buscar contacto</span>
+                  <input
+                    value="{{q}}"
+                    onChange="{{buscar}}"
+                    placeholder="Buscar por nombre, RUT o correo"
+                    style="
+                      border: 0;
+                      font:
+                        400 15px Manrope,
+                        sans-serif;
+                      color: #1f1611;
+                      flex: 1;
+                      min-width: 0;
+                      background: transparent;
+                    "
+                  />
+                </label>
+              </div>
+              <ul style="list-style: none; margin: 0; padding: 0">
+                <sc-for list="{{lista}}" as="k" hint-placeholder-count="6">
+                  <li style="border-top: 1px solid #ead9cb">
+                    <button type="button" onClick="{{k.pick}}" class="cd-item" style="{{k.estilo}}">
+                      <span
+                        style="
+                          width: 40px;
+                          height: 40px;
+                          flex: none;
+                          border-radius: 999px;
+                          background: #fff1e6;
+                          color: #9a3412;
+                          font-size: 14px;
+                          font-weight: 700;
+                          display: flex;
+                          align-items: center;
+                          justify-content: center;
+                        "
+                        >{{k.iniciales}}</span
+                      >
+                      <span
+                        style="
+                          flex: 1;
+                          min-width: 0;
+                          display: flex;
+                          flex-direction: column;
+                          gap: 2px;
+                          text-align: left;
+                        "
+                      >
+                        <span style="font-size: 15px; font-weight: 600">{{k.nombre}}</span>
+                        <span style="font-size: 13px; color: #6b5b50"
+                          >{{k.persona}} · {{k.mail}}</span
+                        >
+                      </span>
+                      <span
+                        style="
+                          font-size: 13px;
+                          color: #6b5b50;
+                          font-variant-numeric: tabular-nums;
+                          white-space: nowrap;
+                        "
+                        >{{k.n}} cotiz.</span
+                      >
+                    </button>
+                  </li>
+                </sc-for>
+              </ul>
+            </section>
+            <aside
+              style="
+                flex: 1 1 340px;
+                min-width: 0;
+                background: #ffffff;
+                border: 1px solid #ead9cb;
+                border-radius: 16px;
+                padding: 24px;
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+                box-shadow:
+                  0 1px 2px rgba(31, 22, 17, 0.06),
+                  0 4px 16px rgba(31, 22, 17, 0.05);
+              "
+            >
+              <div style="display: flex; gap: 14px; align-items: center">
+                <span
+                  style="
+                    width: 56px;
+                    height: 56px;
+                    border-radius: 999px;
+                    background: #ff6a13;
+                    color: #1f1611;
+                    font-size: 20px;
+                    font-weight: 800;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                  "
+                  >{{sel.iniciales}}</span
+                >
+                <div style="display: flex; flex-direction: column; gap: 2px">
+                  <h2 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 700">
+                    {{sel.nombre}}
+                  </h2>
+                  <span style="font-size: 13px; color: #6b5b50; font-variant-numeric: tabular-nums"
+                    >RUT {{sel.rut}}</span
+                  >
+                </div>
+              </div>
+              <dl
+                style="
+                  margin: 0;
+                  display: grid;
+                  grid-template-columns: auto 1fr;
+                  gap: 10px 16px;
+                  font-size: 14px;
+                "
+              >
+                <dt style="color: #6b5b50">Contacto</dt>
+                <dd style="margin: 0; font-weight: 600">{{sel.persona}}</dd>
+                <dt style="color: #6b5b50">Correo</dt>
+                <dd style="margin: 0">{{sel.mail}}</dd>
+                <dt style="color: #6b5b50">Teléfono</dt>
+                <dd style="margin: 0; font-variant-numeric: tabular-nums">{{sel.fono}}</dd>
+                <dt style="color: #6b5b50">Dirección</dt>
+                <dd style="margin: 0">{{sel.dir}}</dd>
+                <dt style="color: #6b5b50">Con copia</dt>
+                <dd style="margin: 0">{{sel.cc}}</dd>
+              </dl>
+              <div
+                style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"
+              >
+                <div style="background: #fffaf6; border-radius: 12px; padding: 14px">
+                  <div style="font-size: 13px; color: #6b5b50">Cotizado</div>
+                  <div
+                    style="font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums"
+                  >
+                    {{sel.total}}
+                  </div>
+                </div>
+                <div style="background: #fffaf6; border-radius: 12px; padding: 14px">
+                  <div style="font-size: 13px; color: #6b5b50">Aceptadas</div>
+                  <div
+                    style="font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums"
+                  >
+                    {{sel.aceptadas}}
+                  </div>
+                </div>
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                <a
+                  href="NuevaCotizacion.dc.html"
+                  class="cd-cta"
+                  style="
+                    flex: 1 1 auto;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    height: 44px;
+                    padding: 0 16px;
+                    border-radius: 10px;
+                    background: #c2410c;
+                    color: #ffffff;
+                    font-size: 15px;
+                    font-weight: 600;
+                    text-decoration: none;
+                  "
+                  >Cotizarle</a
+                >
+                <button
+                  type="button"
+                  class="cd-sec"
+                  style="
+                    height: 44px;
+                    padding: 0 16px;
+                    border: 1px solid #a8988c;
+                    border-radius: 10px;
+                    background: #ffffff;
+                    font:
+                      600 15px Manrope,
+                      sans-serif;
+                    color: #1f1611;
+                    cursor: pointer;
+                  "
+                >
+                  Editar
+                </button>
+              </div>
+            </aside>
+          </div>
+        </main>
+      </div>
+    </x-dc>
+    <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+      class Component extends DCLogic {
+      constructor(props) {
+      super(props);
+      this.state = { sel: 'k1', q: '' };
+      }
+      renderVals() {
+      const datos = [
+        { id: 'k1', nombre: 'Constructora Peñalolén', persona: 'Marcela Rojas', mail: 'compras@cpenalolen.cl', rut: '76.554.120-K', fono: '+56 9 8123 4567', dir: 'Av. Grecia 8735, Peñalolén', cc: 'finanzas@cpenalolen.cl', n: 3, total: '$4.165.000', aceptadas: '1 de 3' },
+        { id: 'k2', nombre: 'Hotel Plaza Ñuñoa', persona: 'Andrés Fuentes', mail: 'eventos@hotelplaza.cl', rut: '96.781.330-2', fono: '+56 2 2345 6789', dir: 'Irarrázaval 3450, Ñuñoa', cc: 'Sin copia', n: 4, total: '$6.312.000', aceptadas: '2 de 4' },
+        { id: 'k3', nombre: 'Colegio San Andrés', persona: 'Paula Contreras', mail: 'administracion@csandres.cl', rut: '65.102.448-7', fono: '+56 2 2876 5432', dir: 'Los Jardines 220, La Reina', cc: 'direccion@csandres.cl', n: 2, total: '$1.880.400', aceptadas: '1 de 2' },
+        { id: 'k4', nombre: 'Restaurante El Aromo', persona: 'Jorge Saavedra', mail: 'contacto@elaromo.cl', rut: '77.230.915-1', fono: '+56 9 7654 3210', dir: 'Pedro de Valdivia 1820, Providencia', cc: 'Sin copia', n: 5, total: '$5.950.000', aceptadas: '4 de 5' },
+        { id: 'k5', nombre: 'Municipalidad de Ñuñoa', persona: 'Carolina Vidal', mail: 'adquisiciones@nunoa.cl', rut: '69.070.500-3', fono: '+56 2 2378 1000', dir: 'Av. Irarrázaval 3550, Ñuñoa', cc: 'oficinapartes@nunoa.cl', n: 1, total: '$2.677.500', aceptadas: '1 de 1' },
+        { id: 'k6', nombre: 'Minimarket Don Lucho', persona: 'Luis Herrera', mail: 'donlucho.minimarket@gmail.com', rut: '12.345.678-5', fono: '+56 9 6543 2109', dir: 'Exequiel Fernández 1450, Ñuñoa', cc: 'Sin copia', n: 1, total: '$238.000', aceptadas: '0 de 1' }
+      ].map((k) => ({ ...k, iniciales: k.nombre.split(' ').slice(0, 2).map((w) => w[0]).join('').toUpperCase() }));
+      const q = this.state.q.trim().toLowerCase();
+      const lista = datos.filter((k) => !q || (k.nombre + ' ' + k.rut + ' ' + k.mail + ' ' + k.persona).toLowerCase().includes(q)).map((k) => {
+        const activo = k.id === this.state.sel;
+        return { ...k, pick: () => this.setState({ sel: k.id }),
+          estilo: 'width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px 20px; border: 0; cursor: pointer; font-family: Manrope, sans-serif; color: #1f1611; background: ' + (activo ? '#fff1e6 !important; box-shadow: inset 3px 0 0 #c2410c;' : '#ffffff;') };
+      });
+      const sel = datos.find((k) => k.id === this.state.sel) || datos[0];
+      return { lista, sel, q: this.state.q, buscar: (ev) => this.setState({ q: ev.target.value }) };
+      }
+      }
+    </script>
+  </body>
+</html>

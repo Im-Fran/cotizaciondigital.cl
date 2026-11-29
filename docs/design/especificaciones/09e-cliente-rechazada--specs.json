@@ -1,0 +1,247 @@
+{
+  "pantalla": "",
+  "ancho_base": 1280,
+  "colores": [
+    {
+      "hex": "#000000",
+      "token": null
+    },
+    {
+      "hex": "#fffaf6",
+      "token": "superficie"
+    },
+    {
+      "hex": "#1f1611",
+      "token": "tinta"
+    },
+    {
+      "hex": "#ffffff",
+      "token": "blanco"
+    },
+    {
+      "hex": "#6b5b50",
+      "token": "tinta-suave"
+    },
+    {
+      "hex": "#a8988c",
+      "token": "borde-campo"
+    },
+    {
+      "hex": "#fdecec",
+      "token": "peligro-suave"
+    },
+    {
+      "hex": "#7f1d1d",
+      "token": null
+    },
+    {
+      "hex": "#f5c6c6",
+      "token": null
+    },
+    {
+      "hex": "#ead9cb",
+      "token": "borde"
+    },
+    {
+      "hex": "#9a3412",
+      "token": "naranjo-800"
+    },
+    {
+      "hex": "#ff6a13",
+      "token": "naranjo-500"
+    },
+    {
+      "hex": "#c2410c",
+      "token": "naranjo-700"
+    }
+  ],
+  "elementos": [
+    {
+      "tipo": "Encabezado",
+      "texto": "P",
+      "ancho": 1280,
+      "alto": 73,
+      "x": 0,
+      "y": 0,
+      "padding": null,
+      "radio": null,
+      "fondo": "#ffffff",
+      "borde": "1px #1f1611",
+      "texto_color": "#1f1611",
+      "tipografia": "16/auto · 400",
+      "gap": null,
+      "sombra": null,
+      "n": 1
+    },
+    {
+      "tipo": "Botón / enlace",
+      "texto": "Descargar PDF",
+      "ancho": 157,
+      "alto": 42,
+      "x": 1011,
+      "y": 15,
+      "padding": "0 16 0 16",
+      "radio": 10,
+      "fondo": "#ffffff",
+      "borde": "1px #a8988c",
+      "texto_color": "#1f1611",
+      "tipografia": "14/auto · 600",
+      "gap": "8px",
+      "sombra": null,
+      "n": 2
+    },
+    {
+      "tipo": "Caja",
+      "texto": "Rechazaste esta cotización. Le avisamos ",
+      "ancho": 1056,
+      "alto": 51,
+      "x": 112,
+      "y": 101,
+      "padding": "14 18 14 18",
+      "radio": 10,
+      "fondo": "#fdecec",
+      "borde": "1px #f5c6c6",
+      "texto_color": "#7f1d1d",
+      "tipografia": "15/auto · 400",
+      "gap": "12px",
+      "sombra": null,
+      "n": 3
+    },
+    {
+      "tipo": "Contenedor article",
+      "texto": "Panadería Los Aromos SpA",
+      "ancho": 732,
+      "alto": 948,
+      "x": 112,
+      "y": 172,
+      "padding": "40 40 40 40",
+      "radio": 16,
+      "fondo": "#ffffff",
+      "borde": "1px #ead9cb",
+      "texto_color": "#1f1611",
+      "tipografia": "16/auto · 400",
+      "gap": "28px",
+      "sombra": "#1f1611 6% 0px 2px 8px 0px",
+      "n": 4
+    },
+    {
+      "tipo": "Contenedor section",
+      "texto": "Total a pagar",
+      "ancho": 300,
+      "alto": 229,
+      "x": 868,
+      "y": 172,
+      "padding": "24 24 24 24",
+      "radio": 16,
+      "fondo": "#ffffff",
+      "borde": "1px #ead9cb",
+      "texto_color": "#1f1611",
+      "tipografia": "16/auto · 400",
+      "gap": "16px",
+      "sombra": null,
+      "n": 5
+    },
+    {
+      "tipo": "Caja",
+      "texto": "Para",
+      "ancho": 650,
+      "alto": 148,
+      "x": 153,
+      "y": 321,
+      "padding": "16 20 16 20",
+      "radio": 10,
+      "fondo": "#fffaf6",
+      "borde": null,
+      "texto_color": "#1f1611",
+      "tipografia": "14/20 · 400",
+      "gap": "16px",
+      "sombra": null,
+      "n": 6
+    },
+    {
+      "tipo": "Botón / enlace",
+      "texto": "Cambiar mi respuesta",
+      "ancho": 250,
+      "alto": 44,
+      "x": 893,
+      "y": 332,
+      "padding": "1 6 1 6",
+      "radio": 10,
+      "fondo": "#ffffff",
+      "borde": "1px #a8988c",
+      "texto_color": "#1f1611",
+      "tipografia": "15/auto · 600",
+      "gap": null,
+      "sombra": null,
+      "n": 7
+    },
+    {
+      "tipo": "Contenedor section",
+      "texto": "¿Dudas?",
+      "ancho": 300,
+      "alto": 140,
+      "x": 868,
+      "y": 417,
+      "padding": "20 24 20 24",
+      "radio": 16,
+      "fondo": "#ffffff",
+      "borde": "1px #ead9cb",
+      "texto_color": "#1f1611",
+      "tipografia": "14/20 · 400",
+      "gap": "6px",
+      "sombra": null,
+      "n": 8
+    },
+    {
+      "tipo": "Texto th",
+      "texto": "DESCRIPCIÓN",
+      "ancho": 250,
+      "alto": 34,
+      "x": 153,
+      "y": 497,
+      "padding": "8 0 8 0",
+      "radio": null,
+      "fondo": null,
+      "borde": null,
+      "texto_color": "#6b5b50",
+      "tipografia": "12/auto · 600 · ls 0.04em",
+      "gap": null,
+      "sombra": null,
+      "n": 9
+    },
+    {
+      "tipo": "Texto p",
+      "texto": "Entrega en sus dependencias el día del e",
+      "ancho": 650,
+      "alto": 42,
+      "x": 153,
+      "y": 929,
+      "padding": null,
+      "radio": null,
+      "fondo": null,
+      "borde": null,
+      "texto_color": "#1f1611",
+      "tipografia": "14/21 · 400",
+      "gap": null,
+      "sombra": null,
+      "n": 10
+    },
+    {
+      "tipo": "Contenedor footer",
+      "texto": "Enviada con",
+      "ancho": 1280,
+      "alto": 59,
+      "x": 0,
+      "y": 1168,
+      "padding": null,
+      "radio": null,
+      "fondo": "#ffffff",
+      "borde": "1px #ead9cb",
+      "texto_color": "#1f1611",
+      "tipografia": "16/auto · 400",
+      "gap": null,
+      "sombra": null,
+      "n": 11
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Encabezado de la app</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+          }
+          .cd-tab:hover {
+            background: #fff1e6 !important;
+          }
+        </style>
+      </helmet>
+      <header
+        style="
+          font-family: Manrope, system-ui, sans-serif;
+          color: #1f1611;
+          background: #ffffff;
+          border-bottom: 1px solid #ead9cb;
+          padding: 12px 32px;
+          box-sizing: border-box;
+          min-height: 72px;
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 12px 24px;
+        "
+      >
+        <a
+          href="Cotizaciones.dc.html"
+          aria-label="CotizacionDigital, ir a cotizaciones"
+          style="display: flex"
+          ><img
+            src="/_blob/04eb0db1226204305ba6242c13541f0d"
+            alt="CotizacionDigital"
+            style="height: 28px; width: auto"
+        /></a>
+        <a
+          href="Negocios.dc.html"
+          style="
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 10px 6px 6px;
+            border: 1px solid #ead9cb;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #1f1611;
+          "
+        >
+          <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+            <rect width="28" height="28" rx="8" fill="#ffe4d1" />
+            <rect x="12" y="0" width="16" height="16" rx="8" fill="#ff6a13" />
+            <text
+              x="9"
+              y="20"
+              font-family="Manrope, sans-serif"
+              font-size="13"
+              font-weight="800"
+              fill="#1f1611"
+              text-anchor="middle"
+            >
+              {{inicial}}
+            </text>
+          </svg>
+          <span style="font-size: 14px; font-weight: 600; white-space: nowrap">{{negocio}}</span>
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#6b5b50"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M7 10l5 5 5-5" />
+          </svg>
+        </a>
+        <nav
+          aria-label="Secciones"
+          style="display: flex; flex-wrap: wrap; gap: 4px; flex: 1 1 auto; justify-content: center"
+        >
+          <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+            <a href="{{t.href}}" class="cd-tab" style="{{t.estilo}}">{{t.label}}</a>
+          </sc-for>
+        </nav>
+        <div style="display: flex; align-items: center; gap: 10px">
+          <span style="font-size: 13px; color: #6b5b50; white-space: nowrap">Francisco Solís</span>
+          <span
+            style="
+              width: 36px;
+              height: 36px;
+              border-radius: 999px;
+              background: #1f1611;
+              color: #ffffff;
+              font-size: 13px;
+              font-weight: 700;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            "
+            >FS</span
+          >
+        </div>
+      </header>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"activo":{"editor":"enum","options":["cotizaciones","contactos","productos","ajustes"],"default":"cotizaciones"},"negocio":{"editor":"text","default":"Panadería Los Aromos"},"$preview":{"width":1280,"height":72}}'
+    >
+      class Component extends DCLogic {
+      renderVals() {
+      const activo = this.props.activo ?? 'cotizaciones';
+      const negocio = this.props.negocio ?? 'Panadería Los Aromos';
+      const base = 'padding: 8px 16px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; ';
+      const tabs = [
+        ['cotizaciones', 'Cotizaciones', 'Cotizaciones.dc.html'],
+        ['contactos', 'Contactos', 'Contactos.dc.html'],
+        ['productos', 'Productos', 'Productos.dc.html'],
+        ['ajustes', 'Ajustes', 'Ajustes.dc.html']
+      ].map(([id, label, href]) => ({
+        label, href,
+        estilo: base + (id === activo ? 'background: #fff1e6; color: #9a3412;' : 'background: transparent; color: #6b5b50;')
+      }));
+      return { tabs, negocio, inicial: negocio.charAt(0).toUpperCase() };
+      }
+      }
+    </script>
+  </body>
+</html>

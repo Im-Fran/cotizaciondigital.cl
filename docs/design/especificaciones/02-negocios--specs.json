@@ -1,0 +1,142 @@
+{
+  "pantalla": "",
+  "ancho_base": 1280,
+  "colores": [
+    {
+      "hex": "#000000",
+      "token": null
+    },
+    {
+      "hex": "#fffaf6",
+      "token": "superficie"
+    },
+    {
+      "hex": "#1f1611",
+      "token": "tinta"
+    },
+    {
+      "hex": "#ffffff",
+      "token": "blanco"
+    },
+    {
+      "hex": "#6b5b50",
+      "token": "tinta-suave"
+    },
+    {
+      "hex": "#ead9cb",
+      "token": "borde"
+    },
+    {
+      "hex": "#c2410c",
+      "token": "naranjo-700"
+    },
+    {
+      "hex": "#a8988c",
+      "token": "borde-campo"
+    }
+  ],
+  "elementos": [
+    {
+      "tipo": "Encabezado",
+      "texto": "Francisco Solís",
+      "ancho": 1280,
+      "alto": 77,
+      "x": 0,
+      "y": 0,
+      "padding": "20 32 20 32",
+      "radio": null,
+      "fondo": "#ffffff",
+      "borde": "1px #1f1611",
+      "texto_color": "#1f1611",
+      "tipografia": "16/auto · 400",
+      "gap": "12px",
+      "sombra": null,
+      "n": 1
+    },
+    {
+      "tipo": "Insignia / chip",
+      "texto": "FS",
+      "ancho": 36,
+      "alto": 36,
+      "x": 1212,
+      "y": 20,
+      "padding": null,
+      "radio": 999,
+      "fondo": "#1f1611",
+      "borde": null,
+      "texto_color": "#ffffff",
+      "tipografia": "13/auto · 700",
+      "gap": null,
+      "sombra": null,
+      "n": 2
+    },
+    {
+      "tipo": "Título h1",
+      "texto": "Hola, Francisco. ¿Con qué negocio trabaj",
+      "ancho": 832,
+      "alto": 36,
+      "x": 224,
+      "y": 133,
+      "padding": null,
+      "radio": null,
+      "fondo": null,
+      "borde": null,
+      "texto_color": "#1f1611",
+      "tipografia": "30/36 · 700 · ls -0.02em",
+      "gap": null,
+      "sombra": null,
+      "n": 3
+    },
+    {
+      "tipo": "Texto p",
+      "texto": "Cada negocio tiene sus propias cotizacio",
+      "ancho": 832,
+      "alto": 44,
+      "x": 224,
+      "y": 177,
+      "padding": null,
+      "radio": null,
+      "fondo": null,
+      "borde": null,
+      "texto_color": "#6b5b50",
+      "tipografia": "15/22 · 400",
+      "gap": null,
+      "sombra": null,
+      "n": 4
+    },
+    {
+      "tipo": "Botón / enlace",
+      "texto": "P",
+      "ancho": 267,
+      "alto": 232,
+      "x": 224,
+      "y": 253,
+      "padding": "24 24 24 24",
+      "radio": 16,
+      "fondo": "#ffffff",
+      "borde": "1px #ead9cb",
+      "texto_color": "#1f1611",
+      "tipografia": "16/auto · 400",
+      "gap": "16px",
+      "sombra": "#1f1611 6% 0px 1px 2px 0px, #1f1611 5% 0px 4px 16px 0px",
+      "n": 5
+    },
+    {
+      "tipo": "Botón / enlace",
+      "texto": "Crear otro negocio",
+      "ancho": 267,
+      "alto": 232,
+      "x": 789,
+      "y": 253,
+      "padding": "24 24 24 24",
+      "radio": 16,
+      "fondo": null,
+      "borde": "1px #a8988c",
+      "texto_color": "#c2410c",
+      "tipografia": "16/auto · 400",
+      "gap": "12px",
+      "sombra": null,
+      "n": 6
+    }
+  ]
+}

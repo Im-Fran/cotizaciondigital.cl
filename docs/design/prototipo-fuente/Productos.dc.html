@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Productos</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+            background: #fffaf6;
+          }
+          a {
+            color: #c2410c;
+          }
+          a:hover {
+            color: #9a3412;
+          }
+          .cd-cta:hover {
+            background: #9a3412 !important;
+          }
+          .cd-card:hover {
+            border-color: #ff6a13 !important;
+          }
+        </style>
+      </helmet>
+      <div
+        style="
+          min-height: 860px;
+          font-family: Manrope, system-ui, sans-serif;
+          color: #1f1611;
+          background: #fffaf6;
+        "
+      >
+        <dc-import name="Encabezado" activo="productos" hint-size="100%,72px"></dc-import>
+        <main
+          style="
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 32px 48px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+          "
+        >
+          <div
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              justify-content: space-between;
+              align-items: flex-end;
+              gap: 16px;
+            "
+          >
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <h1
+                style="
+                  margin: 0;
+                  font-size: 30px;
+                  line-height: 36px;
+                  font-weight: 700;
+                  letter-spacing: -0.015em;
+                "
+              >
+                Productos
+              </h1>
+              <p style="margin: 0; font-size: 15px; color: #6b5b50">
+                Tu catálogo. Lo que agregues aquí aparece al armar cada cotización.
+              </p>
+            </div>
+            <button
+              type="button"
+              class="cd-cta"
+              style="
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                height: 44px;
+                padding: 0 20px;
+                border: 0;
+                border-radius: 10px;
+                background: #c2410c;
+                color: #ffffff;
+                font:
+                  600 15px Manrope,
+                  sans-serif;
+                cursor: pointer;
+              "
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M12 5v14M5 12h14" /></svg
+              >Agregar producto
+            </button>
+          </div>
+          <div
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              justify-content: space-between;
+              align-items: center;
+              gap: 12px;
+            "
+          >
+            <div
+              role="group"
+              aria-label="Filtrar por categoría"
+              style="display: flex; flex-wrap: wrap; gap: 6px"
+            >
+              <sc-for list="{{cats}}" as="c" hint-placeholder-count="4">
+                <button
+                  type="button"
+                  onClick="{{c.pick}}"
+                  aria-pressed="{{c.activo}}"
+                  style="{{c.estilo}}"
+                >
+                  {{c.label}}
+                </button>
+              </sc-for>
+            </div>
+            <label
+              style="
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+              "
+            >
+              <input
+                type="checkbox"
+                checked="{{conIva}}"
+                onChange="{{toggleIva}}"
+                style="width: 18px; height: 18px; accent-color: #c2410c"
+              />
+              Mostrar precios con IVA
+            </label>
+          </div>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+              gap: 16px;
+            "
+          >
+            <sc-for list="{{lista}}" as="p" hint-placeholder-count="6">
+              <article
+                class="cd-card"
+                style="
+                  background: #ffffff;
+                  border: 1px solid #ead9cb;
+                  border-radius: 16px;
+                  padding: 20px;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 14px;
+                "
+              >
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: flex-start;
+                    gap: 8px;
+                  "
+                >
+                  <span
+                    style="
+                      width: 44px;
+                      height: 44px;
+                      border-radius: 12px;
+                      background: #fff1e6;
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                    "
+                  >
+                    <svg
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#c2410c"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8" />
+                    </svg>
+                  </span>
+                  <span
+                    style="
+                      font-size: 12px;
+                      font-weight: 600;
+                      letter-spacing: 0.04em;
+                      color: #6b5b50;
+                    "
+                    >{{p.sku}}</span
+                  >
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 2px">
+                  <h2 style="margin: 0; font-size: 17px; line-height: 24px; font-weight: 700">
+                    {{p.nombre}}
+                  </h2>
+                  <span style="font-size: 13px; color: #6b5b50">{{p.cat}} · {{p.unidad}}</span>
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: baseline;
+                    border-top: 1px solid #ead9cb;
+                    padding-top: 12px;
+                  "
+                >
+                  <span style="font-size: 13px; color: #6b5b50">{{etiquetaPrecio}}</span>
+                  <span
+                    style="font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums"
+                    >{{p.precioTxt}}</span
+                  >
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    font-size: 13px;
+                    color: #6b5b50;
+                  "
+                >
+                  <span>Usado en {{p.usos}} cotizaciones</span
+                  ><a href="NuevaCotizacion.dc.html" style="font-weight: 600; text-decoration: none"
+                    >Cotizar</a
+                  >
+                </div>
+              </article>
+            </sc-for>
+          </div>
+        </main>
+      </div>
+    </x-dc>
+    <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+      class Component extends DCLogic {
+      constructor(props) {
+      super(props);
+      this.state = { cat: 'Todos', conIva: false };
+      }
+      renderVals() {
+      const fmt = (n) => '$' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      const datos = [
+        ['PAN-001', 'Marraqueta', 'Panadería', 'Por unidad', 250, 14],
+        ['PAN-002', 'Hallulla', 'Panadería', 'Por unidad', 230, 11],
+        ['PAN-010', 'Pan de masa madre', 'Panadería', 'Hogaza 800 g', 4500, 6],
+        ['PAS-004', 'Torta de mil hojas', 'Pastelería', '30 personas', 38000, 4],
+        ['PAS-007', 'Kuchen de frambuesa', 'Pastelería', '12 porciones', 14500, 3],
+        ['SER-001', 'Despacho a domicilio', 'Servicios', 'Por despacho', 6000, 9]
+      ];
+      const s = this.state;
+      const lista = datos.filter((d) => s.cat === 'Todos' || d[2] === s.cat).map(([sku, nombre, cat, unidad, precio, usos]) => ({
+        sku, nombre, cat, unidad, usos, precioTxt: fmt(s.conIva ? precio * 1.19 : precio)
+      }));
+      const cats = ['Todos', 'Panadería', 'Pastelería', 'Servicios'].map((c) => {
+        const activo = s.cat === c;
+        return { label: c, activo: activo ? 'true' : 'false', pick: () => this.setState({ cat: c }),
+          estilo: 'height: 32px; padding: 0 14px; border-radius: 999px; font: 600 13px Manrope, sans-serif; cursor: pointer; border: 1px solid ' + (activo ? '#1f1611; background: #1f1611; color: #ffffff;' : '#ead9cb; background: #ffffff; color: #1f1611;') };
+      });
+      return { lista, cats, conIva: s.conIva, etiquetaPrecio: s.conIva ? 'Precio con IVA' : 'Precio neto', toggleIva: () => this.setState({ conIva: !s.conIva }) };
+      }
+      }
+    </script>
+  </body>
+</html>

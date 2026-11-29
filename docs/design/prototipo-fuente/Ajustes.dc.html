@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Ajustes</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+            background: #fffaf6;
+          }
+          a {
+            color: #c2410c;
+          }
+          a:hover {
+            color: #9a3412;
+          }
+          input:focus,
+          select:focus,
+          textarea:focus {
+            outline: none;
+            border-color: #c2410c !important;
+            box-shadow: 0 0 0 3px #ffe4d1;
+          }
+          .cd-cta:hover {
+            background: #9a3412 !important;
+          }
+          .cd-sec:hover {
+            background: #fff1e6 !important;
+          }
+          .f {
+            display: grid;
+            gap: 6px;
+          }
+          .f label {
+            font-size: 13px;
+            font-weight: 600;
+          }
+          .f small {
+            font-size: 13px;
+            color: #6b5b50;
+          }
+          .f input,
+          .f select,
+          .f textarea {
+            height: 44px;
+            padding: 0 12px;
+            border: 1px solid #a8988c;
+            border-radius: 10px;
+            font:
+              400 15px Manrope,
+              sans-serif;
+            color: #1f1611;
+            background: #fff;
+            box-sizing: border-box;
+          }
+          .f textarea {
+            height: auto;
+            min-height: 88px;
+            padding: 10px 12px;
+            line-height: 22px;
+          }
+        </style>
+      </helmet>
+      <div
+        style="
+          min-height: 1240px;
+          font-family: Manrope, system-ui, sans-serif;
+          color: #1f1611;
+          background: #fffaf6;
+        "
+      >
+        <dc-import name="Encabezado" activo="ajustes" hint-size="100%,72px"></dc-import>
+        <main
+          style="
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 32px 48px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+          "
+        >
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <h1
+              style="
+                margin: 0;
+                font-size: 30px;
+                line-height: 36px;
+                font-weight: 700;
+                letter-spacing: -0.015em;
+              "
+            >
+              Ajustes
+            </h1>
+            <p style="margin: 0; font-size: 15px; color: #6b5b50">
+              Cómo se ve tu negocio y cómo salen tus cotizaciones.
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+            <nav
+              aria-label="Secciones de ajustes"
+              style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 4px"
+            >
+              <sc-for list="{{secciones}}" as="s" hint-placeholder-count="4">
+                <button
+                  type="button"
+                  onClick="{{s.pick}}"
+                  aria-current="{{s.actual}}"
+                  style="{{s.estilo}}"
+                >
+                  {{s.label}}
+                </button>
+              </sc-for>
+            </nav>
+            <div
+              style="
+                flex: 999 1 640px;
+                min-width: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+              "
+            >
+              <sc-if value="{{verNegocio}}" hint-placeholder-val="{{ true }}">
+                <section
+                  style="
+                    background: #ffffff;
+                    border: 1px solid #ead9cb;
+                    border-radius: 16px;
+                    padding: 28px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 24px;
+                  "
+                >
+                  <h2 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 700">
+                    Negocio
+                  </h2>
+                  <div
+                    style="
+                      display: flex;
+                      flex-wrap: wrap;
+                      align-items: center;
+                      gap: 20px;
+                      padding: 20px;
+                      background: #fffaf6;
+                      border-radius: 12px;
+                    "
+                  >
+                    <svg
+                      width="72"
+                      height="72"
+                      viewBox="0 0 28 28"
+                      role="img"
+                      aria-label="Logo actual"
+                    >
+                      <rect width="28" height="28" rx="8" fill="#ffe4d1" />
+                      <rect x="12" y="0" width="16" height="16" rx="8" fill="#ff6a13" />
+                      <text
+                        x="9"
+                        y="20"
+                        font-family="Manrope, sans-serif"
+                        font-size="13"
+                        font-weight="800"
+                        fill="#1f1611"
+                        text-anchor="middle"
+                      >
+                        P
+                      </text>
+                    </svg>
+                    <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 4px">
+                      <span style="font-size: 15px; font-weight: 600">Logo generado</span
+                      ><span style="font-size: 13px; color: #6b5b50"
+                        >Hecho con tu RUT como semilla. Sube tu logo cuando lo tengas.</span
+                      >
+                    </div>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                      <button
+                        type="button"
+                        class="cd-sec"
+                        style="
+                          height: 40px;
+                          padding: 0 14px;
+                          border: 1px solid #a8988c;
+                          border-radius: 10px;
+                          background: #ffffff;
+                          font:
+                            600 14px Manrope,
+                            sans-serif;
+                          color: #1f1611;
+                          cursor: pointer;
+                        "
+                      >
+                        Otra variante
+                      </button>
+                      <button
+                        type="button"
+                        class="cd-cta"
+                        style="
+                          height: 40px;
+                          padding: 0 14px;
+                          border: 0;
+                          border-radius: 10px;
+                          background: #c2410c;
+                          font:
+                            600 14px Manrope,
+                            sans-serif;
+                          color: #ffffff;
+                          cursor: pointer;
+                        "
+                      >
+                        Subir logo
+                      </button>
+                    </div>
+                  </div>
+                  <div
+                    style="
+                      display: grid;
+                      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                      gap: 16px;
+                    "
+                  >
+                    <div class="f">
+                      <label for="a1">Nombre del negocio</label
+                      ><input id="a1" value="Panadería Los Aromos" />
+                    </div>
+                    <div class="f">
+                      <label for="a2">RUT</label><input id="a2" value="76.123.456-7" />
+                    </div>
+                    <div class="f">
+                      <label for="a3">Razón social</label
+                      ><input id="a3" value="Panificadora Los Aromos SpA" />
+                    </div>
+                    <div class="f">
+                      <label for="a4">Giro</label
+                      ><input id="a4" value="Elaboración de pan y productos de panadería" />
+                    </div>
+                    <div class="f">
+                      <label for="a5">Dirección</label
+                      ><input id="a5" value="Av. Ossa 1240, Ñuñoa" />
+                    </div>
+                    <div class="f">
+                      <label for="a6">Teléfono</label><input id="a6" value="+56 2 2765 4321" />
+                    </div>
+                    <div class="f" style="grid-column: 1 / -1">
+                      <label for="a7">Correo de respuesta</label
+                      ><input id="a7" value="ventas@losaromos.cl" /><small
+                        >Tus clientes responden a este correo cuando les llega una
+                        cotización.</small
+                      >
+                    </div>
+                  </div>
+                </section>
+              </sc-if>
+              <sc-if value="{{verCotizaciones}}" hint-placeholder-val="{{ false }}">
+                <section
+                  style="
+                    background: #ffffff;
+                    border: 1px solid #ead9cb;
+                    border-radius: 16px;
+                    padding: 28px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 24px;
+                  "
+                >
+                  <h2 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 700">
+                    Cotizaciones
+                  </h2>
+                  <div
+                    style="
+                      display: grid;
+                      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                      gap: 16px;
+                    "
+                  >
+                    <div class="f">
+                      <label for="b1">Siguiente folio</label
+                      ><input
+                        id="b1"
+                        value="0048"
+                        style="font-variant-numeric: tabular-nums"
+                      /><small>Los folios son correlativos por negocio.</small>
+                    </div>
+                    <div class="f">
+                      <label for="b2">Validez por defecto</label
+                      ><select id="b2">
+                        <option>7 días</option>
+                        <option selected>15 días</option>
+                        <option>30 días</option>
+                      </select>
+                    </div>
+                    <div class="f">
+                      <label for="b3">Moneda</label
+                      ><select id="b3">
+                        <option selected>Peso chileno (CLP)</option>
+                        <option>UF</option>
+                        <option>Dólar (USD)</option></select
+                      ><small>UF y dólar se convierten con el valor del día.</small>
+                    </div>
+                    <div class="f">
+                      <label for="b4">Impuesto</label
+                      ><select id="b4">
+                        <option selected>IVA 19 % sobre el neto</option>
+                        <option>Precios con IVA incluido</option>
+                        <option>Exento de IVA</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="f">
+                    <label for="b5">Condiciones por defecto</label
+                    ><textarea id="b5">
+Forma de pago: 50 % al aceptar y 50 % contra entrega. Precios sujetos a disponibilidad de stock.</textarea
+                    ><small
+                      >Aparecen al final de cada cotización nueva. Puedes editarlas en cada
+                      una.</small
+                    >
+                  </div>
+                </section>
+              </sc-if>
+              <sc-if value="{{verFirma}}" hint-placeholder-val="{{ false }}">
+                <section
+                  style="
+                    background: #ffffff;
+                    border: 1px solid #ead9cb;
+                    border-radius: 16px;
+                    padding: 28px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 24px;
+                  "
+                >
+                  <div style="display: flex; flex-direction: column; gap: 4px">
+                    <h2 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 700">
+                      Firma
+                    </h2>
+                    <p style="margin: 0; font-size: 15px; color: #6b5b50">
+                      Va al pie de cada cotización, sobre la línea naranja.
+                    </p>
+                  </div>
+                  <div
+                    style="
+                      border: 1px dashed #a8988c;
+                      border-radius: 12px;
+                      background: #fffaf6;
+                      padding: 32px;
+                      display: flex;
+                      flex-direction: column;
+                      align-items: center;
+                      gap: 12px;
+                    "
+                  >
+                    <svg
+                      width="240"
+                      height="76"
+                      viewBox="0 0 140 44"
+                      role="img"
+                      aria-label="Firma actual"
+                    >
+                      <path
+                        d="M6 32c6-18 18-26 20-14s-14 22-6 24 14-30 24-26-2 20 8 20 14-14 22-10 10 8 22 2 18-14 26-12"
+                        fill="none"
+                        stroke="#1f1611"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                    <div
+                      style="width: 260px; height: 4px; border-radius: 2px; background: #ff6a13"
+                    ></div>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center">
+                      <button
+                        type="button"
+                        class="cd-sec"
+                        style="
+                          height: 40px;
+                          padding: 0 14px;
+                          border: 1px solid #a8988c;
+                          border-radius: 10px;
+                          background: #ffffff;
+                          font:
+                            600 14px Manrope,
+                            sans-serif;
+                          color: #1f1611;
+                          cursor: pointer;
+                        "
+                      >
+                        Dibujar de nuevo
+                      </button>
+                      <button
+                        type="button"
+                        class="cd-sec"
+                        style="
+                          height: 40px;
+                          padding: 0 14px;
+                          border: 1px solid #a8988c;
+                          border-radius: 10px;
+                          background: #ffffff;
+                          font:
+                            600 14px Manrope,
+                            sans-serif;
+                          color: #1f1611;
+                          cursor: pointer;
+                        "
+                      >
+                        Subir imagen
+                      </button>
+                    </div>
+                  </div>
+                  <div
+                    style="
+                      display: grid;
+                      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                      gap: 16px;
+                    "
+                  >
+                    <div class="f">
+                      <label for="c1">Nombre bajo la firma</label
+                      ><input id="c1" value="Francisco Solís" />
+                    </div>
+                    <div class="f">
+                      <label for="c2">Cargo</label><input id="c2" value="Administrador" />
+                    </div>
+                  </div>
+                </section>
+              </sc-if>
+              <sc-if value="{{verEquipo}}" hint-placeholder-val="{{ false }}">
+                <section
+                  style="
+                    background: #ffffff;
+                    border: 1px solid #ead9cb;
+                    border-radius: 16px;
+                    padding: 28px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 20px;
+                  "
+                >
+                  <div
+                    style="
+                      display: flex;
+                      flex-wrap: wrap;
+                      justify-content: space-between;
+                      align-items: center;
+                      gap: 12px;
+                    "
+                  >
+                    <h2 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 700">
+                      Equipo
+                    </h2>
+                    <button
+                      type="button"
+                      class="cd-cta"
+                      style="
+                        height: 40px;
+                        padding: 0 16px;
+                        border: 0;
+                        border-radius: 10px;
+                        background: #c2410c;
+                        font:
+                          600 14px Manrope,
+                          sans-serif;
+                        color: #ffffff;
+                        cursor: pointer;
+                      "
+                    >
+                      Invitar persona
+                    </button>
+                  </div>
+                  <ul
+                    style="
+                      list-style: none;
+                      margin: 0;
+                      padding: 0;
+                      display: flex;
+                      flex-direction: column;
+                    "
+                  >
+                    <sc-for list="{{equipo}}" as="m" hint-placeholder-count="3">
+                      <li
+                        style="
+                          display: flex;
+                          flex-wrap: wrap;
+                          align-items: center;
+                          gap: 12px;
+                          padding: 14px 0;
+                          border-top: 1px solid #ead9cb;
+                        "
+                      >
+                        <span
+                          style="
+                            width: 40px;
+                            height: 40px;
+                            border-radius: 999px;
+                            background: #1f1611;
+                            color: #ffffff;
+                            font-size: 13px;
+                            font-weight: 700;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                          "
+                          >{{m.ini}}</span
+                        >
+                        <span style="flex: 1 1 200px; display: flex; flex-direction: column"
+                          ><span style="font-weight: 600">{{m.nombre}}</span
+                          ><span style="font-size: 13px; color: #6b5b50">{{m.mail}}</span></span
+                        >
+                        <span
+                          style="
+                            font-size: 13px;
+                            font-weight: 600;
+                            color: #9a3412;
+                            background: #fff1e6;
+                            padding: 4px 10px;
+                            border-radius: 999px;
+                          "
+                          >{{m.roles}}</span
+                        >
+                      </li>
+                    </sc-for>
+                  </ul>
+                </section>
+              </sc-if>
+              <div style="display: flex; justify-content: flex-end; gap: 8px">
+                <button
+                  type="button"
+                  class="cd-sec"
+                  style="
+                    height: 44px;
+                    padding: 0 18px;
+                    border: 1px solid #a8988c;
+                    border-radius: 10px;
+                    background: #ffffff;
+                    font:
+                      600 15px Manrope,
+                      sans-serif;
+                    color: #1f1611;
+                    cursor: pointer;
+                  "
+                >
+                  Descartar
+                </button>
+                <button
+                  type="button"
+                  class="cd-cta"
+                  style="
+                    height: 44px;
+                    padding: 0 20px;
+                    border: 0;
+                    border-radius: 10px;
+                    background: #c2410c;
+                    font:
+                      600 15px Manrope,
+                      sans-serif;
+                    color: #ffffff;
+                    cursor: pointer;
+                  "
+                >
+                  Guardar cambios
+                </button>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"seccion":{"editor":"enum","options":["negocio","cotizaciones","firma","equipo"],"default":"negocio"},"$preview":{"width":1280,"height":1240}}'
+    >
+      class Component extends DCLogic {
+      constructor(props) {
+      super(props);
+      this.state = { sec: null };
+      }
+      renderVals() {
+      const sec = this.state.sec ?? this.props.seccion ?? 'negocio';
+      const secciones = [['negocio', 'Negocio'], ['cotizaciones', 'Cotizaciones'], ['firma', 'Firma'], ['equipo', 'Equipo']].map(([id, label]) => {
+        const a = id === sec;
+        return { label, actual: a ? 'page' : 'false', pick: () => this.setState({ sec: id }),
+          estilo: 'text-align: left; height: 44px; padding: 0 16px; border: 0; border-radius: 10px; cursor: pointer; font: 600 15px Manrope, sans-serif; ' + (a ? 'background: #fff1e6; color: #9a3412;' : 'background: transparent; color: #6b5b50;') };
+      });
+      const equipo = [
+        { ini: 'FS', nombre: 'Francisco Solís', mail: 'francisco@losaromos.cl', roles: 'Administrador · Emisor' },
+        { ini: 'CM', nombre: 'Camila Muñoz', mail: 'camila@losaromos.cl', roles: 'Emisor' },
+        { ini: 'RP', nombre: 'Rodrigo Pérez', mail: 'contabilidad@losaromos.cl', roles: 'Solo lectura' }
+      ];
+      return { secciones, equipo, verNegocio: sec === 'negocio', verCotizaciones: sec === 'cotizaciones', verFirma: sec === 'firma', verEquipo: sec === 'equipo' };
+      }
+      }
+    </script>
+  </body>
+</html>
