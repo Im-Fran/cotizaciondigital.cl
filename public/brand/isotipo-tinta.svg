@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="CotizacionDigital — isotipo Plumín monocromo"><title>CotizacionDigital — isotipo Plumín monocromo</title>
+  <path d="M14 70 C20 46 34 38 36 52 C38 66 22 80 30 82 C40 84 46 50 56 54 C64 57 54 76 64 76 C72 76 76 62 84 66"
+        fill="none" stroke="#1f1611" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(90 78) rotate(38) scale(0.92)">
+    <path d="M0 0 L-11 -22 C-12.5 -31 -10 -38 -10 -46 L10 -46 C10 -38 12.5 -31 11 -22 Z" fill="#1f1611"/>
+    <path d="M0 -2 L0 -24" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="0" cy="-27" r="3.6" fill="#ffffff"/>
+  </g>
+  <rect x="12" y="92" width="104" height="10" rx="5" fill="#1f1611"/>
+</svg>
