@@ -1,5 +1,10 @@
 # Bitácora
 
+## 2026-12-14 — im-fran/chore/base-fase-1
+**Qué se hizo y por qué.** Se conectó el remoto (`git@github.com:Im-Fran/cotizaciondigital.cl.git`, vacío) y se puso en marcha dev: con wrangler se crearon las D1 `cotizaciondigital-dev` y `cotizaciondigital` en "Fran Account" (se fijó `account_id` porque el login ve dos cuentas), se pegaron sus ids en `wrangler.jsonc` y se declararon los Custom Domains por `routes` en cada `env.*`, de modo que el deploy los crea sin pasos manuales en el dashboard. Se aplicó la migración 0000 en la D1 de dev y se desplegó el Worker `cotizaciondigital-dev`.
+**Qué se verificó.** `https://dev.cotizaciondigital.cl/api/health` responde 200 con `{"data":{"status":"ok","environment":"dev"}}` y cabeceras de seguridad; `/` y `/componentes` responden 200 y llevan la CSP con nonce. No se abrió en navegador la hidratación en dev (sí contra el build local en la fase 1).
+**Qué quedó pendiente.** Producción sin migrar ni desplegar; ramas `dev` y `prod` por crear en el remoto; CI sin correr en GitHub; ver gaps en `PROJECT.md`.
+
 ## 2026-11-29 — dev (sin commits todavía)
 **Qué se hizo y por qué.** Fase 1 (base) de `docs/PROMPT.md` §11. Se montó el repo con el mismo stack que YoAgendo, tomando sus configuraciones como referencia en vez del scaffolder interactivo: Vike + Hono en un solo Worker, D1 + Drizzle (esquema de `usuario`, `negocio`, `miembro` y migración inicial), wrangler con ambientes `dev` y `prod`, tokens de marca mapeados a Tailwind v4 con Manrope self-hosted, CSP con nonce, layout con encabezado (barra inferior en móvil) y componentes base (botón, campos, insignias, tarjeta, tabla, modal, switch, toast), más un catálogo interno en `/componentes`. Se dejó `CLAUDE.md`, `PROJECT.md`, los hooks de sesión y un CI.
 **Qué se verificó.** `pnpm typecheck`, `pnpm lint`, `pnpm format:check` y `pnpm test` en verde (5 tests); `pnpm build` ok. En el navegador, contra el build de producción: hidratación con CSP estricta, toast y modal funcionando, sin errores de consola; a 375 px sin desborde horizontal. `/api/health` responde con cabeceras de seguridad.

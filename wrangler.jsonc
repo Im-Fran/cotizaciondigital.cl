@@ -1,6 +1,9 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "cotizaciondigital",
+  // Cuenta "Fran Account" (la otra cuenta del login es la de UTEM): sin esto wrangler no puede
+  // elegir cuenta en modo no interactivo.
+  "account_id": "7e9888a3e347f55f7a576ff1a86f460d",
   "compatibility_date": "2026-03-12",
   "compatibility_flags": ["nodejs_compat"],
   "main": "vike:server-entry",
@@ -35,6 +38,8 @@
   "env": {
     "dev": {
       "name": "cotizaciondigital-dev",
+      // Custom Domain gestionado por wrangler: crea el registro DNS y el certificado en el deploy.
+      "routes": [{ "pattern": "dev.cotizaciondigital.cl", "custom_domain": true }],
       "secrets": { "required": [] },
       "vars": {
         "ENVIRONMENT": "dev",
@@ -47,13 +52,14 @@
         {
           "binding": "DB",
           "database_name": "cotizaciondigital-dev",
-          "database_id": "TODO-wrangler-d1-create-cotizaciondigital-dev",
+          "database_id": "306cb494-2002-42fb-ad30-1315c5138804",
           "migrations_dir": "database/migrations",
         },
       ],
     },
     "prod": {
       "name": "cotizaciondigital",
+      "routes": [{ "pattern": "cotizaciondigital.cl", "custom_domain": true }],
       "secrets": { "required": [] },
       "vars": {
         "ENVIRONMENT": "prod",
@@ -66,7 +72,7 @@
         {
           "binding": "DB",
           "database_name": "cotizaciondigital",
-          "database_id": "TODO-wrangler-d1-create-cotizaciondigital",
+          "database_id": "5afd1a7b-d380-4e17-a3e3-0cc07309d598",
           "migrations_dir": "database/migrations",
         },
       ],

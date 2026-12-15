@@ -31,17 +31,18 @@ Propuesta completa en `docs/PROMPT.md` §5. **Implementado hoy:** `usuario`, `ne
 | Entorno | URL | Recursos | Cómo se despliega |
 | --- | --- | --- | --- |
 | Local | `localhost:3000` | D1 emulada en `.wrangler/state` | `pnpm dev` |
-| Desarrollo | `dev.cotizaciondigital.cl` | Worker `cotizaciondigital-dev`, D1 `cotizaciondigital-dev` | PR a rama `dev` → `pnpm run deploy:dev` |
+| Desarrollo | `dev.cotizaciondigital.cl` ✅ | Worker `cotizaciondigital-dev`, D1 `cotizaciondigital-dev` (migración 0000 aplicada) | PR a rama `dev` → `pnpm run deploy:dev` |
 | Producción | `cotizaciondigital.cl` | Worker `cotizaciondigital`, D1 `cotizaciondigital` | PR `dev` → `prod` → `pnpm run deploy:prod` |
 
-Checklist de primer despliegue (todo pendiente, requiere cuenta de Cloudflare): `wrangler d1 create cotizaciondigital-dev` y `cotizaciondigital` → pegar los `database_id` en `wrangler.jsonc` (hoy `TODO-…`) → `pnpm drizzle:migrate:dev` (usa `--remote`, **antes** del deploy) → `pnpm run deploy:dev` → agregar el Custom Domain en el dashboard (sin eso el dominio responde 404 aunque el deploy diga OK).
+Cuenta de Cloudflare: **Fran Account** (`account_id` en `wrangler.jsonc`; el login de wrangler también ve la cuenta de UTEM, así que sin `account_id` falla en modo no interactivo). Los Custom Domains los crea el propio deploy con `routes` (`custom_domain: true`) en cada `env.*`, sin pasos en el dashboard. Orden de un despliegue: `pnpm drizzle:migrate:<env>` (usa `--remote`, **antes** del deploy) → `pnpm run deploy:<env>` → `curl <dominio>/api/health`. Dev ya está desplegado (2026-12-14); prod falta.
 
 ## Gaps abiertos
-- [ ] Crear recursos de Cloudflare (D1 dev/prod) y registrar los `database_id` — verificación: `pnpm run deploy:dev` y `curl https://dev.cotizaciondigital.cl/api/health` devuelve `{"data":{"status":"ok","environment":"dev"}}`.
-- [ ] Registrar en el SSO los redirect URIs de `docs/PROMPT.md` §4 (prod, dev y `localhost:3000`) — verificación: el flujo de la fase 2 completa el callback en cada ambiente.
-- [ ] Onboardear `mail.cotizaciondigital.cl` y `mail-dev.cotizaciondigital.cl` en Cloudflare Email Service (SPF/DKIM) — verificación: un correo de prueba llega desde `cotizaciones@`.
-- [ ] CI corrido de verdad en GitHub: no hay remoto todavía — verificación: el PR a `dev` muestra el job `check` en verde, y falla al romper un test a propósito.
-- [ ] Deploy automático por rama (CI/CD) — falta token de Cloudflare como secreto del repo.
+- [ ] Recursos de **producción** sin desplegar: la D1 `cotizaciondigital` existe y está en `wrangler.jsonc`, pero falta `pnpm drizzle:migrate:prod` y `pnpm run deploy:prod` (crea el Custom Domain `cotizaciondigital.cl`) — verificación: `curl https://cotizaciondigital.cl/api/health` devuelve `environment: "prod"`.
+- [ ] CI corrido de verdad en GitHub — verificación: el PR a `dev` muestra el job `check` en verde, y falla al romper un test a propósito.
+- [ ] Crear las ramas `dev` y `prod` en el remoto (hoy solo existe la rama de la fase 1) y proteger ambas en GitHub.
+- [ ] Deploy automático por rama (CI/CD) — falta un token de Cloudflare como secreto del repo.
+- [ ] Probar el callback del SSO en cada ambiente (fase 2); los clientes `cotizaciondigital` ya están registrados en ambos issuers, falta confirmar que los redirect URIs de `docs/PROMPT.md` §4 calzan al carácter.
+- [ ] Enviar un correo de prueba desde `cotizaciones@mail-dev.cotizaciondigital.cl` (dominios ya configurados en Email Service; falta el binding `send_email` y el primer envío, fase 5).
 - [ ] Test de aislamiento entre negocios y de concurrencia de folio (fases 2 y 4).
 - [ ] Páginas pendientes de implementar según las capturas: `01`–`09` (ver `docs/PROMPT.md` §2). La ruta `/componentes` es un catálogo interno de la fase 1; decidir en la fase 7 si se retira de producción.
 - [ ] Confirmar el puerto local `3000` del redirect URI de desarrollo.
@@ -56,10 +57,9 @@ Las del stack están en `CLAUDE.md` §8. Propias del proyecto: el ejemplo de RUT
 `PROJECT.md` describe el estado actual (se edita al cambiar de estado, sin historia); `PROGRESS.md` es la bitácora (una entrada por sesión con cambios, la exige el hook de `.claude/hooks/`); `CLAUDE.md` cambia rara vez.
 
 ## Siguientes pasos
-1. Fase 2: decidir auth (Better Auth OIDC vs PKCE directo) y construir ingreso, sesión, selección y creación de negocio.
-2. Crear los recursos de Cloudflare y hacer el primer despliegue a `dev`.
-3. Crear el remoto en GitHub y verificar el CI.
-4. Registrar los redirect URIs en el SSO.
+1. Fase 2: decidir auth (Better Auth OIDC vs PKCE directo; se recomienda PKCE directo) y construir ingreso, sesión, selección y creación de negocio.
+2. Crear las ramas `dev` y `prod`, abrir el PR de la fase 1 y verificar el CI.
+3. Desplegar producción.
 
 ## Comandos
 | Qué | Comando |
