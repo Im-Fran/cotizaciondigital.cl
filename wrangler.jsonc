@@ -6,7 +6,7 @@
   "account_id": "7e9888a3e347f55f7a576ff1a86f460d",
   "compatibility_date": "2026-03-12",
   "compatibility_flags": ["nodejs_compat"],
-  "main": "vike:server-entry",
+  "main": "vike:server",
   "observability": { "enabled": true },
 
   // Nombres de los secretos, no sus valores. Fuente de `Env` para `wrangler types`.
@@ -33,6 +33,10 @@
     },
   ],
 
+  // Logos de negocio subidos por el usuario (PROMPT.md §6.4). Bucket local: Miniflare lo emula en
+  // `.wrangler/state`. Los env.* repiten el binding con su bucket real (no se heredan).
+  "r2_buckets": [{ "binding": "LOGOS", "bucket_name": "cotizaciondigital-logos-local" }],
+
   // Los bloques env.* repiten TODO (vars, secrets, bindings): no se heredan y el deploy sale "OK"
   // con el binding perdido. Los ids reales de D1 los entrega `wrangler d1 create` (ver PROJECT.md).
   "env": {
@@ -56,6 +60,7 @@
           "migrations_dir": "database/migrations",
         },
       ],
+      "r2_buckets": [{ "binding": "LOGOS", "bucket_name": "cotizaciondigital-logos-dev" }],
     },
     "prod": {
       "name": "cotizaciondigital",
@@ -76,6 +81,7 @@
           "migrations_dir": "database/migrations",
         },
       ],
+      "r2_buckets": [{ "binding": "LOGOS", "bucket_name": "cotizaciondigital-logos" }],
     },
   },
 }
