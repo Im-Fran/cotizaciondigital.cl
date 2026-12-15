@@ -1,5 +1,6 @@
 import { authHandlers } from "./api/auth";
 import { catalogoHandlers } from "./api/catalogo";
+import { cotizacionesHandlers } from "./api/cotizaciones";
 import { healthHandler } from "./api/health";
 import { negociosHandlers } from "./api/negocios";
 import { authSessionMiddleware } from "./auth/middleware";
@@ -24,6 +25,7 @@ function getApp() {
     ...authHandlers,
     ...negociosHandlers,
     ...catalogoHandlers,
+    ...cotizacionesHandlers,
   ]);
 
   return app;
