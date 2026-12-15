@@ -2,6 +2,7 @@ import { and, asc, eq, isNotNull } from "drizzle-orm";
 import type { Db } from "../../database/drizzle/db";
 import { producto } from "../../database/drizzle/schema/catalogo";
 import type { ProductoInput } from "../../shared/schemas/catalogo";
+import { usosPorProducto } from "../cotizaciones/estadisticas";
 import { ErrorCatalogo, esUnique } from "./contactos";
 
 // Mismo contrato de aislamiento que `contactos.ts`: el `negocioId` llega autorizado y va en el WHERE.
@@ -14,7 +15,7 @@ export type ProductoDatos = {
   categoria: string | null;
   precioNeto: number;
   activo: boolean;
-  /** En cuántas cotizaciones se usó. Llega con la fase 4 (`cotizacion_linea`); hoy siempre 0. */
+  /** En cuántas cotizaciones vigentes (no anuladas) se usó. */
   usos: number;
 };
 
@@ -28,8 +29,6 @@ const columnas = {
   activo: producto.activo,
 };
 
-const conUsos = <T extends object>(f: T) => ({ ...f, usos: 0 }) as T & { usos: number };
-
 export async function listarProductos(
   db: Db,
   negocioId: string,
@@ -41,7 +40,8 @@ export async function listarProductos(
     .where(and(eq(producto.negocioId, negocioId), eq(producto.activo, !(opts.inactivos ?? false))))
     .orderBy(asc(producto.nombre))
     .limit(2000);
-  return filas.map(conUsos);
+  const usos = await usosPorProducto(db, negocioId);
+  return filas.map((f) => ({ ...f, usos: usos.get(f.id) ?? 0 }));
 }
 
 /** Categorías existentes del negocio (para el filtro y el autocompletado), sin repetir y ordenadas. */

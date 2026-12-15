@@ -2,6 +2,7 @@ import { and, asc, eq } from "drizzle-orm";
 import type { Db } from "../../database/drizzle/db";
 import { contacto } from "../../database/drizzle/schema/catalogo";
 import { contactoSchema, type ContactoInput } from "../../shared/schemas/catalogo";
+import { estadisticasPorContacto, type EstadisticasContacto } from "../cotizaciones/estadisticas";
 
 // Regla de aislamiento: TODA función recibe el `negocioId` ya autorizado (lo entrega
 // `negocioHandler` tras `obtenerMembresia`) y lo incluye en el WHERE. Un id de contacto de otro
@@ -18,6 +19,8 @@ export type ContactoDatos = {
   correosCopia: string[];
   notas: string | null;
   archivado: boolean;
+  /** Lo cotizado a este contacto (cotizaciones vigentes, sin borradores ni anuladas). */
+  stats: EstadisticasContacto;
 };
 
 export class ErrorCatalogo extends Error {
@@ -44,11 +47,15 @@ const columnas = {
   archivado: contacto.archivado,
 };
 
+const SIN_STATS: EstadisticasContacto = { cotizado: 0, cotizaciones: 0, aceptadas: 0 };
+
 const aDatos = (
-  f: Omit<ContactoDatos, "correosCopia"> & { correosCopia: string },
+  f: Omit<ContactoDatos, "correosCopia" | "stats"> & { correosCopia: string },
+  stats?: EstadisticasContacto,
 ): ContactoDatos => ({
   ...f,
   correosCopia: JSON.parse(f.correosCopia) as string[],
+  stats: stats ?? SIN_STATS,
 });
 
 export async function listarContactos(
@@ -62,7 +69,8 @@ export async function listarContactos(
     .where(and(eq(contacto.negocioId, negocioId), eq(contacto.archivado, opts.archivados ?? false)))
     .orderBy(asc(contacto.nombre))
     .limit(2000);
-  return filas.map(aDatos);
+  const stats = await estadisticasPorContacto(db, negocioId);
+  return filas.map((f) => aDatos(f, stats.get(f.id)));
 }
 
 export async function obtenerContacto(
