@@ -86,6 +86,7 @@ Usa el mismo stack que el otro SaaS de Fran (YoAgendo) para que ambos se manteng
 
 - **Frontend:** [Vike](https://vike.dev) con SSR sobre Vite (Rolldown) + **React** + TypeScript estricto.
 - **Estilos:** Tailwind CSS v4 con los tokens de `marca/tokens/tokens.css` mapeados al tema (`@theme`). Componentes base con **shadcn/ui**, re-estilizados con los tokens (radios, colores, Manrope). Animaciones puntuales con GSAP solo si aportan; por defecto, transiciones CSS de 150 ms.
+- **Inputs con React Aria:** todos los controles de formulario (campo de texto, número, select, combobox, switch, radios, checkbox) usan **React Aria Components** (`react-aria-components`) estilizados con los tokens: da accesibilidad, teclado y lectores de pantalla resueltos. El modal también es de React Aria (con un modal de Radix, los menús de `Select` y `ComboBox` no registran el clic); Radix queda solo para el menú desplegable de usuario hasta que se migre. Los campos con formato chileno (RUT, teléfono, monto, SKU) son wrappers sobre el mismo campo, con las máscaras de §8.5.
 - **Datos en el cliente:** TanStack Query para el dashboard.
 - **Backend:** Cloudflare Workers + **Hono** (API bajo `/api`) + **D1** con **Drizzle ORM** y migraciones versionadas. **R2** para logos, firmas y PDFs. **KV** para sesiones o caché si hace falta.
 - **Correo:** Cloudflare Email Service. Dominio de envío por ambiente: producción `mail.cotizaciondigital.cl` y desarrollo `mail-dev.cotizaciondigital.cl` (decidido). Remitentes por área con el formato `<area>@<dominio de envío>`, p. ej. `cotizaciones@mail.cotizaciondigital.cl` en prod y `cotizaciones@mail-dev.cotizaciondigital.cl` en dev; el dominio sale de la configuración del ambiente. Áreas iniciales: `cotizaciones@` (cotización al cliente, recordatorios) y `notificaciones@` (avisos al negocio, invitaciones al equipo). El área es un parámetro del servicio de correo, no un valor fijo en las plantillas.
@@ -268,6 +269,24 @@ Contrato revisado en `https://api.franciscosolis.cl/landing/openapi.json` (OpenA
   - Valida con Zod la forma de la respuesta antes de usarla. Las rutas `/indicators/{indicator}` quedan disponibles para consultar el valor de una fecha pasada si se necesita.
   - El valor del dólar y la UF se muestran como pesos (CLP) por unidad, según `unit`.
 
+### 6.12 Verificación del negocio con documentos legales (propuesta, fase 7)
+
+**Para qué:** hoy cualquier persona puede registrar un RUT que no es suyo y, como el RUT es único, bloquear al dueño real (squatting; lo marcó la revisión de seguridad de la fase 2). La verificación prueba que quien administra el negocio puede representarlo.
+
+- **Estados del negocio:** `sin_verificar` (por defecto; se puede usar la app con normalidad), `en_revision`, `verificado`, `rechazado` (con motivo y posibilidad de reenviar). Un negocio solo pasa a `verificado` por revisión; nunca de forma automática.
+- **Documentos aceptados** (el administrador sube los de su caso; PDF, JPG o PNG, máx. 5 MB cada uno):
+  - Siempre: **cédula de identidad** del administrador (ambas caras).
+  - Persona jurídica (SpA, Ltda., E.I.R.L., S.A.): **certificado de vigencia** o **escritura de constitución** (Registro de Empresas y Sociedades) que acredite al representante legal.
+  - Todos: **certificado de inicio de actividades** o **carpeta tributaria electrónica** del SII (confirma RUT, razón social y giro).
+  - Si quien sube no es el representante: **poder simple o mandato** firmado.
+- **Almacenamiento:** bucket R2 **privado y distinto** al de logos, sin URL pública; solo se leen por un endpoint autenticado para quien revisa. Se guarda nombre, tipo, tamaño y SHA-256 de cada archivo. Se validan por contenido (magic bytes), igual que los logos.
+- **Revisión:** manual, por FranciscoSolis E.I.R.L., en un panel interno (`/admin`, rol de plataforma), con aviso por correo al resultado (aprobado o rechazado con el motivo). No se confía en OCR ni en datos que el propio usuario tipee: la razón social y el giro se toman del documento al aprobar.
+- **Efectos visibles:** el negocio verificado muestra "✓ Negocio verificado" en la hoja de la cotización y en el correo al cliente; el no verificado no muestra la insignia. Verificarse **no** bloquea cotizar ni enviar (el producto es gratis y sin fricción).
+- **Disputa de RUT:** el error "Ya existe un negocio con este RUT" suma un camino "Es mi negocio, quiero reclamarlo": se suben los mismos documentos y, si el negocio existente no está verificado y el reclamante sí lo acredita, se transfiere la administración (con aviso al creador original). Un negocio `verificado` nunca se transfiere sin proceso manual.
+- **Datos personales:** la cédula es dato personal sensible. Acceso restringido y registrado (quién abrió qué y cuándo), borrado del documento al resolver la revisión (se conserva solo el resultado, el revisor y los hashes) y política de privacidad visible al subirlo. **Revisar con asesoría legal** el tratamiento bajo la Ley 19.628 y la Ley 21.719 antes de salir a producción.
+- **Modelo:** `negocio.verificacion_estado`, `negocio.verificado_en`; tabla `verificacion` (id, negocio_id, estado, enviada_en, revisada_en, revisor_id, motivo_rechazo) y `documento_verificacion` (id, verificacion_id, tipo, r2_key, nombre, bytes, sha256, borrado_en); evento de auditoría de acceso a documentos.
+- **Pendiente de definir con Fran:** quién revisa y en qué plazo; si la verificación será obligatoria para enviar a partir de cierto volumen; si se ofrece validación automática contra el SII; cuánto tiempo se retienen los documentos.
+
 ---
 
 ## 7. Correos
@@ -319,6 +338,22 @@ El token público es aleatorio, de al menos 128 bits, codificado en base64url y 
 
 ---
 
+### 8.5 Datos chilenos: máscaras y validaciones
+
+Una sola implementación pura en `shared/` (máscara al escribir, normalización para guardar y validación), usada igual en cliente y servidor. El servidor siempre valida; la máscara es comodidad.
+
+| Dato | Máscara al escribir | Se guarda como | Validación |
+|---|---|---|---|
+| **RUT** | `76.123.456-0` en vivo (hasta 8 dígitos + dígito verificador, acepta `K`) | `76123456-0` | Módulo 11; cuerpo de 7 u 8 dígitos |
+| **Teléfono** | `+56 9 1234 5678` (móvil), `+56 2 2345 6789` (fijo RM), `+56 32 234 5678` (fijo regional); acepta que se escriba con o sin `+56` | E.164: `+56912345678` | 9 dígitos nacionales; empieza con 9 (móvil), 2 (Región Metropolitana) o un código de área regional válido |
+| **Monto CLP** | `$1.250.000` | entero `1250000` | Entero ≥ 0, tope razonable (≤ 999.999.999) |
+| **Correo** | minúsculas, sin espacios | `ana@ejemplo.cl` | Formato de correo; en listas de copias, separadas por coma, espacio o punto y coma (máx. 5) |
+| **SKU / código** | mayúsculas, solo `A-Z 0-9 - _`, máx. 20 | igual | Único por negocio |
+| **Porcentaje** | `15 %` | entero 0–100 | Entero entre 0 y 100 |
+| **Folio** | según el formato del negocio (§5.1) | `codigo` | Ver §5.1 |
+
+Los mensajes de error van en español de Chile y dicen cómo arreglarlo ("Revisa el dígito verificador del RUT", "El teléfono móvil tiene 9 dígitos y empieza con 9"). Región y comuna quedan para una fase posterior (hoy la dirección es texto libre).
+
 ## 9. Contenido fijo y pie
 
 - Pie en todas las páginas públicas (ingreso y vista del cliente): “Hecho con ☕ por FranciscoSolis E.I.R.L.”, con el enlace a `https://fsolism.cl`.
@@ -347,7 +382,8 @@ Trabaja por fases. Al cerrar cada una: tests en verde, deploy a `dev.cotizaciond
 4. **Cotizaciones:** folio correlativo, editor con autoguardado y vista previa, listado con indicadores, filtros y búsqueda.
 5. **Envío y cliente:** token público, vista del cliente, aceptar y rechazar, PDF, correos y eventos.
 6. **Ajustes y equipo:** las cuatro secciones, firma, roles e invitaciones, monedas UF y USD.
-7. **Pulido:** responsive completo, accesibilidad, estados vacíos y de error, vencimiento automático, auditoría de seguridad.
+7. **Verificación del negocio:** documentos legales, revisión manual y disputa de RUT (§6.12).
+8. **Pulido:** responsive completo, accesibilidad (incluye los hallazgos HIG de la fase 2 anotados en `docs/PROJECT.md`: señal no cromática en la pestaña activa, foco del menú de usuario, tipografía en `rem`, botón de ingreso sobre el pliegue en móvil, foco al primer error y landmarks de `/ingresar`), estados vacíos y de error, vencimiento automático, auditoría de seguridad.
 
 ### Tests mínimos
 
@@ -379,9 +415,12 @@ Trabaja por fases. Al cerrar cada una: tests en verde, deploy a `dev.cotizaciond
 8. Dos ambientes: `dev` → `dev.cotizaciondigital.cl` y `prod` → `cotizaciondigital.cl` (§1).
 9. Folio compartido entre versiones, con `codigo` propio por versión y formato editable (§5.1); una cotización aceptada no se edita pero se puede anular.
 
+**Decididas después:** inputs con React Aria y máscaras chilenas (§3, §8.5); verificación con documentos legales como fase 7 (§6.12); los hallazgos HIG se corrigen en la fase 8.
+
 **Pendientes de confirmar (supuestos que tomé):**
 
 - Puerto local `3000` para el redirect URI de desarrollo.
 - Detalles del formato del identificador (dígitos de las variables, alfabeto del carácter aleatorio, fecha de creación vs. de envío) en §5.1.
 - Que los recordatorios cuenten los días **antes del vencimiento** (§7).
+- Verificación (§6.12): quién revisa, plazos, si será obligatoria, validación automática contra el SII y retención de documentos.
 - Que la API de indicadores se pueda llamar desde el Worker sin autenticación ni límites especiales (§6.11).
