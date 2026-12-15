@@ -1,19 +1,24 @@
 import { useData } from "vike-react/useData";
 import { usePageContext } from "vike-react/usePageContext";
+import { puedeEditar } from "@/shared/roles";
 import { AppShell, type Pestana } from "./Header";
 import type { Data } from "../../pages/n/@negocio/+data";
 
-/** Marco de una pestaña del negocio. Las pantallas reales llegan en las fases 3 a 6. */
+/** Negocio actual y permisos del usuario, tal como los autorizó el servidor en `+data.ts`. */
+export function useNegocio() {
+  const { negocio, roles } = useData<Data>();
+  return { negocio, roles, puedeEditar: puedeEditar(roles) };
+}
+
+/** Marco de una pestaña del negocio (encabezado, barra inferior y contenedor). */
 export function SeccionNegocio({
   activa,
-  titulo,
   children,
 }: {
   activa: Pestana;
-  titulo: string;
-  children?: React.ReactNode;
+  children: React.ReactNode;
 }) {
-  const { negocio } = useData<Data>();
+  const { negocio } = useNegocio();
   const { user } = usePageContext();
   return (
     <AppShell
@@ -21,10 +26,17 @@ export function SeccionNegocio({
       usuario={{ nombre: user?.nombre ?? "", avatarUrl: user?.avatarUrl }}
       activa={activa}
     >
-      <h1 className="t-titulo-1">{titulo}</h1>
-      {children ?? (
-        <p className="mt-3 text-tinta-suave">Esta sección se construye en una próxima fase.</p>
-      )}
+      {children}
     </AppShell>
+  );
+}
+
+/** Pestañas que aún no se construyen. */
+export function SeccionPendiente({ activa, titulo }: { activa: Pestana; titulo: string }) {
+  return (
+    <SeccionNegocio activa={activa}>
+      <h1 className="t-titulo-1">{titulo}</h1>
+      <p className="mt-3 text-tinta-suave">Esta sección se construye en una próxima fase.</p>
+    </SeccionNegocio>
   );
 }

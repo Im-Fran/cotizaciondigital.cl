@@ -1,5 +1,5 @@
-import { SeccionNegocio } from "@/components/app/SeccionNegocio";
+import { SeccionPendiente } from "@/components/app/SeccionNegocio";
 
 export default function Page() {
-  return <SeccionNegocio activa="cotizaciones" titulo="Cotizaciones" />;
+  return <SeccionPendiente activa="cotizaciones" titulo="Cotizaciones" />;
 }

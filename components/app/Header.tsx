@@ -43,9 +43,9 @@ export function Header({
           <img
             src="/brand/logo-horizontal.svg"
             alt="CotizacionDigital"
-            className="hidden h-8 w-auto md:block"
+            className="hidden h-8 w-auto lg:block"
           />
-          <img src="/brand/isotipo.svg" alt="CotizacionDigital" className="h-8 w-auto md:hidden" />
+          <img src="/brand/isotipo.svg" alt="CotizacionDigital" className="h-8 w-auto lg:hidden" />
         </a>
 
         <a

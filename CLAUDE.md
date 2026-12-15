@@ -33,8 +33,9 @@ Raíz plana, sin `src/`. La capa decide qué puede importar.
 pages/            Rutas de Vike (+config, +Layout, +headersResponse, tailwind.css, <ruta>/+Page.tsx)
 server/           Todo lo que solo corre en el Worker (hono.ts, db-middleware, api/<recurso>.ts)
 shared/           Código PURO cliente/servidor: formato CLP/RUT/totales, logo semilla, csp, schemas Zod
-components/ui/    Primitivas (botón, campo, insignia, tarjeta, tabla, modal, switch, toast)
-components/app/   Piezas de la app (Header, BarraInferior, AppShell, LogoNegocio)
+components/ui/    Primitivas (botón, insignia, tarjeta, tabla, modal, toast) y `campos.tsx` (React Aria: texto, RUT, teléfono, monto, SKU, selector, sugerido, interruptor, opciones)
+components/app/   Piezas de la app (Header, BarraInferior, AppShell, LogoNegocio, SeccionNegocio)
+components/catalogo/ Formularios y diálogos de contactos y productos
 lib/              Utilidades de cliente (cn)
 database/         drizzle/schema/ (fuente de verdad), migrations/ (generadas, NUNCA a mano), d1/
 tests/            Vitest dentro de workerd (D1 real, sin mocks)
@@ -51,19 +52,20 @@ docs/             PROMPT.md (encargo), PROJECT.md, PROGRESS.md, design/, marca/,
 
 ## 4. Stack (versiones consultadas al registro el 2026-11-29)
 
-| Pieza        | Elección                                                              | Por qué esta y no otra                                                      |
-| ------------ | --------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| Runtime      | Cloudflare Workers (`compatibility_date` 2026-03-12, `nodejs_compat`) | Un solo Worker sirve SSR, API y cron; mismo modelo que YoAgendo             |
-| Framework    | Vike `0.4.270` **exacto** + `vike-react`                              | SSR con control por página; sus minors mueven APIs, por eso se pinea        |
-| Servidor     | Hono `4.13` + `@vikejs/hono`                                          | Web Standards, arranque casi nulo                                           |
-| Base         | D1 + Drizzle `0.45` + drizzle-kit                                     | SQL plano tipado, migraciones `.sql` revisables; Prisma no corre en Workers |
-| Estilos      | Tailwind `4.3` (config en CSS, **sin `tailwind.config.js`**)          | Los tokens de marca se mapean con `@theme inline`                           |
-| Componentes  | Propios, con Radix (`radix-ui`) + `cva`                               | Ver trampa 3: el CLI de shadcn pisó los tokens; el patrón es el mismo       |
-| Validación   | Zod `4`                                                               | Un schema por recurso, usado por formulario y handler                       |
-| Lint/formato | oxlint (`--type-aware`) + oxfmt                                       | Una pasada en milisegundos; reemplaza a ESLint y Prettier                   |
-| Tests        | Vitest **`^4.1`** + `@cloudflare/vitest-pool-workers`                 | El pool exige Vitest 4 (ver trampa 2)                                       |
-| TypeScript   | `7.0` (`strict`)                                                      | —                                                                           |
-| Paquetes     | pnpm `12.6`                                                           | `pnpm-workspace.yaml` con `allowBuilds` (esbuild, workerd)                  |
+| Pieza        | Elección                                                                          | Por qué esta y no otra                                                                       |
+| ------------ | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Runtime      | Cloudflare Workers (`compatibility_date` 2026-03-12, `nodejs_compat`)             | Un solo Worker sirve SSR, API y cron; mismo modelo que YoAgendo                              |
+| Framework    | Vike `0.4.270` **exacto** + `vike-react`                                          | SSR con control por página; sus minors mueven APIs, por eso se pinea                         |
+| Servidor     | Hono `4.13` + `@vikejs/hono`                                                      | Web Standards, arranque casi nulo                                                            |
+| Base         | D1 + Drizzle `0.45` + drizzle-kit                                                 | SQL plano tipado, migraciones `.sql` revisables; Prisma no corre en Workers                  |
+| Estilos      | Tailwind `4.3` (config en CSS, **sin `tailwind.config.js`**)                      | Los tokens de marca se mapean con `@theme inline`                                            |
+| Inputs       | **React Aria Components** (`react-aria-components`) en `components/ui/campos.tsx` | Teclado, foco y lectores de pantalla resueltos; los campos chilenos son wrappers con máscara |
+| Componentes  | Propios; modal con React Aria, menú de usuario con Radix (`radix-ui`) + `cva`     | Ver trampa 3: el CLI de shadcn pisó los tokens; el patrón es el mismo                        |
+| Validación   | Zod `4`                                                                           | Un schema por recurso, usado por formulario y handler                                        |
+| Lint/formato | oxlint (`--type-aware`) + oxfmt                                                   | Una pasada en milisegundos; reemplaza a ESLint y Prettier                                    |
+| Tests        | Vitest **`^4.1`** + `@cloudflare/vitest-pool-workers`                             | El pool exige Vitest 4 (ver trampa 2)                                                        |
+| TypeScript   | `7.0` (`strict`)                                                                  | —                                                                                            |
+| Paquetes     | pnpm `12.6`                                                                       | `pnpm-workspace.yaml` con `allowBuilds` (esbuild, workerd)                                   |
 
 Opt-in aún **sin añadir** (se agregan cuando su fase lo pida): R2 (logos, firma, PDF), KV (indicadores UF/USD), Cron (vencimiento y recordatorios), Email Service, Browser Rendering (PDF), Durable Object (folio), Rate limiting y Turnstile (vista pública). Prohibido: ESLint/Prettier, Prisma, `axios`, `nodemailer`, `moment`/`date-fns`, MUI/Chakra, Google Fonts en producción.
 
@@ -85,6 +87,8 @@ Opt-in aún **sin añadir** (se agregan cuando su fase lo pida): R2 (logos, firm
 ## 7. Convenciones
 
 - **Idioma:** UI y textos en español de Chile, trato de **tú**, verbos concretos ("Crear negocio"). Código e identificadores en español de dominio (`negocio`, `cotizacion`) y términos técnicos en inglés.
+- **Datos chilenos:** máscara, normalización y validación viven en `shared/mascaras.ts` (RUT, teléfono E.164, monto CLP, correo, SKU) y se usan igual en cliente y servidor (`docs/PROMPT.md` §8.5). Nunca valides un RUT o un teléfono con una regex suelta. Los campos de formulario salen de `components/ui/campos.tsx`; no uses `<input>` sueltos.
+- **Endpoints bajo un negocio:** se declaran SIEMPRE con `negocioHandler` (`server/api/negocio-handler.ts`), que exige sesión, origen válido y membresía (y rol si `escribe`). Los servicios de `server/catalogo/` reciben el `negocioId` ya autorizado y lo ponen en todo `WHERE`.
 - **Respuesta de la API:** siempre `{ data }` o `{ error: { code, message } }` con `code` en `SCREAMING_SNAKE_CASE` (`server/api/response.ts`). No uses `Response.redirect()` en handlers: usa el helper `redirect()`.
 - **CSP:** la emite `pages/+headersResponse.ts` con nonce por request. No la declares en `secureHeaders`.
 - **Git:** ramas `im-fran/<tipo>/<descripcion-kebab>`; Conventional Commits en español. Antes de cada commit revisa el diff (sin secretos ni `.env`).
@@ -105,7 +109,11 @@ Formato: **síntoma → causa → regla**. Añade una entrada por cada depuraci�
 7. **Un Worker desplegado no puede abrir SMTP**: el correo va por Cloudflare Email Service (HTTP/binding).
 8. **`throw render(404)` en un hook `+data.ts` responde 500 si no hay `pages/_error/+Page.tsx`** (Vike muestra "An error occurred"). → Mantén la página de error; un negocio ajeno y uno inexistente deben verse idénticos (404).
 9. **`@cloudflare/vitest-pool-workers` fue renombrado a `@cloudflare/vitest-plugin`** (aviso al correr los tests); el pool viejo no recibe actualizaciones y es por eso que está atado a Vitest 4. → Migrar con `npx @cloudflare/codemods vitest:pool-workers-to-vitest-plugin` y revisar si permite Vitest 5 (pendiente, ver `docs/PROJECT.md`).
-10. **Los worktrees viven dentro del repo** (`.claude/worktrees/`): están excluidos de Vite (`server.watch.ignored`) y de Vitest (`exclude`); mantenlo así.
+10. **Un `+data.ts` en una subcarpeta REEMPLAZA al del padre (no se combinan).** Si `pages/n/@negocio/<sección>/+data.ts` existiera, `pages/n/@negocio/+data.ts` (la autorización por negocio) dejaría de correr en esa ruta. → Las secciones del negocio no definen `+data.ts`: cargan sus datos por la API con TanStack Query (`lib/queries.tsx`), que pasa por `negocioHandler` en cada petición.
+11. **React Aria valida con el navegador por defecto** (mensajes nativos en otro idioma, sobre los nuestros). → Los campos de `campos.tsx` usan `validationBehavior="aria"` y muestran solo el `error` que les pasas; `FieldError` no acepta `role`.
+12. **Un `Select`/`ComboBox` de React Aria dentro de un modal de Radix no registra el clic en las opciones** (su popover va en un portal que Radix trata como exterior; el valor no se asigna). → Todo modal usa `components/ui/dialog.tsx` (React Aria `Modal`); no vuelvas a un `Dialog` de Radix mientras haya selectores dentro.
+13. **`oxfmt` convierte `[\u0300-\u036f]` en caracteres combinantes literales ilegibles.** → Para quitar tildes usa `/\p{M}/gu`.
+14. **Los worktrees viven dentro del repo** (`.claude/worktrees/`): están excluidos de Vite (`server.watch.ignored`) y de Vitest (`exclude`); mantenlo así.
 
 ## 9. Lo que este documento no cubre (decídelo antes de la fase que lo toca)
 

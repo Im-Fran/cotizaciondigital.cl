@@ -5,50 +5,14 @@ import { LogoNegocio } from "@/components/app/LogoNegocio";
 import { TopBar } from "@/components/app/TopBar";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Field, Input } from "@/components/ui/field";
+import { CampoRut, CampoTexto, GrupoOpciones, OpcionTarjeta } from "@/components/ui/campos";
 import { ApiError, api } from "@/lib/api-client";
 import { cn } from "@/lib/utils";
-import { formatearRut } from "@/shared/formato";
 import { crearNegocioSchema } from "@/shared/schemas/negocio";
 
 type Errores = Partial<Record<"nombre" | "rut" | "logo" | "general", string>>;
 const MAX_BYTES = 2 * 1024 * 1024;
 const TIPOS = ["image/png", "image/jpeg", "image/svg+xml"];
-
-function OpcionLogo({
-  valor,
-  actual,
-  onElegir,
-  titulo,
-  texto,
-}: {
-  valor: "generado" | "propio";
-  actual: string;
-  onElegir: (v: "generado" | "propio") => void;
-  titulo: string;
-  texto: string;
-}) {
-  const activa = actual === valor;
-  return (
-    <label
-      className={cn(
-        "block cursor-pointer rounded-lg border-2 p-4 transition-colors duration-150 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-naranjo-700",
-        activa ? "border-naranjo-700 bg-naranjo-50" : "border-borde hover:bg-naranjo-50/50",
-      )}
-    >
-      <input
-        type="radio"
-        name="logoTipo"
-        value={valor}
-        checked={activa}
-        onChange={() => onElegir(valor)}
-        className="sr-only"
-      />
-      <span className="block font-semibold">{titulo}</span>
-      <span className="t-pequeno text-tinta-suave">{texto}</span>
-    </label>
-  );
-}
 
 export default function Page() {
   const [nombre, setNombre] = useState("");
@@ -133,59 +97,41 @@ export default function Page() {
         <div className="mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-[1fr_340px]">
           <Card className="p-6 md:p-8">
             <form onSubmit={enviar} noValidate className="grid gap-6">
-              <Field
+              <CampoTexto
                 label="Nombre del negocio"
-                htmlFor="nombre"
-                help="Como quieres que lo vean tus clientes."
+                value={nombre}
+                onChange={setNombre}
+                description="Como quieres que lo vean tus clientes."
                 error={errores.nombre}
-              >
-                <Input
-                  id="nombre"
-                  value={nombre}
-                  onChange={(e) => setNombre(e.target.value)}
-                  maxLength={80}
-                  autoComplete="organization"
-                  aria-invalid={!!errores.nombre}
-                  aria-describedby={errores.nombre ? "nombre-error" : "nombre-help"}
-                />
-              </Field>
-              <Field
+                maxLength={80}
+                autoComplete="organization"
+              />
+              <CampoRut
                 label="RUT"
-                htmlFor="rut"
-                help="De la empresa o persona natural que emite. Con puntos y guion."
+                value={rut}
+                onChange={setRut}
+                description="De la empresa o persona natural que emite. Con puntos y guion."
                 error={errores.rut}
-              >
-                <Input
-                  id="rut"
-                  value={rut}
-                  onChange={(e) => setRut(e.target.value)}
-                  onBlur={() => rut && setRut(formatearRut(rut))}
-                  inputMode="text"
-                  autoComplete="off"
-                  className="monto"
-                  aria-invalid={!!errores.rut}
-                  aria-describedby={errores.rut ? "rut-error" : "rut-help"}
-                />
-              </Field>
+                className="monto"
+              />
 
-              <fieldset>
-                <legend className="mb-1.5 text-[13px] leading-[18px] font-medium">Logo</legend>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <OpcionLogo
-                    valor="generado"
-                    actual={logoTipo}
-                    onElegir={setLogoTipo}
+              <div>
+                <GrupoOpciones
+                  label="Logo"
+                  value={logoTipo}
+                  onChange={(v) => setLogoTipo(v as "generado" | "propio")}
+                >
+                  <OpcionTarjeta
+                    value="generado"
                     titulo="Generar uno"
                     texto="Abstracto, con los colores de CotizacionDigital"
                   />
-                  <OpcionLogo
-                    valor="propio"
-                    actual={logoTipo}
-                    onElegir={setLogoTipo}
+                  <OpcionTarjeta
+                    value="propio"
                     titulo="Subir el mío"
                     texto="PNG, SVG o JPG, ideal cuadrado"
                   />
-                </div>
+                </GrupoOpciones>
                 {logoTipo === "propio" ? (
                   // Arrastrar y soltar es solo una comodidad con el mouse: el teclado y los lectores de
                   // pantalla usan el <input type="file"> de adentro.
@@ -220,7 +166,7 @@ export default function Page() {
                     {errores.logo}
                   </p>
                 ) : null}
-              </fieldset>
+              </div>
 
               {errores.general ? (
                 <p role="alert" className="rounded-md bg-peligro-suave px-4 py-3 text-peligro">

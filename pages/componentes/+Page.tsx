@@ -2,14 +2,25 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Head } from "vike-react/Head";
 import { AppShell } from "@/components/app/Header";
+import { Insignia, type EstadoCotizacion } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import {
+  CampoMonto,
+  CampoRut,
+  CampoSku,
+  CampoSugerido,
+  CampoTelefono,
+  CampoTexto,
+  GrupoOpciones,
+  Interruptor,
+  OpcionTarjeta,
+  Selector,
+} from "@/components/ui/campos";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import { Field, Input, Select, Textarea } from "@/components/ui/field";
-import { Insignia, type EstadoCotizacion } from "@/components/ui/badge";
-import { Switch } from "@/components/ui/switch";
 import { Table, Td, Th } from "@/components/ui/table";
 import { formatoCLP } from "@/shared/formato";
+import { errorTelefono, validarRutCompleto } from "@/shared/mascaras";
 
 const ESTADOS: EstadoCotizacion[] = [
   "borrador",
@@ -22,6 +33,15 @@ const ESTADOS: EstadoCotizacion[] = [
 
 export default function Page() {
   const [iva, setIva] = useState(false);
+  const [nombre, setNombre] = useState("");
+  const [rut, setRut] = useState("");
+  const [telefono, setTelefono] = useState("");
+  const [monto, setMonto] = useState("");
+  const [sku, setSku] = useState("");
+  const [validez, setValidez] = useState("15");
+  const [categoria, setCategoria] = useState("");
+  const [tipo, setTipo] = useState("a");
+  const [notas, setNotas] = useState("");
   return (
     <AppShell
       negocio={{
@@ -29,7 +49,7 @@ export default function Page() {
         logoTipo: "generado",
         slug: "demo",
         nombre: "Panadería Los Aromos",
-        rut: "76.123.456-7",
+        rut: "76.123.456-0",
         logoVariante: 0,
       }}
       usuario={{ nombre: "Fran Solis" }}
@@ -39,7 +59,7 @@ export default function Page() {
         <meta name="robots" content="noindex" />
       </Head>
       <h1 className="t-titulo-1">Componentes base</h1>
-      <p className="mt-1 mb-8 text-tinta-suave">Catálogo interno de la fase 1. Datos ficticios.</p>
+      <p className="mt-1 mb-8 text-tinta-suave">Catálogo interno. Datos ficticios.</p>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <Card className="grid gap-4">
           <h2 className="t-subtitulo">Botones</h2>
@@ -60,43 +80,75 @@ export default function Page() {
           </div>
         </Card>
         <Card className="grid gap-4">
-          <h2 className="t-subtitulo">Campos</h2>
-          <Field
-            label="Nombre del negocio"
-            htmlFor="c-nombre"
-            help="Así aparece en tus cotizaciones."
-          >
-            <Input id="c-nombre" aria-describedby="c-nombre-help" />
-          </Field>
-          <Field label="RUT" htmlFor="c-rut" error="El RUT no es válido.">
-            <Input id="c-rut" aria-invalid aria-describedby="c-rut-error" />
-          </Field>
-          <Field label="Validez" htmlFor="c-validez">
-            <Select id="c-validez" defaultValue="15">
-              <option value="7">7 días</option>
-              <option value="15">15 días</option>
-              <option value="30">30 días</option>
-            </Select>
-          </Field>
-          <Field label="Notas" htmlFor="c-notas">
-            <Textarea id="c-notas" />
-          </Field>
+          <h2 className="t-subtitulo">Campos con formato chileno</h2>
+          <CampoTexto
+            label="Nombre"
+            value={nombre}
+            onChange={setNombre}
+            description="Así aparece en tus cotizaciones."
+          />
+          <CampoRut
+            label="RUT"
+            value={rut}
+            onChange={setRut}
+            error={
+              rut.length >= 11 && !validarRutCompleto(rut)
+                ? "Revisa el dígito verificador del RUT."
+                : null
+            }
+            description="Escribe solo números; los puntos y el guion se ponen solos."
+          />
+          <CampoTelefono
+            label="Teléfono"
+            value={telefono}
+            onChange={setTelefono}
+            error={errorTelefono(telefono)}
+          />
+          <CampoMonto
+            label="Precio neto"
+            value={monto}
+            onChange={setMonto}
+            description="En pesos, sin decimales."
+          />
+          <CampoSku label="Código" value={sku} onChange={setSku} />
         </Card>
         <Card className="grid content-start gap-4">
+          <h2 className="t-subtitulo">Selección</h2>
+          <Selector
+            label="Validez"
+            value={validez}
+            onChange={setValidez}
+            opciones={[
+              { id: "7", etiqueta: "7 días" },
+              { id: "15", etiqueta: "15 días" },
+              { id: "30", etiqueta: "30 días" },
+            ]}
+          />
+          <CampoSugerido
+            label="Categoría"
+            value={categoria}
+            onChange={setCategoria}
+            sugerencias={["Panes", "Pasteles", "Servicios"]}
+            description="Elige una existente o escribe una nueva."
+          />
+          <GrupoOpciones label="Tipo" value={tipo} onChange={setTipo}>
+            <OpcionTarjeta value="a" titulo="Opción A" texto="Con texto de ayuda" />
+            <OpcionTarjeta value="b" titulo="Opción B" texto="Se elige con las flechas" />
+          </GrupoOpciones>
+          <CampoTexto label="Notas" value={notas} onChange={setNotas} multiline />
+        </Card>
+        <Card className="grid content-start gap-4 md:col-span-2">
           <h2 className="t-subtitulo">Interruptor, modal y aviso</h2>
-          <div className="flex min-h-11 items-center gap-3">
-            <Switch id="c-iva" checked={iva} onCheckedChange={setIva} />
-            <label htmlFor="c-iva">Mostrar precios con IVA</label>
-          </div>
+          <Interruptor isSelected={iva} onChange={setIva}>
+            Mostrar precios con IVA
+          </Interruptor>
           <div className="flex gap-3">
             <Dialog>
               <DialogTrigger asChild>
                 <Button variant="secundario">Abrir modal</Button>
               </DialogTrigger>
               <DialogContent title="Nuevo contacto" description="Agrega a quién le vas a cotizar.">
-                <Field label="Nombre" htmlFor="m-nombre">
-                  <Input id="m-nombre" />
-                </Field>
+                <CampoTexto label="Nombre" value={nombre} onChange={setNombre} />
               </DialogContent>
             </Dialog>
             <Button variant="secundario" onClick={() => toast.success("Guardado")}>
