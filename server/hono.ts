@@ -1,4 +1,7 @@
+import { authHandlers } from "./api/auth";
 import { healthHandler } from "./api/health";
+import { negociosHandlers } from "./api/negocios";
+import { authSessionMiddleware } from "./auth/middleware";
 import { dbMiddleware } from "./db-middleware";
 import vike from "@vikejs/hono";
 import { Hono } from "hono";
@@ -13,7 +16,13 @@ function getApp() {
   app.use("*", secureHeaders({ xFrameOptions: "DENY" }));
 
   // Todo se registra dentro de `vike(...)` para que toda respuesta pase por el mismo pipeline.
-  vike(app, [dbMiddleware, healthHandler]);
+  vike(app, [
+    dbMiddleware,
+    authSessionMiddleware,
+    healthHandler,
+    ...authHandlers,
+    ...negociosHandlers,
+  ]);
 
   return app;
 }

@@ -9,6 +9,8 @@ const config: Config = {
   lang: "es-CL",
   // Nonce por request para el script de hidratación; lo autoriza pages/+headersResponse.ts.
   csp: { nonce: true },
+  // El usuario de la sesión viaja al cliente (nombre, correo y foto; nunca tokens).
+  passToClient: ["user"],
   extends: [vikeReact],
 };
 
