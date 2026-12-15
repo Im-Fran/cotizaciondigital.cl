@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Cotizaciones</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+            background: #fffaf6;
+          }
+          a {
+            color: #c2410c;
+          }
+          a:hover {
+            color: #9a3412;
+          }
+          input:focus {
+            outline: none;
+            border-color: #c2410c !important;
+            box-shadow: 0 0 0 3px #ffe4d1;
+          }
+          .cd-cta:hover {
+            background: #9a3412 !important;
+          }
+          .cd-fila:hover {
+            background: #fffaf6;
+          }
+        </style>
+      </helmet>
+      <div
+        style="
+          min-height: 1000px;
+          font-family: Manrope, system-ui, sans-serif;
+          color: #1f1611;
+          background: #fffaf6;
+        "
+      >
+        <dc-import name="Encabezado" activo="cotizaciones" hint-size="100%,72px"></dc-import>
+        <main
+          style="
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 32px 48px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+          "
+        >
+          <div
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              justify-content: space-between;
+              align-items: flex-end;
+              gap: 16px;
+            "
+          >
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <h1
+                style="
+                  margin: 0;
+                  font-size: 30px;
+                  line-height: 36px;
+                  font-weight: 700;
+                  letter-spacing: -0.015em;
+                "
+              >
+                Cotizaciones
+              </h1>
+              <p style="margin: 0; font-size: 15px; color: #6b5b50">
+                Todo lo que has cotizado y en qué va cada una.
+              </p>
+            </div>
+            <a
+              href="NuevaCotizacion.dc.html"
+              class="cd-cta"
+              style="
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                height: 44px;
+                padding: 0 20px;
+                border-radius: 10px;
+                background: #c2410c;
+                color: #ffffff;
+                font-size: 15px;
+                font-weight: 600;
+                text-decoration: none;
+              "
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M12 5v14M5 12h14" /></svg
+              >Nueva cotización
+            </a>
+          </div>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+              gap: 16px;
+            "
+          >
+            <div
+              style="
+                background: #ffffff;
+                border: 1px solid #ead9cb;
+                border-radius: 16px;
+                padding: 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+              "
+            >
+              <span style="font-size: 13px; color: #6b5b50">Esperando respuesta</span>
+              <span style="font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums"
+                >3</span
+              >
+              <span style="font-size: 13px; color: #6b5b50">por $3.927.000</span>
+            </div>
+            <div
+              style="
+                background: #ffffff;
+                border: 1px solid #ead9cb;
+                border-radius: 16px;
+                padding: 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+              "
+            >
+              <span style="font-size: 13px; color: #6b5b50">Aceptado en noviembre</span>
+              <span style="font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums"
+                >$4.165.000</span
+              >
+              <span style="font-size: 13px; color: #15803d; font-weight: 600">4 cotizaciones</span>
+            </div>
+            <div
+              style="
+                background: #ffffff;
+                border: 1px solid #ead9cb;
+                border-radius: 16px;
+                padding: 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+              "
+            >
+              <span style="font-size: 13px; color: #6b5b50">Tasa de aceptación</span>
+              <span style="font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums"
+                >67 %</span
+              >
+              <span style="font-size: 13px; color: #6b5b50">últimos 90 días</span>
+            </div>
+            <div
+              style="
+                background: #fdf4dc;
+                border: 1px solid #f1dfa8;
+                border-radius: 16px;
+                padding: 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+              "
+            >
+              <span style="font-size: 13px; color: #a16207; font-weight: 600"
+                >Vence esta semana</span
+              >
+              <span style="font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums"
+                >1</span
+              >
+              <span style="font-size: 13px; color: #6b5b50">N° 0045 · Cafetería La Esquina</span>
+            </div>
+          </div>
+          <div
+            style="
+              background: #ffffff;
+              border: 1px solid #ead9cb;
+              border-radius: 16px;
+              box-shadow:
+                0 1px 2px rgba(31, 22, 17, 0.06),
+                0 4px 16px rgba(31, 22, 17, 0.05);
+            "
+          >
+            <div
+              style="
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+                padding: 16px 20px;
+                border-bottom: 1px solid #ead9cb;
+              "
+            >
+              <div
+                role="group"
+                aria-label="Filtrar por estado"
+                style="display: flex; flex-wrap: wrap; gap: 6px"
+              >
+                <sc-for list="{{filtros}}" as="f" hint-placeholder-count="6">
+                  <button
+                    type="button"
+                    onClick="{{f.pick}}"
+                    aria-pressed="{{f.activo}}"
+                    style="{{f.estilo}}"
+                  >
+                    {{f.label}}
+                    <span style="font-variant-numeric: tabular-nums; opacity: 0.8">{{f.n}}</span>
+                  </button>
+                </sc-for>
+              </div>
+              <label
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                  height: 36px;
+                  padding: 0 12px;
+                  border: 1px solid #a8988c;
+                  border-radius: 10px;
+                  min-width: 240px;
+                "
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#6b5b50"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M20 20l-3.5-3.5" />
+                </svg>
+                <span style="position: absolute; left: -9999px">Buscar</span>
+                <input
+                  value="{{q}}"
+                  onChange="{{buscar}}"
+                  placeholder="Buscar por cliente o folio"
+                  style="
+                    border: 0;
+                    outline: none;
+                    font:
+                      400 14px Manrope,
+                      sans-serif;
+                    color: #1f1611;
+                    flex: 1;
+                    min-width: 0;
+                    background: transparent;
+                  "
+                />
+              </label>
+            </div>
+            <div style="overflow-x: auto">
+              <table
+                style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 820px"
+              >
+                <thead>
+                  <tr
+                    style="
+                      text-align: left;
+                      color: #6b5b50;
+                      font-size: 12px;
+                      letter-spacing: 0.04em;
+                    "
+                  >
+                    <th style="padding: 12px 20px; font-weight: 600">FOLIO</th>
+                    <th style="padding: 12px 8px; font-weight: 600">CLIENTE</th>
+                    <th style="padding: 12px 8px; font-weight: 600">EMITIDA</th>
+                    <th style="padding: 12px 8px; font-weight: 600">VÁLIDA HASTA</th>
+                    <th style="padding: 12px 8px; font-weight: 600; text-align: right">TOTAL</th>
+                    <th style="padding: 12px 8px; font-weight: 600">ESTADO</th>
+                    <th style="padding: 12px 20px">
+                      <span style="position: absolute; left: -9999px">Acciones</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <sc-for list="{{filas}}" as="c" hint-placeholder-count="6">
+                    <tr class="cd-fila" style="border-top: 1px solid #ead9cb">
+                      <td
+                        style="
+                          padding: 14px 20px;
+                          font-weight: 700;
+                          font-variant-numeric: tabular-nums;
+                        "
+                      >
+                        N° {{c.folio}}
+                      </td>
+                      <td style="padding: 14px 8px">
+                        <div style="font-weight: 600">{{c.cliente}}</div>
+                        <div style="font-size: 13px; color: #6b5b50">{{c.detalle}}</div>
+                      </td>
+                      <td
+                        style="
+                          padding: 14px 8px;
+                          color: #6b5b50;
+                          font-variant-numeric: tabular-nums;
+                        "
+                      >
+                        {{c.emitida}}
+                      </td>
+                      <td
+                        style="
+                          padding: 14px 8px;
+                          color: #6b5b50;
+                          font-variant-numeric: tabular-nums;
+                        "
+                      >
+                        {{c.validez}}
+                      </td>
+                      <td
+                        style="
+                          padding: 14px 8px;
+                          text-align: right;
+                          font-weight: 700;
+                          font-variant-numeric: tabular-nums;
+                        "
+                      >
+                        {{c.total}}
+                      </td>
+                      <td style="padding: 14px 8px">
+                        <span style="{{c.insignia}}"
+                          ><span
+                            style="
+                              width: 6px;
+                              height: 6px;
+                              border-radius: 50%;
+                              background: currentColor;
+                            "
+                          ></span
+                          >{{c.estado}}</span
+                        >
+                      </td>
+                      <td style="padding: 14px 20px; text-align: right">
+                        <a
+                          href="NuevaCotizacion.dc.html"
+                          style="font-size: 13px; font-weight: 600; text-decoration: none"
+                          >Abrir</a
+                        >
+                      </td>
+                    </tr>
+                  </sc-for>
+                </tbody>
+              </table>
+              <sc-if value="{{sinResultados}}" hint-placeholder-val="{{ false }}">
+                <p
+                  style="
+                    margin: 0;
+                    padding: 32px 20px;
+                    text-align: center;
+                    color: #6b5b50;
+                    font-size: 15px;
+                  "
+                >
+                  No hay cotizaciones con ese filtro. Prueba con otro estado o borra la búsqueda.
+                </p>
+              </sc-if>
+            </div>
+          </div>
+        </main>
+      </div>
+    </x-dc>
+    <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+      class Component extends DCLogic {
+      constructor(props) {
+      super(props);
+      this.state = { filtro: 'todas', q: '' };
+      }
+      renderVals() {
+      const E = {
+        borrador: ['Borrador', '#fffaf6', '#6b5b50', 'box-shadow: inset 0 0 0 1px #ead9cb;'],
+        enviada: ['Enviada', '#fff1e6', '#9a3412', ''],
+        aceptada: ['Aceptada', '#e8f5ec', '#15803d', ''],
+        vencida: ['Vencida', '#fdf4dc', '#a16207', ''],
+        anulada: ['Anulada', '#fdecec', '#b91c1c', '']
+      };
+      const datos = [
+        ['0047', 'Constructora Peñalolén', 'Pan para evento · 3 ítems', '27 nov 2026', '12 dic 2026', '$1.487.500', 'borrador'],
+        ['0046', 'Hotel Plaza Ñuñoa', 'Desayunos noviembre · 5 ítems', '25 nov 2026', '10 dic 2026', '$2.142.000', 'enviada'],
+        ['0045', 'Cafetería La Esquina', 'Pastelería semanal · 4 ítems', '18 nov 2026', '3 dic 2026', '$642.600', 'enviada'],
+        ['0044', 'Colegio San Andrés', 'Colaciones · 2 ítems', '15 nov 2026', '30 nov 2026', '$1.142.400', 'enviada'],
+        ['0043', 'Municipalidad de Ñuñoa', 'Coffee break · 6 ítems', '10 nov 2026', '25 nov 2026', '$2.677.500', 'aceptada'],
+        ['0042', 'Restaurante El Aromo', 'Pan de masa madre · 2 ítems', '4 nov 2026', '19 nov 2026', '$1.487.500', 'aceptada'],
+        ['0041', 'Minimarket Don Lucho', 'Hallullas al por mayor · 1 ítem', '28 oct 2026', '12 nov 2026', '$238.000', 'vencida'],
+        ['0040', 'Eventos Cordillera', 'Matrimonio · 7 ítems', '20 oct 2026', '4 nov 2026', '$3.570.000', 'anulada']
+      ].map(([folio, cliente, detalle, emitida, validez, total, estado]) => {
+        const e = E[estado];
+        return { folio, cliente, detalle, emitida, validez, total, estadoId: estado, estado: e[0].toUpperCase(),
+          insignia: 'display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; background: ' + e[1] + '; color: ' + e[2] + '; ' + e[3] };
+      });
+      const q = this.state.q.trim().toLowerCase();
+      const filas = datos.filter((c) => (this.state.filtro === 'todas' || c.estadoId === this.state.filtro) && (!q || (c.cliente + ' ' + c.folio).toLowerCase().includes(q)));
+      const ids = ['todas', 'borrador', 'enviada', 'aceptada', 'vencida', 'anulada'];
+      const filtros = ids.map((id) => {
+        const activo = this.state.filtro === id;
+        return {
+          label: id === 'todas' ? 'Todas' : E[id][0],
+          n: id === 'todas' ? datos.length : datos.filter((c) => c.estadoId === id).length,
+          activo: activo ? 'true' : 'false',
+          pick: () => this.setState({ filtro: id }),
+          estilo: 'height: 32px; padding: 0 12px; border-radius: 999px; font: 600 13px Manrope, sans-serif; cursor: pointer; border: 1px solid ' + (activo ? '#1f1611; background: #1f1611; color: #ffffff;' : '#ead9cb; background: #ffffff; color: #1f1611;')
+        };
+      });
+      return { filas, filtros, q: this.state.q, sinResultados: filas.length === 0, buscar: (ev) => this.setState({ q: ev.target.value }) };
+      }
+      }
+    </script>
+  </body>
+</html>

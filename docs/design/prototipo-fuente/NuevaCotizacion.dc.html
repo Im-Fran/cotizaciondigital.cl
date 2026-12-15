@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Nueva cotización</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+            background: #fffaf6;
+          }
+          a {
+            color: #c2410c;
+          }
+          a:hover {
+            color: #9a3412;
+          }
+          input:focus,
+          select:focus,
+          textarea:focus {
+            outline: none;
+            border-color: #c2410c !important;
+            box-shadow: 0 0 0 3px #ffe4d1;
+          }
+          .cd-cta:hover {
+            background: #9a3412 !important;
+          }
+          .cd-sec:hover {
+            background: #fff1e6 !important;
+          }
+          .cd-ico:hover {
+            background: #fff1e6 !important;
+          }
+        </style>
+      </helmet>
+      <div
+        style="
+          min-height: 1180px;
+          font-family: Manrope, system-ui, sans-serif;
+          color: #1f1611;
+          background: #fffaf6;
+        "
+      >
+        <dc-import name="Encabezado" activo="cotizaciones" hint-size="100%,72px"></dc-import>
+        <main
+          style="
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 24px 32px 48px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+          "
+        >
+          <div
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              justify-content: space-between;
+              align-items: center;
+              gap: 12px;
+            "
+          >
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <a
+                href="Cotizaciones.dc.html"
+                style="font-size: 13px; font-weight: 600; text-decoration: none"
+                >← Cotizaciones</a
+              >
+              <div style="display: flex; align-items: center; gap: 12px">
+                <h1
+                  style="
+                    margin: 0;
+                    font-size: 30px;
+                    line-height: 36px;
+                    font-weight: 700;
+                    letter-spacing: -0.015em;
+                  "
+                >
+                  Cotización N° 0048
+                </h1>
+                <span
+                  style="
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    padding: 2px 8px;
+                    border-radius: 6px;
+                    font-size: 12px;
+                    font-weight: 600;
+                    letter-spacing: 0.04em;
+                    background: #fffaf6;
+                    color: #6b5b50;
+                    box-shadow: inset 0 0 0 1px #ead9cb;
+                  "
+                  ><span
+                    style="width: 6px; height: 6px; border-radius: 50%; background: currentColor"
+                  ></span
+                  >BORRADOR</span
+                >
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap">
+              <a
+                href="Cotizaciones.dc.html"
+                class="cd-sec"
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  height: 44px;
+                  padding: 0 18px;
+                  border: 1px solid #a8988c;
+                  border-radius: 10px;
+                  background: #ffffff;
+                  color: #1f1611;
+                  font-size: 15px;
+                  font-weight: 600;
+                  text-decoration: none;
+                "
+                >Guardar borrador</a
+              >
+              <a
+                href="Cotizaciones.dc.html"
+                class="cd-cta"
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 8px;
+                  height: 44px;
+                  padding: 0 20px;
+                  border-radius: 10px;
+                  background: #c2410c;
+                  color: #ffffff;
+                  font-size: 15px;
+                  font-weight: 600;
+                  text-decoration: none;
+                "
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12l16-8-6 16-2-7-8-1z" /></svg
+                >Enviar cotización
+              </a>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+            <div
+              style="
+                flex: 999 1 560px;
+                min-width: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+              "
+            >
+              <section
+                style="
+                  background: #ffffff;
+                  border: 1px solid #ead9cb;
+                  border-radius: 16px;
+                  padding: 24px;
+                  display: grid;
+                  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                  gap: 16px;
+                "
+              >
+                <h2 style="grid-column: 1 / -1; margin: 0; font-size: 17px; font-weight: 600">
+                  Cliente y condiciones
+                </h2>
+                <div style="display: grid; gap: 6px">
+                  <label for="cl" style="font-size: 13px; font-weight: 600">Contacto</label>
+                  <select
+                    id="cl"
+                    value="{{cliente}}"
+                    onChange="{{setCliente}}"
+                    style="
+                      height: 44px;
+                      padding: 0 10px;
+                      border: 1px solid #a8988c;
+                      border-radius: 10px;
+                      font:
+                        400 15px Manrope,
+                        sans-serif;
+                      color: #1f1611;
+                      background: #ffffff;
+                    "
+                  >
+                    <sc-for list="{{contactos}}" as="k" hint-placeholder-count="4"
+                      ><option value="{{k.id}}">{{k.nombre}}</option></sc-for
+                    >
+                  </select>
+                </div>
+                <div style="display: grid; gap: 6px">
+                  <label for="va" style="font-size: 13px; font-weight: 600">Validez</label>
+                  <select
+                    id="va"
+                    value="{{validez}}"
+                    onChange="{{setValidez}}"
+                    style="
+                      height: 44px;
+                      padding: 0 10px;
+                      border: 1px solid #a8988c;
+                      border-radius: 10px;
+                      font:
+                        400 15px Manrope,
+                        sans-serif;
+                      color: #1f1611;
+                      background: #ffffff;
+                    "
+                  >
+                    <option value="7">7 días</option>
+                    <option value="15">15 días</option>
+                    <option value="30">30 días</option>
+                  </select>
+                </div>
+                <div style="display: grid; gap: 6px">
+                  <label for="de" style="font-size: 13px; font-weight: 600">Descuento</label>
+                  <select
+                    id="de"
+                    value="{{descuento}}"
+                    onChange="{{setDescuento}}"
+                    style="
+                      height: 44px;
+                      padding: 0 10px;
+                      border: 1px solid #a8988c;
+                      border-radius: 10px;
+                      font:
+                        400 15px Manrope,
+                        sans-serif;
+                      color: #1f1611;
+                      background: #ffffff;
+                    "
+                  >
+                    <option value="0">Sin descuento</option>
+                    <option value="5">5 %</option>
+                    <option value="10">10 %</option>
+                    <option value="15">15 %</option>
+                  </select>
+                </div>
+              </section>
+              <section
+                style="
+                  background: #ffffff;
+                  border: 1px solid #ead9cb;
+                  border-radius: 16px;
+                  overflow: hidden;
+                "
+              >
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: 20px 24px 12px;
+                    flex-wrap: wrap;
+                    gap: 8px;
+                  "
+                >
+                  <h2 style="margin: 0; font-size: 17px; font-weight: 600">
+                    Productos y servicios
+                  </h2>
+                  <span style="font-size: 13px; color: #6b5b50">Precios netos, sin IVA</span>
+                </div>
+                <div style="overflow-x: auto">
+                  <table
+                    style="
+                      width: 100%;
+                      border-collapse: collapse;
+                      font-size: 14px;
+                      min-width: 560px;
+                    "
+                  >
+                    <thead>
+                      <tr
+                        style="
+                          text-align: left;
+                          color: #6b5b50;
+                          font-size: 12px;
+                          letter-spacing: 0.04em;
+                        "
+                      >
+                        <th style="padding: 8px 24px; font-weight: 600">PRODUCTO</th>
+                        <th style="padding: 8px; font-weight: 600">CANTIDAD</th>
+                        <th style="padding: 8px; font-weight: 600; text-align: right">PRECIO</th>
+                        <th style="padding: 8px; font-weight: 600; text-align: right">SUBTOTAL</th>
+                        <th style="padding: 8px 24px">
+                          <span style="position: absolute; left: -9999px">Quitar</span>
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <sc-for list="{{items}}" as="it" hint-placeholder-count="3">
+                        <tr style="border-top: 1px solid #ead9cb">
+                          <td style="padding: 12px 24px">
+                            <div style="font-weight: 600">{{it.nombre}}</div>
+                            <div style="font-size: 13px; color: #6b5b50">{{it.unidad}}</div>
+                          </td>
+                          <td style="padding: 12px 8px">
+                            <div
+                              style="
+                                display: inline-flex;
+                                align-items: center;
+                                border: 1px solid #a8988c;
+                                border-radius: 10px;
+                                height: 36px;
+                              "
+                            >
+                              <button
+                                type="button"
+                                onClick="{{it.menos}}"
+                                aria-label="Restar uno"
+                                class="cd-ico"
+                                style="
+                                  width: 34px;
+                                  height: 34px;
+                                  border: 0;
+                                  background: transparent;
+                                  font:
+                                    600 16px Manrope,
+                                    sans-serif;
+                                  color: #1f1611;
+                                  cursor: pointer;
+                                  border-radius: 10px;
+                                "
+                              >
+                                −
+                              </button>
+                              <span
+                                style="
+                                  min-width: 32px;
+                                  text-align: center;
+                                  font-weight: 600;
+                                  font-variant-numeric: tabular-nums;
+                                "
+                                >{{it.cantidad}}</span
+                              >
+                              <button
+                                type="button"
+                                onClick="{{it.mas}}"
+                                aria-label="Sumar uno"
+                                class="cd-ico"
+                                style="
+                                  width: 34px;
+                                  height: 34px;
+                                  border: 0;
+                                  background: transparent;
+                                  font:
+                                    600 16px Manrope,
+                                    sans-serif;
+                                  color: #1f1611;
+                                  cursor: pointer;
+                                  border-radius: 10px;
+                                "
+                              >
+                                +
+                              </button>
+                            </div>
+                          </td>
+                          <td
+                            style="
+                              padding: 12px 8px;
+                              text-align: right;
+                              font-variant-numeric: tabular-nums;
+                            "
+                          >
+                            {{it.precioTxt}}
+                          </td>
+                          <td
+                            style="
+                              padding: 12px 8px;
+                              text-align: right;
+                              font-weight: 700;
+                              font-variant-numeric: tabular-nums;
+                            "
+                          >
+                            {{it.subtotalTxt}}
+                          </td>
+                          <td style="padding: 12px 24px; text-align: right">
+                            <button
+                              type="button"
+                              onClick="{{it.quitar}}"
+                              aria-label="Quitar producto"
+                              class="cd-ico"
+                              style="
+                                width: 36px;
+                                height: 36px;
+                                border: 0;
+                                border-radius: 10px;
+                                background: transparent;
+                                color: #b91c1c;
+                                cursor: pointer;
+                              "
+                            >
+                              <svg
+                                width="18"
+                                height="18"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                              >
+                                <path d="M5 7h14M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+                              </svg>
+                            </button>
+                          </td>
+                        </tr>
+                      </sc-for>
+                    </tbody>
+                  </table>
+                </div>
+                <div
+                  style="
+                    border-top: 1px solid #ead9cb;
+                    padding: 16px 24px;
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 8px;
+                    align-items: center;
+                    background: #fffaf6;
+                  "
+                >
+                  <span style="font-size: 13px; font-weight: 600; color: #6b5b50; margin-right: 4px"
+                    >Agregar del catálogo:</span
+                  >
+                  <sc-for list="{{catalogo}}" as="p" hint-placeholder-count="4">
+                    <button
+                      type="button"
+                      onClick="{{p.agregar}}"
+                      class="cd-sec"
+                      style="
+                        height: 32px;
+                        padding: 0 12px;
+                        border: 1px solid #a8988c;
+                        border-radius: 999px;
+                        background: #ffffff;
+                        font:
+                          600 13px Manrope,
+                          sans-serif;
+                        color: #1f1611;
+                        cursor: pointer;
+                      "
+                    >
+                      + {{p.nombre}}
+                    </button>
+                  </sc-for>
+                </div>
+              </section>
+              <section
+                style="
+                  background: #ffffff;
+                  border: 1px solid #ead9cb;
+                  border-radius: 16px;
+                  padding: 24px;
+                  display: grid;
+                  gap: 6px;
+                "
+              >
+                <label for="no" style="font-size: 13px; font-weight: 600"
+                  >Notas para el cliente</label
+                >
+                <textarea
+                  id="no"
+                  style="
+                    min-height: 80px;
+                    padding: 10px 12px;
+                    border: 1px solid #a8988c;
+                    border-radius: 10px;
+                    font:
+                      400 15px/22px Manrope,
+                      sans-serif;
+                    color: #1f1611;
+                    resize: vertical;
+                  "
+                >
+Entrega en sus dependencias el día del evento antes de las 8:00. Forma de pago: 50 % al aceptar y 50 % contra entrega.</textarea>
+              </section>
+            </div>
+            <aside
+              style="
+                flex: 1 1 380px;
+                min-width: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+              "
+            >
+              <span
+                style="font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: #6b5b50"
+                >VISTA PREVIA</span
+              >
+              <article
+                style="
+                  background: #ffffff;
+                  border-radius: 4px;
+                  box-shadow: 0 8px 32px rgba(31, 22, 17, 0.14);
+                  padding: 32px 28px;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 20px;
+                  font-size: 13px;
+                  line-height: 18px;
+                "
+              >
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: flex-start;
+                    gap: 12px;
+                  "
+                >
+                  <div style="display: flex; gap: 10px; align-items: center">
+                    <svg width="40" height="40" viewBox="0 0 28 28" aria-hidden="true">
+                      <rect width="28" height="28" rx="8" fill="#ffe4d1" />
+                      <rect x="12" y="0" width="16" height="16" rx="8" fill="#ff6a13" />
+                      <text
+                        x="9"
+                        y="20"
+                        font-family="Manrope, sans-serif"
+                        font-size="13"
+                        font-weight="800"
+                        fill="#1f1611"
+                        text-anchor="middle"
+                      >
+                        P
+                      </text>
+                    </svg>
+                    <div>
+                      <div style="font-weight: 700; font-size: 14px">Panadería Los Aromos</div>
+                      <div style="color: #6b5b50">RUT 76.123.456-7</div>
+                    </div>
+                  </div>
+                  <div style="text-align: right">
+                    <div
+                      style="
+                        font-size: 11px;
+                        font-weight: 600;
+                        letter-spacing: 0.04em;
+                        color: #9a3412;
+                      "
+                    >
+                      COTIZACIÓN
+                    </div>
+                    <div
+                      style="font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums"
+                    >
+                      N° 0048
+                    </div>
+                    <div style="color: #6b5b50">29 nov 2026</div>
+                  </div>
+                </div>
+                <div
+                  style="
+                    background: #fffaf6;
+                    border-radius: 8px;
+                    padding: 12px 14px;
+                    display: flex;
+                    justify-content: space-between;
+                    gap: 12px;
+                    flex-wrap: wrap;
+                  "
+                >
+                  <div>
+                    <div style="color: #6b5b50">Para</div>
+                    <div style="font-weight: 700">{{clienteNombre}}</div>
+                    <div style="color: #6b5b50">{{clienteMail}}</div>
+                  </div>
+                  <div style="text-align: right">
+                    <div style="color: #6b5b50">Válida por</div>
+                    <div style="font-weight: 700">{{validez}} días</div>
+                  </div>
+                </div>
+                <div style="display: flex; flex-direction: column">
+                  <sc-for list="{{items}}" as="it" hint-placeholder-count="3">
+                    <div
+                      style="
+                        display: flex;
+                        justify-content: space-between;
+                        gap: 12px;
+                        padding: 8px 0;
+                        border-bottom: 1px solid #ead9cb;
+                      "
+                    >
+                      <span>{{it.cantidad}} × {{it.nombre}}</span
+                      ><span style="font-variant-numeric: tabular-nums; white-space: nowrap"
+                        >{{it.subtotalTxt}}</span
+                      >
+                    </div>
+                  </sc-for>
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    flex-direction: column;
+                    gap: 6px;
+                    font-variant-numeric: tabular-nums;
+                  "
+                >
+                  <div style="display: flex; justify-content: space-between">
+                    <span style="color: #6b5b50">Neto</span><span>{{netoTxt}}</span>
+                  </div>
+                  <sc-if value="{{hayDescuento}}" hint-placeholder-val="{{ false }}"
+                    ><div style="display: flex; justify-content: space-between">
+                      <span style="color: #6b5b50">Descuento {{descuento}} %</span
+                      ><span>−{{descTxt}}</span>
+                    </div></sc-if
+                  >
+                  <div style="display: flex; justify-content: space-between">
+                    <span style="color: #6b5b50">IVA 19 %</span><span>{{ivaTxt}}</span>
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      align-items: baseline;
+                      border-top: 2px solid #1f1611;
+                      padding-top: 10px;
+                      margin-top: 4px;
+                    "
+                  >
+                    <span style="font-weight: 700; font-size: 14px">Total</span
+                    ><span style="font-weight: 800; font-size: 22px; line-height: 28px"
+                      >{{totalTxt}}</span
+                    >
+                  </div>
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: flex-end;
+                    gap: 16px;
+                    padding-top: 8px;
+                  "
+                >
+                  <div style="display: flex; flex-direction: column; gap: 4px; width: 180px">
+                    <svg width="140" height="44" viewBox="0 0 140 44" aria-hidden="true">
+                      <path
+                        d="M6 32c6-18 18-26 20-14s-14 22-6 24 14-30 24-26-2 20 8 20 14-14 22-10 10 8 22 2 18-14 26-12"
+                        fill="none"
+                        stroke="#1f1611"
+                        stroke-width="2.4"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                    <div style="height: 3px; border-radius: 2px; background: #ff6a13"></div>
+                    <span style="color: #6b5b50">Francisco Solís · Panadería Los Aromos</span>
+                  </div>
+                  <span style="font-size: 11px; color: #6b5b50">CotizacionDigital</span>
+                </div>
+              </article>
+            </aside>
+          </div>
+        </main>
+      </div>
+    </x-dc>
+    <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1180}}'>
+      class Component extends DCLogic {
+      constructor(props) {
+      super(props);
+      this.state = { cliente: 'c1', validez: '15', descuento: '0', items: [{ id: 'p1', cantidad: 120 }, { id: 'p3', cantidad: 40 }, { id: 'p4', cantidad: 2 }] };
+      }
+      renderVals() {
+      const fmt = (n) => '$' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      const productos = {
+        p1: { nombre: 'Marraqueta', unidad: 'Por unidad', precio: 250 },
+        p2: { nombre: 'Hallulla', unidad: 'Por unidad', precio: 230 },
+        p3: { nombre: 'Pan de masa madre', unidad: 'Hogaza 800 g', precio: 4500 },
+        p4: { nombre: 'Torta de mil hojas', unidad: '30 personas', precio: 38000 },
+        p5: { nombre: 'Despacho a domicilio', unidad: 'Servicio', precio: 6000 }
+      };
+      const contactos = [
+        { id: 'c1', nombre: 'Constructora Peñalolén', mail: 'compras@cpenalolen.cl' },
+        { id: 'c2', nombre: 'Hotel Plaza Ñuñoa', mail: 'eventos@hotelplaza.cl' },
+        { id: 'c3', nombre: 'Colegio San Andrés', mail: 'administracion@csandres.cl' },
+        { id: 'c4', nombre: 'Restaurante El Aromo', mail: 'contacto@elaromo.cl' }
+      ];
+      const s = this.state;
+      const upd = (id, f) => this.setState({ items: s.items.map((x) => (x.id === id ? { ...x, cantidad: f(x.cantidad) } : x)) });
+      const items = s.items.map((x) => {
+        const p = productos[x.id];
+        const sub = p.precio * x.cantidad;
+        return { ...p, cantidad: x.cantidad, sub, precioTxt: fmt(p.precio), subtotalTxt: fmt(sub),
+          mas: () => upd(x.id, (c) => c + 1),
+          menos: () => upd(x.id, (c) => Math.max(1, c - 1)),
+          quitar: () => this.setState({ items: s.items.filter((y) => y.id !== x.id) }) };
+      });
+      const catalogo = Object.keys(productos).filter((id) => !s.items.some((x) => x.id === id)).map((id) => ({
+        nombre: productos[id].nombre,
+        agregar: () => this.setState({ items: [...s.items, { id, cantidad: 1 }] })
+      }));
+      const neto = items.reduce((a, b) => a + b.sub, 0);
+      const d = Number(s.descuento);
+      const desc = Math.round(neto * d / 100);
+      const base = neto - desc;
+      const iva = Math.round(base * 0.19);
+      const c = contactos.find((k) => k.id === s.cliente) || contactos[0];
+      return {
+        items, catalogo, contactos, cliente: s.cliente, validez: s.validez, descuento: s.descuento,
+        clienteNombre: c.nombre, clienteMail: c.mail,
+        netoTxt: fmt(neto), descTxt: fmt(desc), ivaTxt: fmt(iva), totalTxt: fmt(base + iva), hayDescuento: d > 0,
+        setCliente: (ev) => this.setState({ cliente: ev.target.value }),
+        setValidez: (ev) => this.setState({ validez: ev.target.value }),
+        setDescuento: (ev) => this.setState({ descuento: ev.target.value })
+      };
+      }
+      }
+    </script>
+  </body>
+</html>

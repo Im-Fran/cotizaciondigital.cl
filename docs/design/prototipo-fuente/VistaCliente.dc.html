@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Cotización para el cliente</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+            background: #fffaf6;
+          }
+          a {
+            color: #c2410c;
+          }
+          a:hover {
+            color: #9a3412;
+          }
+          input:focus,
+          textarea:focus {
+            outline: none;
+            border-color: #c2410c !important;
+            box-shadow: 0 0 0 3px #ffe4d1;
+          }
+          button:focus-visible,
+          a:focus-visible {
+            outline: 3px solid #ffe4d1;
+            outline-offset: 2px;
+          }
+          .cd-cta:hover:not(:disabled) {
+            background: #9a3412 !important;
+          }
+          .cd-sec:hover {
+            background: #fff1e6 !important;
+          }
+          .cd-opc:hover {
+            border-color: #c2410c !important;
+          }
+        </style>
+      </helmet>
+      <div
+        style="
+          min-height: 1200px;
+          font-family: Manrope, system-ui, sans-serif;
+          color: #1f1611;
+          background: #fffaf6;
+          display: flex;
+          flex-direction: column;
+        "
+      >
+        <header style="background: #ffffff; border-bottom: 1px solid #ead9cb">
+          <div
+            style="
+              max-width: 1120px;
+              margin: 0 auto;
+              padding: 14px 32px;
+              box-sizing: border-box;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              gap: 16px;
+              flex-wrap: wrap;
+            "
+          >
+            <div style="display: flex; gap: 12px; align-items: center">
+              <svg width="44" height="44" viewBox="0 0 28 28" aria-hidden="true">
+                <rect width="28" height="28" rx="8" fill="#ffe4d1" />
+                <rect x="12" y="0" width="16" height="16" rx="8" fill="#ff6a13" />
+                <text
+                  x="9"
+                  y="20"
+                  font-family="Manrope, sans-serif"
+                  font-size="13"
+                  font-weight="800"
+                  fill="#1f1611"
+                  text-anchor="middle"
+                >
+                  P
+                </text>
+              </svg>
+              <div>
+                <div style="font-weight: 700; font-size: 17px">Panadería Los Aromos</div>
+                <div style="font-size: 13px; color: #6b5b50">Te envió una cotización</div>
+              </div>
+            </div>
+            <a
+              href="#"
+              class="cd-sec"
+              style="
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                height: 40px;
+                padding: 0 16px;
+                border: 1px solid #a8988c;
+                border-radius: 10px;
+                background: #ffffff;
+                color: #1f1611;
+                font-size: 14px;
+                font-weight: 600;
+                text-decoration: none;
+              "
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg
+              >Descargar PDF
+            </a>
+          </div>
+        </header>
+
+        <main
+          style="
+            flex: 1;
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 28px 32px 48px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+          "
+        >
+          <sc-if value="{{esPendiente}}" hint-placeholder-val="{{ true }}">
+            <div
+              role="status"
+              style="
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 14px 18px;
+                border-radius: 10px;
+                background: #fff1e6;
+                border: 1px solid #ffe4d1;
+                font-size: 15px;
+              "
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#9a3412"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+              <span
+                >Esta cotización es válida hasta el <strong>14 de diciembre de 2026</strong>. Te
+                quedan 15 días para responder.</span
+              >
+            </div>
+          </sc-if>
+          <sc-if value="{{esAceptada}}" hint-placeholder-val="{{ false }}">
+            <div
+              role="status"
+              style="
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 14px 18px;
+                border-radius: 10px;
+                background: #e8f5ec;
+                border: 1px solid #bfe3cb;
+                font-size: 15px;
+                color: #14532d;
+              "
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#15803d"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12l5 5 9-10" />
+              </svg>
+              <span
+                ><strong>Aceptaste esta cotización</strong> el 29 de noviembre de 2026. Panadería
+                Los Aromos ya recibió tu respuesta.</span
+              >
+            </div>
+          </sc-if>
+          <sc-if value="{{esRechazada}}" hint-placeholder-val="{{ false }}">
+            <div
+              role="status"
+              style="
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 14px 18px;
+                border-radius: 10px;
+                background: #fdecec;
+                border: 1px solid #f5c6c6;
+                font-size: 15px;
+                color: #7f1d1d;
+              "
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#b91c1c"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+              <span
+                ><strong>Rechazaste esta cotización.</strong> Le avisamos a Panadería Los Aromos
+                junto con tu motivo.</span
+              >
+            </div>
+          </sc-if>
+          <sc-if value="{{esVencida}}" hint-placeholder-val="{{ false }}">
+            <div
+              role="status"
+              style="
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 14px 18px;
+                border-radius: 10px;
+                background: #fdf4dc;
+                border: 1px solid #f1dfa8;
+                font-size: 15px;
+                color: #713f12;
+              "
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#a16207"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3l10 18H2z" />
+                <path d="M12 10v4M12 17.5v.5" />
+              </svg>
+              <span
+                ><strong>Esta cotización venció</strong> el 14 de diciembre de 2026. Los precios
+                pueden haber cambiado.</span
+              >
+            </div>
+          </sc-if>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+            <article
+              style="
+                flex: 999 1 560px;
+                min-width: 0;
+                background: #ffffff;
+                border-radius: 16px;
+                border: 1px solid #ead9cb;
+                box-shadow: 0 2px 8px rgba(31, 22, 17, 0.06);
+                padding: 40px;
+                box-sizing: border-box;
+                display: flex;
+                flex-direction: column;
+                gap: 28px;
+              "
+            >
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: flex-start;
+                  gap: 16px;
+                  flex-wrap: wrap;
+                "
+              >
+                <div style="font-size: 14px; line-height: 20px; color: #6b5b50">
+                  <div style="font-weight: 700; font-size: 17px; color: #1f1611">
+                    Panadería Los Aromos SpA
+                  </div>
+                  <div>RUT 76.123.456-7 · Elaboración de pan y pastelería</div>
+                  <div>Av. Irarrázaval 2450, Ñuñoa</div>
+                  <div>+56 9 8765 4321 · ventas@losaromos.cl</div>
+                </div>
+                <div style="text-align: right">
+                  <div
+                    style="
+                      font-size: 12px;
+                      font-weight: 600;
+                      letter-spacing: 0.04em;
+                      color: #9a3412;
+                    "
+                  >
+                    COTIZACIÓN
+                  </div>
+                  <div
+                    style="
+                      font-weight: 800;
+                      font-size: 26px;
+                      line-height: 32px;
+                      font-variant-numeric: tabular-nums;
+                    "
+                  >
+                    N° 0048
+                  </div>
+                  <div style="font-size: 14px; color: #6b5b50">Emitida el 29 nov 2026</div>
+                </div>
+              </div>
+
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                  gap: 16px;
+                  background: #fffaf6;
+                  border-radius: 10px;
+                  padding: 16px 20px;
+                  font-size: 14px;
+                  line-height: 20px;
+                "
+              >
+                <div>
+                  <div style="color: #6b5b50">Para</div>
+                  <div style="font-weight: 700">Constructora Peñalolén Ltda.</div>
+                  <div style="color: #6b5b50">Atención: María José Contreras</div>
+                </div>
+                <div>
+                  <div style="color: #6b5b50">Válida hasta</div>
+                  <div style="font-weight: 700">14 dic 2026</div>
+                  <div style="color: #6b5b50">15 días</div>
+                </div>
+                <div>
+                  <div style="color: #6b5b50">Moneda</div>
+                  <div style="font-weight: 700">Pesos chilenos (CLP)</div>
+                </div>
+              </div>
+
+              <div style="overflow-x: auto">
+                <table
+                  style="width: 100%; border-collapse: collapse; font-size: 15px; min-width: 520px"
+                >
+                  <thead>
+                    <tr
+                      style="
+                        text-align: left;
+                        color: #6b5b50;
+                        font-size: 12px;
+                        letter-spacing: 0.04em;
+                        border-bottom: 2px solid #1f1611;
+                      "
+                    >
+                      <th style="padding: 8px 0; font-weight: 600">DESCRIPCIÓN</th>
+                      <th style="padding: 8px; font-weight: 600; text-align: right">CANT.</th>
+                      <th style="padding: 8px; font-weight: 600; text-align: right">PRECIO NETO</th>
+                      <th style="padding: 8px 0; font-weight: 600; text-align: right">SUBTOTAL</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <sc-for list="{{items}}" as="it" hint-placeholder-count="3">
+                      <tr style="border-bottom: 1px solid #ead9cb">
+                        <td style="padding: 14px 0">
+                          <div style="font-weight: 600">{{it.nombre}}</div>
+                          <div style="font-size: 13px; color: #6b5b50">{{it.unidad}}</div>
+                        </td>
+                        <td
+                          style="
+                            padding: 14px 8px;
+                            text-align: right;
+                            font-variant-numeric: tabular-nums;
+                          "
+                        >
+                          {{it.cantidad}}
+                        </td>
+                        <td
+                          style="
+                            padding: 14px 8px;
+                            text-align: right;
+                            font-variant-numeric: tabular-nums;
+                          "
+                        >
+                          {{it.precioTxt}}
+                        </td>
+                        <td
+                          style="
+                            padding: 14px 0;
+                            text-align: right;
+                            font-weight: 700;
+                            font-variant-numeric: tabular-nums;
+                          "
+                        >
+                          {{it.subtotalTxt}}
+                        </td>
+                      </tr>
+                    </sc-for>
+                  </tbody>
+                </table>
+              </div>
+
+              <div style="display: flex; justify-content: flex-end">
+                <div
+                  style="
+                    width: 300px;
+                    max-width: 100%;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 8px;
+                    font-size: 15px;
+                    font-variant-numeric: tabular-nums;
+                  "
+                >
+                  <div style="display: flex; justify-content: space-between">
+                    <span style="color: #6b5b50">Neto</span><span>{{netoTxt}}</span>
+                  </div>
+                  <div style="display: flex; justify-content: space-between">
+                    <span style="color: #6b5b50">IVA 19 %</span><span>{{ivaTxt}}</span>
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      align-items: baseline;
+                      border-top: 2px solid #1f1611;
+                      padding-top: 12px;
+                      margin-top: 4px;
+                    "
+                  >
+                    <span style="font-weight: 700">Total</span
+                    ><span style="font-weight: 800; font-size: 28px; line-height: 34px"
+                      >{{totalTxt}}</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div style="display: grid; gap: 6px; font-size: 14px; line-height: 21px">
+                <div
+                  style="font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: #6b5b50"
+                >
+                  CONDICIONES
+                </div>
+                <p style="margin: 0">
+                  Entrega en sus dependencias el día del evento antes de las 8:00. Forma de pago: 50
+                  % al aceptar y 50 % contra entrega.
+                </p>
+              </div>
+
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: flex-end;
+                  gap: 16px;
+                  flex-wrap: wrap;
+                "
+              >
+                <div style="display: flex; flex-direction: column; gap: 4px; width: 220px">
+                  <svg width="160" height="50" viewBox="0 0 140 44" aria-hidden="true">
+                    <path
+                      d="M6 32c6-18 18-26 20-14s-14 22-6 24 14-30 24-26-2 20 8 20 14-14 22-10 10 8 22 2 18-14 26-12"
+                      fill="none"
+                      stroke="#1f1611"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  <div style="height: 4px; border-radius: 2px; background: #ff6a13"></div>
+                  <span style="font-size: 13px; color: #6b5b50"
+                    >Francisco Solís · Administrador</span
+                  >
+                </div>
+                <sc-if value="{{esAceptada}}" hint-placeholder-val="{{ false }}">
+                  <div
+                    style="
+                      display: flex;
+                      flex-direction: column;
+                      gap: 4px;
+                      width: 220px;
+                      text-align: right;
+                    "
+                  >
+                    <div style="font-size: 20px; font-weight: 700; color: #15803d">Aceptada</div>
+                    <div style="height: 4px; border-radius: 2px; background: #15803d"></div>
+                    <span style="font-size: 13px; color: #6b5b50">{{firmante}} · 29 nov 2026</span>
+                  </div>
+                </sc-if>
+              </div>
+            </article>
+
+            <aside
+              style="
+                flex: 1 1 300px;
+                min-width: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+              "
+            >
+              <section
+                style="
+                  background: #ffffff;
+                  border: 1px solid #ead9cb;
+                  border-radius: 16px;
+                  padding: 24px;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 16px;
+                "
+              >
+                <div>
+                  <div style="font-size: 13px; color: #6b5b50">Total a pagar</div>
+                  <div
+                    style="
+                      font-size: 30px;
+                      line-height: 36px;
+                      font-weight: 800;
+                      font-variant-numeric: tabular-nums;
+                    "
+                  >
+                    {{totalTxt}}
+                  </div>
+                  <div style="font-size: 13px; color: #6b5b50">IVA incluido</div>
+                </div>
+
+                <sc-if value="{{verAcciones}}" hint-placeholder-val="{{ true }}">
+                  <div style="display: flex; flex-direction: column; gap: 10px">
+                    <button
+                      type="button"
+                      onClick="{{irAceptar}}"
+                      class="cd-cta"
+                      style="
+                        height: 48px;
+                        border: 0;
+                        border-radius: 10px;
+                        background: #c2410c;
+                        color: #ffffff;
+                        font:
+                          700 16px Manrope,
+                          sans-serif;
+                        cursor: pointer;
+                      "
+                    >
+                      Aceptar cotización
+                    </button>
+                    <button
+                      type="button"
+                      onClick="{{irRechazar}}"
+                      class="cd-sec"
+                      style="
+                        height: 48px;
+                        border: 1px solid #a8988c;
+                        border-radius: 10px;
+                        background: #ffffff;
+                        color: #1f1611;
+                        font:
+                          600 16px Manrope,
+                          sans-serif;
+                        cursor: pointer;
+                      "
+                    >
+                      Rechazar
+                    </button>
+                    <a
+                      href="mailto:ventas@losaromos.cl?subject=Consulta%20cotizaci%C3%B3n%20N%C2%B0%200048"
+                      style="font-size: 14px; font-weight: 600; text-align: center; padding: 6px 0"
+                      >Tengo una pregunta</a
+                    >
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{verFormAceptar}}" hint-placeholder-val="{{ false }}">
+                  <div
+                    style="
+                      display: flex;
+                      flex-direction: column;
+                      gap: 14px;
+                      border-top: 1px solid #ead9cb;
+                      padding-top: 16px;
+                    "
+                  >
+                    <h2 style="margin: 0; font-size: 17px; font-weight: 600">
+                      Confirma tu aceptación
+                    </h2>
+                    <div style="display: grid; gap: 6px">
+                      <label for="fn" style="font-size: 13px; font-weight: 600">Tu nombre</label>
+                      <input
+                        id="fn"
+                        value="{{firmante}}"
+                        onInput="{{setFirmante}}"
+                        style="
+                          height: 44px;
+                          padding: 0 12px;
+                          border: 1px solid #a8988c;
+                          border-radius: 10px;
+                          font:
+                            400 15px Manrope,
+                            sans-serif;
+                          color: #1f1611;
+                        "
+                      />
+                    </div>
+                    <div style="display: grid; gap: 6px">
+                      <label for="oc" style="font-size: 13px; font-weight: 600"
+                        >Orden de compra
+                        <span style="font-weight: 400; color: #6b5b50">(opcional)</span></label
+                      >
+                      <input
+                        id="oc"
+                        placeholder="Ej: OC-2026-118"
+                        style="
+                          height: 44px;
+                          padding: 0 12px;
+                          border: 1px solid #a8988c;
+                          border-radius: 10px;
+                          font:
+                            400 15px Manrope,
+                            sans-serif;
+                          color: #1f1611;
+                        "
+                      />
+                    </div>
+                    <label
+                      style="
+                        display: flex;
+                        gap: 10px;
+                        align-items: flex-start;
+                        font-size: 14px;
+                        line-height: 20px;
+                        cursor: pointer;
+                      "
+                    >
+                      <input
+                        type="checkbox"
+                        checked="{{acepto}}"
+                        onChange="{{toggleAcepto}}"
+                        style="width: 18px; height: 18px; margin: 1px 0 0; accent-color: #c2410c"
+                      />
+                      <span>Acepto el detalle, el total y las condiciones de esta cotización.</span>
+                    </label>
+                    <button
+                      type="button"
+                      onClick="{{confirmarAceptar}}"
+                      disabled="{{noPuedeAceptar}}"
+                      class="cd-cta"
+                      style="height: 48px; border: 0; border-radius: 10px; background: {{fondoAceptar}}; color: {{textoAceptar}}; font: 700 16px Manrope, sans-serif; cursor: {{cursorAceptar}}"
+                    >
+                      Confirmar y aceptar
+                    </button>
+                    <button
+                      type="button"
+                      onClick="{{volver}}"
+                      style="
+                        height: 36px;
+                        border: 0;
+                        background: transparent;
+                        color: #c2410c;
+                        font:
+                          600 14px Manrope,
+                          sans-serif;
+                        cursor: pointer;
+                      "
+                    >
+                      Volver
+                    </button>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{verFormRechazar}}" hint-placeholder-val="{{ false }}">
+                  <div
+                    style="
+                      display: flex;
+                      flex-direction: column;
+                      gap: 14px;
+                      border-top: 1px solid #ead9cb;
+                      padding-top: 16px;
+                    "
+                  >
+                    <h2 style="margin: 0; font-size: 17px; font-weight: 600">
+                      ¿Por qué la rechazas?
+                    </h2>
+                    <p style="margin: 0; font-size: 14px; color: #6b5b50">
+                      Tu respuesta le ayuda al negocio a mejorar su próxima propuesta.
+                    </p>
+                    <div
+                      role="radiogroup"
+                      aria-label="Motivo"
+                      style="display: flex; flex-direction: column; gap: 8px"
+                    >
+                      <sc-for list="{{motivos}}" as="m" hint-placeholder-count="4">
+                        <button
+                          type="button"
+                          role="radio"
+                          aria-checked="{{m.activo}}"
+                          onClick="{{m.elegir}}"
+                          class="cd-opc"
+                          style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 1px solid {{m.borde}}; border-radius: 10px; background: {{m.fondo}}; font: 500 15px Manrope, sans-serif; color: #1f1611; text-align: left; cursor: pointer"
+                        >
+                          <span
+                            style="width: 16px; height: 16px; border-radius: 50%; box-sizing: border-box; border: {{m.punto}}; flex: none"
+                          ></span
+                          >{{m.texto}}
+                        </button>
+                      </sc-for>
+                    </div>
+                    <div style="display: grid; gap: 6px">
+                      <label for="cm" style="font-size: 13px; font-weight: 600"
+                        >Comentario
+                        <span style="font-weight: 400; color: #6b5b50">(opcional)</span></label
+                      >
+                      <textarea
+                        id="cm"
+                        style="
+                          min-height: 72px;
+                          padding: 10px 12px;
+                          border: 1px solid #a8988c;
+                          border-radius: 10px;
+                          font:
+                            400 15px/22px Manrope,
+                            sans-serif;
+                          color: #1f1611;
+                          resize: vertical;
+                        "
+                      ></textarea>
+                    </div>
+                    <button
+                      type="button"
+                      onClick="{{confirmarRechazar}}"
+                      style="
+                        height: 48px;
+                        border: 0;
+                        border-radius: 10px;
+                        background: #b91c1c;
+                        color: #ffffff;
+                        font:
+                          700 16px Manrope,
+                          sans-serif;
+                        cursor: pointer;
+                      "
+                    >
+                      Rechazar cotización
+                    </button>
+                    <button
+                      type="button"
+                      onClick="{{volver}}"
+                      style="
+                        height: 36px;
+                        border: 0;
+                        background: transparent;
+                        color: #c2410c;
+                        font:
+                          600 14px Manrope,
+                          sans-serif;
+                        cursor: pointer;
+                      "
+                    >
+                      Volver
+                    </button>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{esAceptada}}" hint-placeholder-val="{{ false }}">
+                  <div
+                    style="
+                      display: flex;
+                      flex-direction: column;
+                      gap: 10px;
+                      border-top: 1px solid #ead9cb;
+                      padding-top: 16px;
+                      font-size: 14px;
+                      line-height: 20px;
+                    "
+                  >
+                    <div style="font-weight: 700; font-size: 15px">¿Qué sigue?</div>
+                    <div>
+                      Panadería Los Aromos se pondrá en contacto contigo para coordinar el pago del
+                      50 % y la entrega.
+                    </div>
+                    <div style="color: #6b5b50">Te enviamos una copia a compras@cpenalolen.cl.</div>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{esRechazada}}" hint-placeholder-val="{{ false }}">
+                  <div
+                    style="
+                      display: flex;
+                      flex-direction: column;
+                      gap: 10px;
+                      border-top: 1px solid #ead9cb;
+                      padding-top: 16px;
+                      font-size: 14px;
+                      line-height: 20px;
+                    "
+                  >
+                    <div>
+                      <span style="color: #6b5b50">Motivo:</span> <strong>{{motivoTxt}}</strong>
+                    </div>
+                    <button
+                      type="button"
+                      onClick="{{volver}}"
+                      class="cd-sec"
+                      style="
+                        height: 44px;
+                        border: 1px solid #a8988c;
+                        border-radius: 10px;
+                        background: #ffffff;
+                        color: #1f1611;
+                        font:
+                          600 15px Manrope,
+                          sans-serif;
+                        cursor: pointer;
+                      "
+                    >
+                      Cambiar mi respuesta
+                    </button>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{esVencida}}" hint-placeholder-val="{{ false }}">
+                  <a
+                    href="mailto:ventas@losaromos.cl?subject=Nueva%20cotizaci%C3%B3n"
+                    class="cd-cta"
+                    style="
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      height: 48px;
+                      border-radius: 10px;
+                      background: #c2410c;
+                      color: #ffffff;
+                      font-size: 16px;
+                      font-weight: 700;
+                      text-decoration: none;
+                    "
+                    >Pedir una cotización nueva</a
+                  >
+                </sc-if>
+              </section>
+
+              <section
+                style="
+                  background: #ffffff;
+                  border: 1px solid #ead9cb;
+                  border-radius: 16px;
+                  padding: 20px 24px;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 6px;
+                  font-size: 14px;
+                  line-height: 20px;
+                "
+              >
+                <div style="font-weight: 700">¿Dudas?</div>
+                <div>Francisco Solís</div>
+                <a href="mailto:ventas@losaromos.cl">ventas@losaromos.cl</a>
+                <a href="tel:+56987654321">+56 9 8765 4321</a>
+              </section>
+            </aside>
+          </div>
+        </main>
+
+        <footer style="border-top: 1px solid #ead9cb; background: #ffffff">
+          <div
+            style="
+              max-width: 1120px;
+              margin: 0 auto;
+              padding: 18px 32px;
+              box-sizing: border-box;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              gap: 12px;
+              flex-wrap: wrap;
+              font-size: 13px;
+              color: #6b5b50;
+            "
+          >
+            <span style="display: inline-flex; align-items: center; gap: 8px"
+              >Enviada con
+              <img
+                src="/_blob/04eb0db1226204305ba6242c13541f0d"
+                alt="CotizacionDigital"
+                style="height: 22px"
+            /></span>
+            <span>Hecho con ☕ por <a href="https://fsolism.cl">FranciscoSolis E.I.R.L.</a></span>
+          </div>
+        </footer>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"estado":{"editor":"enum","options":["pendiente","aceptada","rechazada","vencida"],"default":"pendiente"},"$preview":{"width":1280,"height":1200}}'
+    >
+      class Component extends DCLogic {
+      constructor(props) {
+      super(props);
+      this.state = { paso: null, firmante: 'María José Contreras', acepto: false, motivo: 'precio' };
+      }
+      renderVals() {
+      const fmt = (n) => '$' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      const items = [
+        { nombre: 'Marraqueta', unidad: 'Por unidad', precio: 250, cantidad: 120 },
+        { nombre: 'Pan de masa madre', unidad: 'Hogaza 800 g', precio: 4500, cantidad: 40 },
+        { nombre: 'Torta de mil hojas', unidad: '30 personas', precio: 38000, cantidad: 2 }
+      ].map((p) => ({ ...p, precioTxt: fmt(p.precio), subtotalTxt: fmt(p.precio * p.cantidad), sub: p.precio * p.cantidad }));
+      const neto = items.reduce((a, b) => a + b.sub, 0);
+      const iva = Math.round(neto * 0.19);
+      const s = this.state;
+      const base = { pendiente: 'ver', aceptada: 'aceptada', rechazada: 'rechazada', vencida: 'vencida' }[this.props.estado ?? 'pendiente'] ?? 'ver';
+      const paso = s.paso ?? base;
+      const opciones = [
+        { id: 'precio', texto: 'El precio es muy alto' },
+        { id: 'plazo', texto: 'No calza con mis plazos' },
+        { id: 'otra', texto: 'Elegimos otra opción' },
+        { id: 'otro', texto: 'Otro motivo' }
+      ];
+      const motivos = opciones.map((o) => {
+        const on = s.motivo === o.id;
+        return { texto: o.texto, activo: on ? 'true' : 'false',
+          borde: on ? '#c2410c' : '#ead9cb', fondo: on ? '#fff1e6' : '#ffffff',
+          punto: on ? '5px solid #c2410c' : '1.5px solid #a8988c',
+          elegir: () => this.setState({ motivo: o.id }) };
+      });
+      const puede = s.acepto && s.firmante.trim().length > 1;
+      return {
+        items, netoTxt: fmt(neto), ivaTxt: fmt(iva), totalTxt: fmt(neto + iva),
+        esPendiente: paso === 'ver' || paso === 'aceptar' || paso === 'rechazar',
+        esAceptada: paso === 'aceptada', esRechazada: paso === 'rechazada', esVencida: paso === 'vencida',
+        verAcciones: paso === 'ver', verFormAceptar: paso === 'aceptar', verFormRechazar: paso === 'rechazar',
+        firmante: s.firmante, acepto: s.acepto, motivos,
+        motivoTxt: (opciones.find((o) => o.id === s.motivo) || opciones[0]).texto,
+        noPuedeAceptar: !puede, fondoAceptar: puede ? '#c2410c' : '#ead9cb', textoAceptar: puede ? '#ffffff' : '#6b5b50', cursorAceptar: puede ? 'pointer' : 'not-allowed',
+        irAceptar: () => this.setState({ paso: 'aceptar' }),
+        irRechazar: () => this.setState({ paso: 'rechazar' }),
+        volver: () => this.setState({ paso: 'ver', acepto: false }),
+        confirmarAceptar: () => { if (puede) this.setState({ paso: 'aceptada' }); },
+        confirmarRechazar: () => this.setState({ paso: 'rechazada' }),
+        setFirmante: (ev) => this.setState({ firmante: ev.target.value }),
+        toggleAcepto: (ev) => this.setState({ acepto: ev.target.checked })
+      };
+      }
+      }
+    </script>
+  </body>
+</html>

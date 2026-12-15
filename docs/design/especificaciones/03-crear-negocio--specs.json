@@ -1,0 +1,269 @@
+{
+  "pantalla": "",
+  "ancho_base": 1280,
+  "colores": [
+    {
+      "hex": "#000000",
+      "token": null
+    },
+    {
+      "hex": "#fffaf6",
+      "token": "superficie"
+    },
+    {
+      "hex": "#1f1611",
+      "token": "tinta"
+    },
+    {
+      "hex": "#ffffff",
+      "token": "blanco"
+    },
+    {
+      "hex": "#c2410c",
+      "token": "naranjo-700"
+    },
+    {
+      "hex": "#9a3412",
+      "token": "naranjo-800"
+    },
+    {
+      "hex": "#6b5b50",
+      "token": "tinta-suave"
+    },
+    {
+      "hex": "#ead9cb",
+      "token": "borde"
+    },
+    {
+      "hex": "#a8988c",
+      "token": "borde-campo"
+    },
+    {
+      "hex": "#fff1e6",
+      "token": "naranjo-50"
+    }
+  ],
+  "elementos": [
+    {
+      "tipo": "Encabezado",
+      "texto": "← Volver a mis negocios",
+      "ancho": 1280,
+      "alto": 69,
+      "x": 0,
+      "y": 0,
+      "padding": "20 32 20 32",
+      "radio": null,
+      "fondo": "#ffffff",
+      "borde": "1px #1f1611",
+      "texto_color": "#1f1611",
+      "tipografia": "16/auto · 400",
+      "gap": "12px",
+      "sombra": null,
+      "n": 1
+    },
+    {
+      "tipo": "Título h1",
+      "texto": "Crea tu negocio",
+      "ancho": 992,
+      "alto": 36,
+      "x": 144,
+      "y": 142,
+      "padding": null,
+      "radio": null,
+      "fondo": null,
+      "borde": null,
+      "texto_color": "#1f1611",
+      "tipografia": "30/36 · 700 · ls -0.02em",
+      "gap": null,
+      "sombra": null,
+      "n": 2
+    },
+    {
+      "tipo": "Texto p",
+      "texto": "Con estos datos armamos el encabezado de",
+      "ancho": 992,
+      "alto": 22,
+      "x": 144,
+      "y": 186,
+      "padding": null,
+      "radio": null,
+      "fondo": null,
+      "borde": null,
+      "texto_color": "#6b5b50",
+      "tipografia": "15/22 · 400",
+      "gap": null,
+      "sombra": null,
+      "n": 3
+    },
+    {
+      "tipo": "Caja",
+      "texto": "Nombre del negocio",
+      "ancho": 668,
+      "alto": 492,
+      "x": 144,
+      "y": 240,
+      "padding": "28 28 28 28",
+      "radio": 16,
+      "fondo": "#ffffff",
+      "borde": "1px #ead9cb",
+      "texto_color": "#1f1611",
+      "tipografia": "16/auto · 400",
+      "gap": "20px",
+      "sombra": "#1f1611 6% 0px 1px 2px 0px, #1f1611 5% 0px 4px 16px 0px",
+      "n": 4
+    },
+    {
+      "tipo": "Texto label",
+      "texto": "Nombre del negocio",
+      "ancho": 610,
+      "alto": 18,
+      "x": 173,
+      "y": 269,
+      "padding": null,
+      "radio": null,
+      "fondo": null,
+      "borde": null,
+      "texto_color": "#1f1611",
+      "tipografia": "13/auto · 600",
+      "gap": null,
+      "sombra": null,
+      "n": 5
+    },
+    {
+      "tipo": "Caja",
+      "texto": "P",
+      "ancho": 300,
+      "alto": 238,
+      "x": 836,
+      "y": 269,
+      "padding": "24 24 24 24",
+      "radio": 16,
+      "fondo": "#ffffff",
+      "borde": "1px #ead9cb",
+      "texto_color": "#1f1611",
+      "tipografia": "16/auto · 400",
+      "gap": "20px",
+      "sombra": "#1f1611 6% 0px 1px 2px 0px, #1f1611 5% 0px 4px 16px 0px",
+      "n": 6
+    },
+    {
+      "tipo": "Campo input[text]",
+      "texto": "Panadería Los Aromos",
+      "ancho": 610,
+      "alto": 46,
+      "x": 173,
+      "y": 293,
+      "padding": "0 12 0 12",
+      "radio": 10,
+      "fondo": "#ffffff",
+      "borde": "1px #a8988c",
+      "texto_color": "#1f1611",
+      "tipografia": "15/auto · 400",
+      "gap": null,
+      "sombra": null,
+      "n": 7
+    },
+    {
+      "tipo": "Botón / enlace",
+      "texto": "Generar otra variante",
+      "ancho": 186,
+      "alto": 36,
+      "x": 861,
+      "y": 446,
+      "padding": "0 14 0 14",
+      "radio": 10,
+      "fondo": "#ffffff",
+      "borde": "1px #a8988c",
+      "texto_color": "#1f1611",
+      "tipografia": "13/auto · 600",
+      "gap": "8px",
+      "sombra": null,
+      "n": 8
+    },
+    {
+      "tipo": "Texto p",
+      "texto": "El logo generado usa tu RUT como semilla",
+      "ancho": 300,
+      "alto": 54,
+      "x": 836,
+      "y": 519,
+      "padding": null,
+      "radio": null,
+      "fondo": null,
+      "borde": null,
+      "texto_color": "#6b5b50",
+      "tipografia": "13/18 · 400",
+      "gap": null,
+      "sombra": null,
+      "n": 9
+    },
+    {
+      "tipo": "Botón / enlace",
+      "texto": "Generar uno",
+      "ancho": 299,
+      "alto": 91,
+      "x": 173,
+      "y": 525,
+      "padding": "14 16 14 16",
+      "radio": 12,
+      "fondo": "#fff1e6",
+      "borde": "2px #c2410c",
+      "texto_color": "#1f1611",
+      "tipografia": "15/auto · 400",
+      "gap": "2px",
+      "sombra": null,
+      "n": 10
+    },
+    {
+      "tipo": "Botón / enlace",
+      "texto": "Subir el mío",
+      "ancho": 299,
+      "alto": 91,
+      "x": 484,
+      "y": 525,
+      "padding": "14 16 14 16",
+      "radio": 12,
+      "fondo": "#ffffff",
+      "borde": "2px #ead9cb",
+      "texto_color": "#1f1611",
+      "tipografia": "15/auto · 400",
+      "gap": "2px",
+      "sombra": null,
+      "n": 11
+    },
+    {
+      "tipo": "Botón / enlace",
+      "texto": "Cancelar",
+      "ancho": 102,
+      "alto": 46,
+      "x": 532,
+      "y": 657,
+      "padding": "0 18 0 18",
+      "radio": 10,
+      "fondo": "#ffffff",
+      "borde": "1px #a8988c",
+      "texto_color": "#1f1611",
+      "tipografia": "15/auto · 600",
+      "gap": null,
+      "sombra": null,
+      "n": 12
+    },
+    {
+      "tipo": "Botón / enlace",
+      "texto": "Crear negocio",
+      "ancho": 141,
+      "alto": 44,
+      "x": 642,
+      "y": 657,
+      "padding": "0 20 0 20",
+      "radio": 10,
+      "fondo": "#c2410c",
+      "borde": null,
+      "texto_color": "#ffffff",
+      "tipografia": "15/auto · 600",
+      "gap": null,
+      "sombra": null,
+      "n": 13
+    }
+  ]
+}

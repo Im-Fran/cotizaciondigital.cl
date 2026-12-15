@@ -1,0 +1,184 @@
+{
+  "pantalla": "",
+  "ancho_base": 1280,
+  "colores": [
+    {
+      "hex": "#000000",
+      "token": null
+    },
+    {
+      "hex": "#fffaf6",
+      "token": "superficie"
+    },
+    {
+      "hex": "#1f1611",
+      "token": "tinta"
+    },
+    {
+      "hex": "#ff6a13",
+      "token": "naranjo-500"
+    },
+    {
+      "hex": "#ffffff",
+      "token": "blanco"
+    },
+    {
+      "hex": "#6b5b50",
+      "token": "tinta-suave"
+    },
+    {
+      "hex": "#e8f5ec",
+      "token": "exito-suave"
+    },
+    {
+      "hex": "#15803d",
+      "token": "exito"
+    },
+    {
+      "hex": "#ead9cb",
+      "token": "borde"
+    },
+    {
+      "hex": "#c2410c",
+      "token": "naranjo-700"
+    }
+  ],
+  "elementos": [
+    {
+      "tipo": "Título h2",
+      "texto": "Ingresa a tu cuenta",
+      "ancho": 400,
+      "alto": 36,
+      "x": 770,
+      "y": 181,
+      "padding": null,
+      "radio": null,
+      "fondo": null,
+      "borde": null,
+      "texto_color": "#1f1611",
+      "tipografia": "30/36 · 700 · ls -0.02em",
+      "gap": null,
+      "sombra": null,
+      "n": 1
+    },
+    {
+      "tipo": "Texto p",
+      "texto": "Usamos tu cuenta FranciscoSolis: la mism",
+      "ancho": 400,
+      "alto": 44,
+      "x": 770,
+      "y": 225,
+      "padding": null,
+      "radio": null,
+      "fondo": null,
+      "borde": null,
+      "texto_color": "#6b5b50",
+      "tipografia": "15/22 · 400",
+      "gap": null,
+      "sombra": null,
+      "n": 2
+    },
+    {
+      "tipo": "Título h1",
+      "texto": "Cotiza en minutos. Cierra con una firma.",
+      "ancho": 520,
+      "alto": 104,
+      "x": 48,
+      "y": 256,
+      "padding": null,
+      "radio": null,
+      "fondo": null,
+      "borde": null,
+      "texto_color": "#1f1611",
+      "tipografia": "48/52 · 800 · ls -0.02em",
+      "gap": null,
+      "sombra": null,
+      "n": 3
+    },
+    {
+      "tipo": "Botón / enlace",
+      "texto": "Continuar con FranciscoSolis",
+      "ancho": 400,
+      "alto": 48,
+      "x": 770,
+      "y": 297,
+      "padding": null,
+      "radio": 10,
+      "fondo": "#c2410c",
+      "borde": null,
+      "texto_color": "#ffffff",
+      "tipografia": "15/auto · 600",
+      "gap": "10px",
+      "sombra": null,
+      "n": 4
+    },
+    {
+      "tipo": "Texto p",
+      "texto": "Arma cotizaciones con el logo de tu nego",
+      "ancho": 520,
+      "alto": 52,
+      "x": 48,
+      "y": 380,
+      "padding": null,
+      "radio": null,
+      "fondo": null,
+      "borde": null,
+      "texto_color": "#1f1611",
+      "tipografia": "17/26 · 400",
+      "gap": null,
+      "sombra": null,
+      "n": 5
+    },
+    {
+      "tipo": "Texto p",
+      "texto": "Hecho con ☕ por FranciscoSolis E.I.R.L.",
+      "ancho": 400,
+      "alto": 18,
+      "x": 770,
+      "y": 602,
+      "padding": null,
+      "radio": null,
+      "fondo": null,
+      "borde": null,
+      "texto_color": "#6b5b50",
+      "tipografia": "13/auto · 400",
+      "gap": null,
+      "sombra": null,
+      "n": 6
+    },
+    {
+      "tipo": "Caja",
+      "texto": "Cotización N° 0042",
+      "ancho": 468,
+      "alto": 149,
+      "x": 48,
+      "y": 603,
+      "padding": "20 24 20 24",
+      "radio": 16,
+      "fondo": "#ffffff",
+      "borde": null,
+      "texto_color": "#1f1611",
+      "tipografia": "16/auto · 400",
+      "gap": "12px",
+      "sombra": "#1f1611 14% 0px 8px 32px 0px",
+      "n": 7
+    },
+    {
+      "tipo": "Insignia / chip",
+      "texto": "ACEPTADA",
+      "ancho": 82,
+      "alto": 21,
+      "x": 410,
+      "y": 623,
+      "padding": "2 8 2 8",
+      "radio": 6,
+      "fondo": "#e8f5ec",
+      "borde": null,
+      "texto_color": "#15803d",
+      "tipografia": "12/auto · 600 · ls 0.04em",
+      "gap": "6px",
+      "sombra": null,
+      "n": 8
+    }
+  ]
+}

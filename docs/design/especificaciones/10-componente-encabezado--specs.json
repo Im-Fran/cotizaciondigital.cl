@@ -1,0 +1,104 @@
+{
+  "pantalla": "",
+  "ancho_base": 1280,
+  "colores": [
+    {
+      "hex": "#000000",
+      "token": null
+    },
+    {
+      "hex": "#ffffff",
+      "token": "blanco"
+    },
+    {
+      "hex": "#1f1611",
+      "token": "tinta"
+    },
+    {
+      "hex": "#ead9cb",
+      "token": "borde"
+    },
+    {
+      "hex": "#fff1e6",
+      "token": "naranjo-50"
+    },
+    {
+      "hex": "#9a3412",
+      "token": "naranjo-800"
+    },
+    {
+      "hex": "#6b5b50",
+      "token": "tinta-suave"
+    }
+  ],
+  "elementos": [
+    {
+      "tipo": "Encabezado",
+      "texto": "P",
+      "ancho": 1280,
+      "alto": 72,
+      "x": 0,
+      "y": 0,
+      "padding": "12 32 12 32",
+      "radio": null,
+      "fondo": "#ffffff",
+      "borde": "1px #1f1611",
+      "texto_color": "#1f1611",
+      "tipografia": "16/auto · 400",
+      "gap": "12px 24px",
+      "sombra": null,
+      "n": 1
+    },
+    {
+      "tipo": "Botón / enlace",
+      "texto": "P",
+      "ancho": 229,
+      "alto": 42,
+      "x": 245,
+      "y": 15,
+      "padding": "6 10 6 6",
+      "radio": 10,
+      "fondo": null,
+      "borde": "1px #ead9cb",
+      "texto_color": "#1f1611",
+      "tipografia": "16/auto · 400",
+      "gap": "10px",
+      "sombra": null,
+      "n": 2
+    },
+    {
+      "tipo": "Botón / enlace",
+      "texto": "Cotizaciones",
+      "ancho": 126,
+      "alto": 37,
+      "x": 575,
+      "y": 17,
+      "padding": "8 16 8 16",
+      "radio": 999,
+      "fondo": "#fff1e6",
+      "borde": null,
+      "texto_color": "#9a3412",
+      "tipografia": "15/auto · 600",
+      "gap": null,
+      "sombra": null,
+      "n": 3
+    },
+    {
+      "tipo": "Insignia / chip",
+      "texto": "FS",
+      "ancho": 36,
+      "alto": 36,
+      "x": 1212,
+      "y": 18,
+      "padding": null,
+      "radio": 999,
+      "fondo": "#1f1611",
+      "borde": null,
+      "texto_color": "#ffffff",
+      "tipografia": "13/auto · 700",
+      "gap": null,
+      "sombra": null,
+      "n": 4
+    }
+  ]
+}

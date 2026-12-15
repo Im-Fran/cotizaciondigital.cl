@@ -1,0 +1,159 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Manrope self-hosted (public/fonts; licencia OFL en docs/marca/fuentes/LICENCIA.txt). */
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/manrope-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/manrope-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/manrope-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/manrope-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/manrope-latin-800-normal.woff2") format("woff2");
+}
+
+/* Tokens de marca: fuente de verdad en docs/marca/tokens/tokens.json. No uses colores, radios ni
+   sombras fuera de estos. */
+:root {
+  --naranjo-50: #fff1e6;
+  --naranjo-100: #ffe4d1;
+  --naranjo-500: #ff6a13;
+  --naranjo-600: #e8550a;
+  --naranjo-700: #c2410c;
+  --naranjo-800: #9a3412;
+  --blanco: #ffffff;
+  --superficie: #fffaf6;
+  --borde: #ead9cb;
+  --borde-campo: #a8988c;
+  --tinta: #1f1611;
+  --tinta-suave: #6b5b50;
+  --exito: #15803d;
+  --exito-suave: #e8f5ec;
+  --aviso: #a16207;
+  --aviso-suave: #fdf4dc;
+  --peligro: #b91c1c;
+  --peligro-suave: #fdecec;
+}
+
+/* Mapeo al tema de Tailwind v4: genera bg-naranjo-700, text-tinta, border-borde, rounded-lg... */
+@theme inline {
+  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-naranjo-50: var(--naranjo-50);
+  --color-naranjo-100: var(--naranjo-100);
+  --color-naranjo-500: var(--naranjo-500);
+  --color-naranjo-600: var(--naranjo-600);
+  --color-naranjo-700: var(--naranjo-700);
+  --color-naranjo-800: var(--naranjo-800);
+  --color-blanco: var(--blanco);
+  --color-superficie: var(--superficie);
+  --color-borde: var(--borde);
+  --color-borde-campo: var(--borde-campo);
+  --color-tinta: var(--tinta);
+  --color-tinta-suave: var(--tinta-suave);
+  --color-exito: var(--exito);
+  --color-exito-suave: var(--exito-suave);
+  --color-aviso: var(--aviso);
+  --color-aviso-suave: var(--aviso-suave);
+  --color-peligro: var(--peligro);
+  --color-peligro-suave: var(--peligro-suave);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 28px;
+  --shadow-tarjeta: 0 1px 2px rgba(31, 22, 17, 0.06), 0 4px 16px rgba(31, 22, 17, 0.05);
+  --shadow-flotante: 0 8px 32px rgba(31, 22, 17, 0.14);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+  body {
+    background: var(--superficie);
+    color: var(--tinta);
+    font-size: 15px;
+    line-height: 22px;
+  }
+  * {
+    border-color: var(--borde);
+  }
+  /* Foco visible en todo control. */
+  :focus-visible {
+    outline: 2px solid var(--naranjo-700);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Escala tipográfica (PROMPT.md §8.2). */
+@utility t-display {
+  font-size: 48px;
+  line-height: 52px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+@utility t-titulo-1 {
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+@utility t-titulo-2 {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+@utility t-subtitulo {
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 600;
+}
+@utility t-pequeno {
+  font-size: 13px;
+  line-height: 18px;
+}
+@utility t-etiqueta {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+/* Montos: tabulares siempre; alinéalos a la derecha en tablas. */
+@utility monto {
+  font-variant-numeric: tabular-nums;
+}
