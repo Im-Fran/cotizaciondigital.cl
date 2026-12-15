@@ -38,8 +38,8 @@ Cuenta de Cloudflare: **Fran Account** (`account_id` en `wrangler.jsonc`; el log
 
 ## Gaps abiertos
 - [ ] Recursos de **producción** sin desplegar: la D1 `cotizaciondigital` existe y está en `wrangler.jsonc`, pero falta `pnpm drizzle:migrate:prod` y `pnpm run deploy:prod` (crea el Custom Domain `cotizaciondigital.cl`) — verificación: `curl https://cotizaciondigital.cl/api/health` devuelve `environment: "prod"`.
-- [ ] CI corrido de verdad en GitHub — verificación: el PR a `dev` muestra el job `check` en verde, y falla al romper un test a propósito.
-- [ ] Crear las ramas `dev` y `prod` en el remoto (hoy solo existe la rama de la fase 1) y proteger ambas en GitHub.
+- [ ] Comprobar que el CI **falla** de verdad: el job `check` ya pasó en verde en el PR #1; falta romper un test a propósito en una rama de prueba y ver el job en rojo.
+- [ ] Proteger `dev` y `prod` en GitHub (PR obligatorio, job `check` requerido). Ambas ya existen en el remoto (sembradas en el commit `c18b4ac`) y `dev` es la rama por defecto.
 - [ ] Deploy automático por rama (CI/CD) — falta un token de Cloudflare como secreto del repo.
 - [ ] Probar el callback del SSO en cada ambiente (fase 2); los clientes `cotizaciondigital` ya están registrados en ambos issuers, falta confirmar que los redirect URIs de `docs/PROMPT.md` §4 calzan al carácter.
 - [ ] Enviar un correo de prueba desde `cotizaciones@mail-dev.cotizaciondigital.cl` (dominios ya configurados en Email Service; falta el binding `send_email` y el primer envío, fase 5).
@@ -58,7 +58,7 @@ Las del stack están en `CLAUDE.md` §8. Propias del proyecto: el ejemplo de RUT
 
 ## Siguientes pasos
 1. Fase 2: decidir auth (Better Auth OIDC vs PKCE directo; se recomienda PKCE directo) y construir ingreso, sesión, selección y creación de negocio.
-2. Crear las ramas `dev` y `prod`, abrir el PR de la fase 1 y verificar el CI.
+2. Mergear el PR #1 a `dev` y proteger las ramas.
 3. Desplegar producción.
 
 ## Comandos
