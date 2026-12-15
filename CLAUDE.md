@@ -8,7 +8,7 @@ Web app gratuita para MiPymes chilenas: arman cotizaciones con su marca, las env
 2. **El servidor recalcula siempre los totales.** Nunca confíes en montos del cliente. El cálculo vive en `shared/formato.ts` y se usa igual en cliente y servidor.
 3. **Montos en CLP enteros**, sin decimales. Fechas en UTC en la base; se muestran en `America/Santiago`.
 4. **Una cotización enviada es inmutable.** Editarla crea una versión nueva; la anterior queda "desactualizada" y el servidor rechaza aceptar/rechazar sobre ella (`docs/PROMPT.md` §5). Una `aceptada` no se edita, solo se anula.
-5. **El folio nunca se reutiliza** y se asigna dentro de una transacción (o un Durable Object por negocio) para que dos personas no tomen el mismo número.
+5. **El folio nunca se reutiliza** y se asigna con una sola sentencia atómica (`UPDATE negocio SET siguiente_folio = siguiente_folio + 1 … RETURNING`, ver `crearBorrador`) para que dos personas no tomen el mismo número. No lo calcules con un `SELECT MAX` ni lo leas y luego lo escribas.
 6. **Nada de colores, radios ni sombras fuera de los tokens** (`pages/tailwind.css`, fuente: `docs/marca/tokens/tokens.json`). `naranjo-500` nunca lleva texto blanco; el color de acción es `naranjo-700`.
 7. **Los bindings y vars no se heredan entre `env.*` de wrangler.** Repite la lista completa en `dev` y `prod`.
 8. **Nunca commit ni push directo a `dev` o `prod`.** Todo entra por PR a `dev`; `dev` → `prod` también por PR.
@@ -113,7 +113,8 @@ Formato: **síntoma → causa → regla**. Añade una entrada por cada depuraci�
 11. **React Aria valida con el navegador por defecto** (mensajes nativos en otro idioma, sobre los nuestros). → Los campos de `campos.tsx` usan `validationBehavior="aria"` y muestran solo el `error` que les pasas; `FieldError` no acepta `role`.
 12. **Un `Select`/`ComboBox` de React Aria dentro de un modal de Radix no registra el clic en las opciones** (su popover va en un portal que Radix trata como exterior; el valor no se asigna). → Todo modal usa `components/ui/dialog.tsx` (React Aria `Modal`); no vuelvas a un `Dialog` de Radix mientras haya selectores dentro.
 13. **`oxfmt` convierte `[\u0300-\u036f]` en caracteres combinantes literales ilegibles.** → Para quitar tildes usa `/\p{M}/gu`.
-14. **Los worktrees viven dentro del repo** (`.claude/worktrees/`): están excluidos de Vite (`server.watch.ignored`) y de Vitest (`exclude`); mantenlo así.
+14. **`oxfmt` reformatea el JSX y los scripts que editan por texto exacto dejan de calzar** (falla en silencio con `str.replace`). → Tras formatear, parchea con expresiones regulares o lee el archivo antes de editarlo.
+15. **Los worktrees viven dentro del repo** (`.claude/worktrees/`): están excluidos de Vite (`server.watch.ignored`) y de Vitest (`exclude`); mantenlo así.
 
 ## 9. Lo que este documento no cubre (decídelo antes de la fase que lo toca)
 
