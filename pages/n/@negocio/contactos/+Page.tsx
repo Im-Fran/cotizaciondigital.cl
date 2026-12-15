@@ -8,8 +8,9 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { CampoTexto, Interruptor } from "@/components/ui/campos";
 import { useArchivarContacto, useContactos, type ContactoDatos } from "@/lib/queries";
+import { useIniciarCotizacion } from "@/lib/iniciar-cotizacion";
 import { cn } from "@/lib/utils";
-import { formatearRut } from "@/shared/formato";
+import { formatearRut, formatoCLP } from "@/shared/formato";
 import { telefonoParaMostrar } from "@/shared/mascaras";
 
 const iniciales = (n: string) =>
@@ -191,6 +192,7 @@ function Detalle({
   onEditar: () => void;
 }) {
   const archivar = useArchivarContacto(slug);
+  const { iniciar, cargando } = useIniciarCotizacion(slug);
   const filas: [string, string | null][] = [
     ["Contacto", c.nombreAtencion],
     ["Correo", c.correo],
@@ -223,21 +225,29 @@ function Detalle({
           </div>
         ))}
       </dl>
-      {/* Las cifras reales llegan con las cotizaciones (fase 4); hoy no hay ninguna. */}
+      {/* Cifras de las cotizaciones vigentes (sin borradores ni anuladas). */}
       <div className="grid grid-cols-2 gap-3">
         <div className="rounded-md bg-superficie p-4">
           <p className="t-pequeno text-tinta-suave">Cotizado</p>
-          <p className="monto font-bold">$0</p>
+          <p className="monto font-bold">{formatoCLP(c.stats.cotizado)}</p>
         </div>
         <div className="rounded-md bg-superficie p-4">
           <p className="t-pequeno text-tinta-suave">Aceptadas</p>
-          <p className="monto font-bold">0 de 0</p>
+          <p className="monto font-bold">
+            {c.stats.aceptadas} de {c.stats.cotizaciones}
+          </p>
         </div>
       </div>
       <div className="flex flex-wrap gap-3">
-        <Button disabled className="flex-1" title="Disponible con las cotizaciones">
-          Cotizarle
-        </Button>
+        {puedeEditar && !c.archivado ? (
+          <Button
+            className="flex-1"
+            disabled={cargando}
+            onClick={() => iniciar({ contactoId: c.id })}
+          >
+            {cargando ? "Creando…" : "Cotizarle"}
+          </Button>
+        ) : null}
         {puedeEditar ? (
           <>
             <Button variant="secundario" onClick={onEditar}>

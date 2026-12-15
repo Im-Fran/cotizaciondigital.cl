@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Interruptor } from "@/components/ui/campos";
 import { useProductos, type ProductoDatos } from "@/lib/queries";
+import { useIniciarCotizacion } from "@/lib/iniciar-cotizacion";
 import { cn } from "@/lib/utils";
 import { calcularTotales, formatoCLP } from "@/shared/formato";
 
@@ -13,6 +14,7 @@ const conIva = (precioNeto: number) => calcularTotales([{ precioNeto, cantidad: 
 
 export default function Page() {
   const { negocio, puedeEditar } = useNegocio();
+  const { iniciar, cargando } = useIniciarCotizacion(negocio.slug);
   const [inactivos, setInactivos] = useState(false);
   const { data, isPending, isError, refetch } = useProductos(negocio.slug, inactivos);
   const [categoria, setCategoria] = useState<string | null>(null);
@@ -128,15 +130,29 @@ export default function Page() {
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="t-pequeno text-tinta-suave">Usado en {p.usos} cotizaciones</span>
+                  <span className="t-pequeno text-tinta-suave">
+                    Usado en {p.usos} cotización{p.usos === 1 ? "" : "es"}
+                  </span>
                   {puedeEditar ? (
-                    <Button
-                      size="sm"
-                      variant="fantasma"
-                      onClick={() => setFormulario({ producto: p })}
-                    >
-                      Editar
-                    </Button>
+                    <div className="flex">
+                      {p.activo ? (
+                        <Button
+                          size="sm"
+                          variant="fantasma"
+                          disabled={cargando}
+                          onClick={() => iniciar({ productoId: p.id })}
+                        >
+                          Cotizar<span className="sr-only"> {p.nombre}</span>
+                        </Button>
+                      ) : null}
+                      <Button
+                        size="sm"
+                        variant="fantasma"
+                        onClick={() => setFormulario({ producto: p })}
+                      >
+                        Editar<span className="sr-only"> {p.nombre}</span>
+                      </Button>
+                    </div>
                   ) : null}
                 </div>
               </Card>

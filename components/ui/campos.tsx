@@ -2,16 +2,18 @@
 // asociación label/ayuda/error resueltos por la librería; aquí solo se estilizan con los tokens.
 // Los campos con formato chileno (RUT, teléfono, monto, SKU) son wrappers de `CampoTexto` con la
 // máscara de `shared/mascaras.ts`: la máscara es comodidad, el servidor valida siempre.
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Minus, Plus } from "lucide-react";
 import type { ReactNode } from "react";
 import {
   Button,
   ComboBox,
   FieldError,
+  Group,
   Input,
   Label,
   ListBox,
   ListBoxItem,
+  NumberField,
   Popover,
   Radio,
   RadioGroup,
@@ -308,5 +310,113 @@ export function OpcionTarjeta({
       <span className="block font-semibold">{titulo}</span>
       <span className="t-pequeno text-tinta-suave">{texto}</span>
     </Radio>
+  );
+}
+
+// ───────────────────────── Combobox por id y cantidad ─────────────────────────
+
+/** Combobox con búsqueda que elige UNA opción de una lista cerrada (p. ej. el contacto de una cotización). */
+export function ComboOpciones({
+  label,
+  value,
+  onChange,
+  opciones,
+  placeholder,
+  description,
+  error,
+  isDisabled,
+  className,
+}: {
+  label: string;
+  /** Id elegido, o `null` si no hay. */
+  value: string | null;
+  onChange: (id: string | null) => void;
+  opciones: Opcion[];
+  placeholder?: string;
+  description?: string;
+  error?: string | null;
+  isDisabled?: boolean;
+  className?: string;
+}) {
+  return (
+    <ComboBox
+      validationBehavior="aria"
+      menuTrigger="focus"
+      selectedKey={value}
+      onSelectionChange={(k) => onChange(k == null ? null : String(k))}
+      defaultItems={opciones}
+      isInvalid={!!error}
+      isDisabled={isDisabled}
+      className={cn("grid gap-1.5", className)}
+    >
+      <Label className={etiqueta}>{label}</Label>
+      <Input placeholder={placeholder} className={cn(control, "h-11")} />
+      {description && !error ? (
+        <Text slot="description" className={ayuda}>
+          {description}
+        </Text>
+      ) : null}
+      <FieldError className="t-pequeno text-peligro">{error}</FieldError>
+      <Popover className="w-(--trigger-width) rounded-md border border-borde bg-blanco p-1 shadow-flotante">
+        <ListBox
+          className="max-h-60 overflow-auto outline-none"
+          renderEmptyState={() => <p className="px-3 py-2 text-tinta-suave">Sin resultados</p>}
+        >
+          {(o: Opcion) => (
+            <ListBoxItem id={o.id} textValue={o.etiqueta} className={opcionClase}>
+              {o.etiqueta}
+            </ListBoxItem>
+          )}
+        </ListBox>
+      </Popover>
+    </ComboBox>
+  );
+}
+
+/** Cantidad entera con botones − y +, flechas del teclado y mínimo 1. Objetivos táctiles de 44 px. */
+export function CampoCantidad({
+  label,
+  value,
+  onChange,
+  min = 1,
+  max = 99_999,
+  isDisabled,
+  className,
+}: {
+  label: string;
+  value: number;
+  onChange: (n: number) => void;
+  min?: number;
+  max?: number;
+  isDisabled?: boolean;
+  className?: string;
+}) {
+  const boton =
+    "inline-flex size-11 shrink-0 items-center justify-center rounded-md text-tinta outline-none transition-colors duration-150 hover:bg-naranjo-50 data-[disabled]:opacity-45 data-[focus-visible]:outline-2 data-[focus-visible]:outline-naranjo-700";
+  return (
+    <NumberField
+      aria-label={label}
+      value={value}
+      onChange={(n) => onChange(Number.isFinite(n) ? n : min)}
+      minValue={min}
+      maxValue={max}
+      step={1}
+      isDisabled={isDisabled}
+      formatOptions={{ maximumFractionDigits: 0, useGrouping: false }}
+      className={className}
+    >
+      <Group className="flex items-center rounded-md border border-borde-campo bg-blanco data-[focus-within]:border-naranjo-700 data-[focus-within]:ring-[3px] data-[focus-within]:ring-naranjo-100">
+        <Button slot="decrement" aria-label="Menos" className={boton}>
+          <Minus aria-hidden className="size-4" />
+        </Button>
+        <Input
+          className="monto h-11 w-full min-w-0 bg-transparent text-center text-[15px] outline-none"
+          inputMode="numeric"
+        />
+        <Button slot="increment" aria-label="Más" className={boton}>
+          <Plus aria-hidden className="size-4" />
+        </Button>
+      </Group>
+    </NumberField>
   );
 }
