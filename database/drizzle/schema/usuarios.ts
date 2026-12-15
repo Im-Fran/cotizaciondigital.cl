@@ -8,6 +8,8 @@ export const usuario = sqliteTable("usuario", {
   nombre: text("nombre").notNull(),
   correo: text("correo").notNull(),
   avatarUrl: text("avatar_url"),
+  /** Último negocio usado: se preselecciona en /negocios (PROMPT.md §6.3). Sin FK para evitar ciclo de imports. */
+  ultimoNegocioId: text("ultimo_negocio_id"),
   creadoEn: integer("creado_en", { mode: "timestamp" })
     .notNull()
     .default(sql`(unixepoch())`),
