@@ -4,7 +4,7 @@ Web app gratuita para MiPymes chilenas: arman cotizaciones con su marca, las env
 
 ## 1. Reglas que no se negocian
 
-1. **Aislamiento por negocio en toda consulta.** Cada endpoint verifica membresía y rol del usuario en ese negocio; ningún ID se acepta sin ese chequeo. Un fallo aquí expone datos de otro cliente.
+1. **Aislamiento por negocio en toda consulta.** Cada endpoint verifica membresía y rol del usuario en ese negocio con `obtenerMembresia` (`server/negocios/service.ts`); ningún ID se acepta sin ese chequeo. En páginas la autorización va en `+data.ts` (servidor), no en guards de cliente. Un fallo aquí expone datos de otro cliente.
 2. **El servidor recalcula siempre los totales.** Nunca confíes en montos del cliente. El cálculo vive en `shared/formato.ts` y se usa igual en cliente y servidor.
 3. **Montos en CLP enteros**, sin decimales. Fechas en UTC en la base; se muestran en `America/Santiago`.
 4. **Una cotización enviada es inmutable.** Editarla crea una versión nueva; la anterior queda "desactualizada" y el servidor rechaza aceptar/rechazar sobre ella (`docs/PROMPT.md` §5). Una `aceptada` no se edita, solo se anula.
@@ -103,7 +103,9 @@ Formato: **síntoma → causa → regla**. Añade una entrada por cada depuraci�
 5. **`wrangler.jsonc`: el deploy sale OK y el Worker falla en caliente** si un `env.*` no repite `vars`, `secrets` o bindings (no se heredan), si no existe el recurso, o si falta aplicar migraciones con `--remote` antes del deploy. → Ver regla 7 y `docs/PROJECT.md` (checklist de despliegue).
 6. **`wrangler types` sin `secrets.required` deriva `Env` del `.dev.vars` local** y borra claves si está incompleto. → Declara siempre los secretos en `secrets.required`.
 7. **Un Worker desplegado no puede abrir SMTP**: el correo va por Cloudflare Email Service (HTTP/binding).
-8. **Los worktrees viven dentro del repo** (`.claude/worktrees/`): están excluidos de Vite (`server.watch.ignored`) y de Vitest (`exclude`); mantenlo así.
+8. **`throw render(404)` en un hook `+data.ts` responde 500 si no hay `pages/_error/+Page.tsx`** (Vike muestra "An error occurred"). → Mantén la página de error; un negocio ajeno y uno inexistente deben verse idénticos (404).
+9. **`@cloudflare/vitest-pool-workers` fue renombrado a `@cloudflare/vitest-plugin`** (aviso al correr los tests); el pool viejo no recibe actualizaciones y es por eso que está atado a Vitest 4. → Migrar con `npx @cloudflare/codemods vitest:pool-workers-to-vitest-plugin` y revisar si permite Vitest 5 (pendiente, ver `docs/PROJECT.md`).
+10. **Los worktrees viven dentro del repo** (`.claude/worktrees/`): están excluidos de Vite (`server.watch.ignored`) y de Vitest (`exclude`); mantenlo así.
 
 ## 9. Lo que este documento no cubre (decídelo antes de la fase que lo toca)
 
