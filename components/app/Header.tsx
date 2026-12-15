@@ -1,7 +1,7 @@
-import { DropdownMenu } from "radix-ui";
 import { ChevronDown, FileText, Package, Settings, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { LogoNegocio } from "./LogoNegocio";
+import { MenuUsuario, type UsuarioActual } from "./MenuUsuario";
 
 export type Pestana = "cotizaciones" | "contactos" | "productos" | "ajustes";
 
@@ -12,30 +12,14 @@ const PESTANAS = [
   { id: "ajustes", etiqueta: "Ajustes", Icono: Settings },
 ] as const;
 
-export type NegocioActual = { slug: string; nombre: string; rut: string; logoVariante: number };
-export type UsuarioActual = { nombre: string; avatarUrl?: string | null };
-
-function iniciales(nombre: string) {
-  return nombre
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((p) => p[0]!.toUpperCase())
-    .join("");
-}
-
-function Avatar({ usuario }: { usuario: UsuarioActual }) {
-  return usuario.avatarUrl ? (
-    <img src={usuario.avatarUrl} alt="" className="size-9 rounded-full object-cover" />
-  ) : (
-    <span
-      aria-hidden
-      className="inline-flex size-9 items-center justify-center rounded-full bg-tinta text-[13px] font-bold text-blanco"
-    >
-      {iniciales(usuario.nombre)}
-    </span>
-  );
-}
+export type NegocioActual = {
+  id: string;
+  slug: string;
+  nombre: string;
+  rut: string;
+  logoVariante: number;
+  logoTipo: "generado" | "propio";
+};
 
 /** Encabezado compartido (spec 10): 72 px, logo, selector de negocio, pestañas en píldora y menú de usuario. */
 export function Header({
@@ -66,22 +50,22 @@ export function Header({
 
         <a
           href="/negocios"
-          className="flex min-h-11 min-w-0 items-center gap-2.5 rounded-md border border-borde py-1.5 pr-2.5 pl-1.5 hover:bg-naranjo-50"
+          className="flex min-h-11 shrink-0 items-center gap-2.5 rounded-md border border-borde py-1.5 pr-2.5 pl-1.5 hover:bg-naranjo-50"
         >
-          <LogoNegocio rut={negocio.rut} nombre={negocio.nombre} variante={negocio.logoVariante} />
-          <span className="min-w-0 max-w-40 truncate font-semibold">{negocio.nombre}</span>
+          <LogoNegocio negocio={negocio} />
+          <span className="max-w-28 truncate lg:max-w-48 font-semibold">{negocio.nombre}</span>
           <ChevronDown aria-hidden className="size-4 text-tinta-suave" />
           <span className="sr-only">Cambiar de negocio</span>
         </a>
 
-        <nav aria-label="Secciones del negocio" className="hidden flex-1 gap-1 md:flex">
+        <nav aria-label="Secciones del negocio" className="hidden min-w-0 flex-1 gap-1 md:flex">
           {PESTANAS.map(({ id, etiqueta }) => (
             <a
               key={id}
               href={`${base}/${id}`}
               aria-current={activa === id ? "page" : undefined}
               className={cn(
-                "inline-flex min-h-11 items-center rounded-full px-4 py-2 font-semibold transition-colors duration-150",
+                "inline-flex min-h-11 items-center rounded-full px-3 py-2 lg:px-4 font-semibold transition-colors duration-150",
                 activa === id
                   ? "bg-naranjo-50 text-naranjo-800"
                   : "text-tinta-suave hover:bg-naranjo-50 hover:text-naranjo-800",
@@ -92,42 +76,7 @@ export function Header({
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-3">
-          <span className="hidden font-medium md:inline">{usuario.nombre}</span>
-          <DropdownMenu.Root>
-            <DropdownMenu.Trigger
-              aria-label="Menú de tu cuenta"
-              className="inline-flex size-11 items-center justify-center rounded-full"
-            >
-              <Avatar usuario={usuario} />
-            </DropdownMenu.Trigger>
-            <DropdownMenu.Portal>
-              <DropdownMenu.Content
-                align="end"
-                sideOffset={8}
-                className="z-50 min-w-52 rounded-md border border-borde bg-blanco p-1 shadow-flotante"
-              >
-                <DropdownMenu.Item asChild>
-                  <a
-                    href="https://franciscosolis.cl"
-                    className="flex min-h-11 items-center rounded-sm px-3 outline-none data-[highlighted]:bg-naranjo-50"
-                  >
-                    Mi cuenta en franciscosolis.cl
-                  </a>
-                </DropdownMenu.Item>
-                <DropdownMenu.Item asChild>
-                  {/* Ruta real en la fase 2 (SSO). */}
-                  <a
-                    href="/auth/logout"
-                    className="flex min-h-11 items-center rounded-sm px-3 outline-none data-[highlighted]:bg-naranjo-50"
-                  >
-                    Cerrar sesión
-                  </a>
-                </DropdownMenu.Item>
-              </DropdownMenu.Content>
-            </DropdownMenu.Portal>
-          </DropdownMenu.Root>
-        </div>
+        <MenuUsuario usuario={usuario} />
       </div>
     </header>
   );

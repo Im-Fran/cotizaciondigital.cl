@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { toast } from "sonner";
+import { Head } from "vike-react/Head";
 import { AppShell } from "@/components/app/Header";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -24,6 +25,8 @@ export default function Page() {
   return (
     <AppShell
       negocio={{
+        id: "demo",
+        logoTipo: "generado",
         slug: "demo",
         nombre: "Panadería Los Aromos",
         rut: "76.123.456-7",
@@ -32,6 +35,9 @@ export default function Page() {
       usuario={{ nombre: "Fran Solis" }}
       activa="cotizaciones"
     >
+      <Head>
+        <meta name="robots" content="noindex" />
+      </Head>
       <h1 className="t-titulo-1">Componentes base</h1>
       <p className="mt-1 mb-8 text-tinta-suave">Catálogo interno de la fase 1. Datos ficticios.</p>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">

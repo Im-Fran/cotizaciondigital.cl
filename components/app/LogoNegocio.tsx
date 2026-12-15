@@ -1,25 +1,35 @@
 import { logoSemillaSVG } from "@/shared/logo-semilla";
 
-/** Logo generado del negocio (semilla = RUT, o nombre si no hay RUT). Se incrusta como data URI. */
-export function LogoNegocio({
-  rut,
-  nombre,
-  variante = 0,
-  size = 28,
-}: {
+export type LogoDatos = {
+  id?: string;
   rut: string;
   nombre: string;
-  variante?: number;
+  logoVariante: number;
+  logoTipo?: "generado" | "propio";
+};
+
+/** Logo del negocio. Propio: se sirve desde /api/logo/:id. Generado: se calcula en línea con la semilla. */
+export function LogoNegocio({
+  negocio,
+  size = 28,
+  src,
+}: {
+  negocio: LogoDatos;
   size?: number;
+  src?: string;
 }) {
-  const svg = logoSemillaSVG(rut, nombre, variante);
+  const url =
+    src ??
+    (negocio.logoTipo === "propio" && negocio.id
+      ? `/api/logo/${negocio.id}`
+      : `data:image/svg+xml;utf8,${encodeURIComponent(logoSemillaSVG(negocio.rut, negocio.nombre, negocio.logoVariante))}`);
   return (
     <img
-      src={`data:image/svg+xml;utf8,${encodeURIComponent(svg)}`}
+      src={url}
       alt=""
       width={size}
       height={size}
-      className="shrink-0 rounded-md"
+      className="shrink-0 rounded-md object-contain"
     />
   );
 }
