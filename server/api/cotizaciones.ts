@@ -1,7 +1,5 @@
-import { eq } from "drizzle-orm";
 import { z } from "zod";
 import type { Db } from "../../database/drizzle/db";
-import { negocio } from "../../database/drizzle/schema/negocios";
 import {
   ESTADOS,
   puedeAnular,
@@ -18,9 +16,13 @@ import {
   guardarBorrador,
   listarCotizaciones,
   obtenerCotizacion,
+  obtenerEmisor,
   type CodigoErrorCotizacion,
   type CotizacionDetalle,
 } from "../cotizaciones/service";
+import { env } from "../env";
+import { enviarCotizacion } from "../cotizaciones/envio";
+import { enviarCorreoCotizacion } from "../cotizaciones/notificar";
 import { leerJson, negocioHandler } from "./negocio-handler";
 import { jsonData, jsonError } from "./response";
 
@@ -34,6 +36,12 @@ const ERRORES: Record<CodigoErrorCotizacion, [number, string, string?]> = {
   ],
   NO_VERSIONABLE: [409, "Esta cotización no admite una versión nueva."],
   NO_ANULABLE: [409, "Esta cotización ya está anulada."],
+  CONTACTO_SIN_CORREO: [
+    422,
+    "Elige un contacto con correo para poder enviarle la cotización.",
+    "contactoId",
+  ],
+  SIN_LINEAS: [422, "Agrega al menos un producto o servicio antes de enviar.", "lineas"],
   CONTACTO_INVALIDO: [422, "Elige un contacto de este negocio.", "contactoId"],
   PRODUCTO_INVALIDO: [
     422,
@@ -55,28 +63,6 @@ const datosEstado = (c: CotizacionDetalle): DatosEstado => ({
   reemplazada: c.reemplazadaPorId !== null,
 });
 
-/** Datos del emisor para la hoja de la cotización. */
-async function emisor(db: Db, negocioId: string) {
-  const [n] = await db
-    .select({
-      id: negocio.id,
-      nombre: negocio.nombre,
-      rut: negocio.rut,
-      razonSocial: negocio.razonSocial,
-      giro: negocio.giro,
-      direccion: negocio.direccion,
-      telefono: negocio.telefono,
-      correoRespuesta: negocio.correoRespuesta,
-      logoTipo: negocio.logoTipo,
-      logoVariante: negocio.logoVariante,
-      impuestoModo: negocio.impuestoModo,
-    })
-    .from(negocio)
-    .where(eq(negocio.id, negocioId))
-    .limit(1);
-  return n!;
-}
-
 /** La cotización más lo que la pantalla necesita: qué acciones están permitidas y los datos del emisor. */
 async function detalleConAcciones(db: Db, negocioId: string, c: CotizacionDetalle) {
   const e = datosEstado(c);
@@ -87,7 +73,7 @@ async function detalleConAcciones(db: Db, negocioId: string, c: CotizacionDetall
       nuevaVersion: puedeNuevaVersion(e),
       anular: puedeAnular(e),
     },
-    emisor: await emisor(db, negocioId),
+    emisor: await obtenerEmisor(db, negocioId),
   };
 }
 
@@ -177,6 +163,25 @@ const nuevaVersion = negocioHandler(
   },
 );
 
+const enviar = negocioHandler(
+  { name: "cotizaciones-enviar", path: `${BASE}/:id/enviar`, method: "POST", escribe: true },
+  async ({ db, negocio, params }) => {
+    try {
+      const envio = await enviarCotizacion(db, negocio.id, params.id!);
+      const emisorNegocio = await obtenerEmisor(db, negocio.id);
+      // Si el correo falla la cotización sigue enviada: la persona copia el enlace y lo manda ella.
+      const correo = await enviarCorreoCotizacion(env, env.SITE_URL, envio, emisorNegocio);
+      return jsonData({
+        id: envio.id,
+        enlace: `${env.SITE_URL}/c/${envio.token}`,
+        correo: correo.ok ? { enviado: true, a: envio.contacto.correo } : { enviado: false },
+      });
+    } catch (e) {
+      return error(e);
+    }
+  },
+);
+
 const anular = negocioHandler(
   { name: "cotizaciones-anular", path: `${BASE}/:id/anular`, method: "POST", escribe: true },
   async ({ db, negocio, params }) => {
@@ -189,4 +194,4 @@ const anular = negocioHandler(
   },
 );
 
-export const cotizacionesHandlers = [listar, crear, obtener, editar, nuevaVersion, anular];
+export const cotizacionesHandlers = [listar, crear, obtener, editar, enviar, nuevaVersion, anular];

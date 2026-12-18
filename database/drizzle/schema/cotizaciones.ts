@@ -50,6 +50,18 @@ export const cotizacion = sqliteTable(
     notas: text("notas"),
     enviadaEn: integer("enviada_en", { mode: "timestamp" }),
     respondidaEn: integer("respondida_en", { mode: "timestamp" }),
+    /** Token del enlace público `/c/:token` (≥128 bits, base64url). Se fija al enviar; `null` en un borrador. */
+    tokenPublico: text("token_publico"),
+    /** Respuesta del cliente. Es un registro de aceptación, no una firma electrónica. */
+    respuestaNombre: text("respuesta_nombre"),
+    respuestaOc: text("respuesta_oc"),
+    rechazoMotivo: text("rechazo_motivo", {
+      enum: ["precio", "plazos", "otra_opcion", "otro"],
+    }),
+    rechazoComentario: text("rechazo_comentario"),
+    /** Respaldo de la respuesta: IP y user-agent de quien la dio. */
+    respuestaIp: text("respuesta_ip"),
+    respuestaUa: text("respuesta_ua"),
     creadaPor: text("creada_por")
       .notNull()
       .references(() => usuario.id),
@@ -63,6 +75,7 @@ export const cotizacion = sqliteTable(
   (t) => [
     uniqueIndex("cotizacion_negocio_folio_version").on(t.negocioId, t.folio, t.version),
     uniqueIndex("cotizacion_negocio_codigo").on(t.negocioId, t.codigo),
+    uniqueIndex("cotizacion_token_publico").on(t.tokenPublico),
     index("cotizacion_negocio_estado").on(t.negocioId, t.estado),
     index("cotizacion_negocio_creado").on(t.negocioId, t.creadoEn),
     index("cotizacion_contacto").on(t.contactoId),
@@ -120,4 +133,19 @@ export const eventoCotizacion = sqliteTable(
       .default(sql`(unixepoch())`),
   },
   (t) => [index("evento_cotizacion_cotizacion").on(t.cotizacionId)],
+);
+
+/**
+ * Contador de peticiones por clave y ventana de tiempo (rate limit de la vista pública). Una sola
+ * sentencia `INSERT … ON CONFLICT DO UPDATE … RETURNING` lo incrementa de forma atómica.
+ */
+export const limitePeticion = sqliteTable(
+  "limite_peticion",
+  {
+    clave: text("clave").notNull(),
+    /** Inicio de la ventana, en segundos desde epoch. */
+    ventana: integer("ventana").notNull(),
+    cuenta: integer("cuenta").notNull().default(0),
+  },
+  (t) => [uniqueIndex("limite_peticion_clave_ventana").on(t.clave, t.ventana)],
 );

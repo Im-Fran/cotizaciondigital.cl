@@ -12,13 +12,16 @@ import {
   Selector,
 } from "@/components/ui/campos";
 import { erroresDeApi } from "@/lib/formularios";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
 import {
   useContactos,
+  useEnviarCotizacion,
   useGuardarCotizacion,
   useProductos,
   type AccionesCotizacion,
   type DetalleCotizacion,
   type Emisor,
+  type ResultadoEnvio,
 } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 import { fechaLarga } from "@/shared/fechas";
@@ -99,11 +102,14 @@ export function EditorCotizacion({
   cotizacion,
   emisor,
   acciones,
+  alEnviar,
 }: {
   slug: string;
   cotizacion: DetalleCotizacion;
   emisor: Emisor;
   acciones: AccionesCotizacion;
+  /** Se llama con el resultado cuando la cotización ya quedó enviada (la pantalla pasa a solo lectura). */
+  alEnviar: (r: ResultadoEnvio) => void;
 }) {
   const [form, setForm] = useState<Form>(() => formDesdeDetalle(cotizacion));
   const [vista, setVista] = useState<"editar" | "previa">("editar");
@@ -114,6 +120,8 @@ export function EditorCotizacion({
   const contactos = useContactos(slug, false);
   const productos = useProductos(slug, false);
   const modo = cotizacion.impuestoModo;
+  const enviar = useEnviarCotizacion(slug);
+  const [confirmando, setConfirmando] = useState(false);
 
   // ── Autoguardado: 1 s después del último cambio. No se guarda mientras algo esté incompleto. ──
   const ultimo = useRef(form);
@@ -188,6 +196,38 @@ export function EditorCotizacion({
     return o;
   }, [contactos.data, form.contactoId, cotizacion.contactoNombre]);
   const contactoNombre = opcionesContacto.find((o) => o.id === form.contactoId)?.etiqueta ?? null;
+
+  const destinatario = contactos.data?.find((c) => c.id === form.contactoId) ?? null;
+  const sinCorreo = !destinatario?.correo;
+  const sinLineas = payload.lineas.length === 0;
+  const motivoNoEnviar = !form.contactoId
+    ? "Elige un cliente para poder enviar."
+    : sinCorreo
+      ? "Este cliente no tiene correo: agrégalo en Contactos para enviarle la cotización."
+      : sinLineas
+        ? "Agrega al menos un producto o servicio para enviar."
+        : null;
+
+  /** Guarda lo pendiente (esperando un guardado en curso) y envía. Tras enviar, la cotización es inmutable. */
+  const enviarAhora = async () => {
+    for (let i = 0; i < 5 && ocupado.current; i++) await new Promise((r) => setTimeout(r, 400));
+    if (sucio.current || estado !== "guardado") {
+      if (!(await guardarAhora())) {
+        setConfirmando(false);
+        toast.error("Corrige los datos de la cotización antes de enviarla.");
+        return;
+      }
+    }
+    try {
+      const r = await enviar.mutateAsync(cotizacion.id);
+      sucio.current = false; // nada que autoguardar: ya no es borrador
+      setConfirmando(false);
+      alEnviar(r);
+    } catch (e) {
+      setConfirmando(false);
+      setErrorGeneral(erroresDeApi(e).general ?? "No pudimos enviar la cotización.");
+    }
+  };
 
   const disponibles = (productos.data?.productos ?? []).filter(
     (p) => !form.lineas.some((l) => l.productoId === p.id),
@@ -442,7 +482,11 @@ export function EditorCotizacion({
             >
               Guardar borrador
             </Button>
-            <Button disabled aria-describedby="aviso-envio">
+            <Button
+              disabled={motivoNoEnviar !== null || estado === "incompleto"}
+              aria-describedby="aviso-envio"
+              onClick={() => setConfirmando(true)}
+            >
               Enviar cotización
             </Button>
           </div>
@@ -454,8 +498,9 @@ export function EditorCotizacion({
           >
             {textoEstado[estado]}
           </output>
-          <p id="aviso-envio" className="t-pequeno max-w-56 text-right text-tinta-suave">
-            El envío por correo llega en la próxima actualización.
+          <p id="aviso-envio" className="t-pequeno max-w-64 text-right text-tinta-suave">
+            {motivoNoEnviar ??
+              "Al enviar, la cotización queda fija: para cambiarla crearás una versión nueva."}
           </p>
         </div>
       </div>
@@ -494,6 +539,25 @@ export function EditorCotizacion({
         onCerrar={() => setNuevoContacto(false)}
         onGuardado={(id) => set("contactoId", id)}
       />
+      <Dialog open={confirmando} onOpenChange={(v) => !enviar.isPending && setConfirmando(v)}>
+        <DialogContent
+          title="¿Enviar esta cotización?"
+          description={`Se enviará a ${destinatario?.nombre ?? "tu cliente"}${destinatario?.correo ? ` (${destinatario.correo})` : ""}. Después no podrás editarla: si necesitas cambiarla, crearás una versión nueva.`}
+        >
+          <div className="flex justify-end gap-3">
+            <Button
+              variant="secundario"
+              disabled={enviar.isPending}
+              onClick={() => setConfirmando(false)}
+            >
+              No, volver
+            </Button>
+            <Button disabled={enviar.isPending} onClick={() => void enviarAhora()}>
+              {enviar.isPending ? "Enviando…" : "Sí, enviar"}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
       {acciones.anular ? (
         <div className="mt-10 border-t border-borde pt-6">
           <AnularCotizacion slug={slug} id={cotizacion.id} codigo={cotizacion.codigo} />

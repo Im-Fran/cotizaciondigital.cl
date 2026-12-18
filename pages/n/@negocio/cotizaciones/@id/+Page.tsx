@@ -1,10 +1,11 @@
+import { useState } from "react";
 import { usePageContext } from "vike-react/usePageContext";
 import { SeccionNegocio, useNegocio } from "@/components/app/SeccionNegocio";
 import { EditorCotizacion } from "@/components/cotizaciones/EditorCotizacion";
 import { VistaCotizacion } from "@/components/cotizaciones/VistaCotizacion";
 import { Button } from "@/components/ui/button";
 import { ApiError } from "@/lib/api-client";
-import { useCotizacion } from "@/lib/queries";
+import { useCotizacion, type ResultadoEnvio } from "@/lib/queries";
 
 /** `/n/:negocio/cotizaciones/:id`: editor si es un borrador vigente; si no, vista de solo lectura. */
 export default function Page() {
@@ -12,6 +13,8 @@ export default function Page() {
   const { routeParams } = usePageContext();
   const id = routeParams.id!;
   const consulta = useCotizacion(negocio.slug, id);
+  // El resultado del envío vive aquí porque el editor se desmonta apenas la cotización queda enviada.
+  const [envio, setEnvio] = useState<ResultadoEnvio | null>(null);
   const { data, isPending, error } = consulta;
 
   return (
@@ -42,6 +45,7 @@ export default function Page() {
           cotizacion={data.cotizacion}
           emisor={data.emisor}
           acciones={data.acciones}
+          alEnviar={setEnvio}
         />
       ) : (
         <VistaCotizacion
@@ -49,6 +53,7 @@ export default function Page() {
           cotizacion={data.cotizacion}
           emisor={data.emisor}
           acciones={data.acciones}
+          envioReciente={envio}
         />
       )}
     </SeccionNegocio>

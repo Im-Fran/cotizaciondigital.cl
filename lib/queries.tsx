@@ -107,8 +107,14 @@ export type ResumenCotizacion = Omit<CotizacionResumen, "validaHasta" | "creadoE
 };
 export type DetalleCotizacion = Omit<
   CotizacionDetalle,
-  "validaHasta" | "creadoEn" | "actualizadoEn"
-> & { validaHasta: Date | null; creadoEn: Date; actualizadoEn: Date };
+  "validaHasta" | "creadoEn" | "actualizadoEn" | "enviadaEn" | "respondidaEn"
+> & {
+  validaHasta: Date | null;
+  creadoEn: Date;
+  actualizadoEn: Date;
+  enviadaEn: Date | null;
+  respondidaEn: Date | null;
+};
 
 export type Emisor = {
   id: string;
@@ -170,10 +176,15 @@ export const useCotizaciones = (slug: string, filtros: FiltrosCotizaciones) =>
   });
 
 type DetalleJson = {
-  cotizacion: Omit<CotizacionDetalle, "validaHasta" | "creadoEn" | "actualizadoEn"> & {
+  cotizacion: Omit<
+    CotizacionDetalle,
+    "validaHasta" | "creadoEn" | "actualizadoEn" | "enviadaEn" | "respondidaEn"
+  > & {
     validaHasta: string | null;
     creadoEn: string;
     actualizadoEn: string;
+    enviadaEn: string | null;
+    respondidaEn: string | null;
   };
   acciones: AccionesCotizacion;
   emisor: Emisor;
@@ -185,6 +196,8 @@ const detalle = (d: DetalleJson) => ({
     validaHasta: f(d.cotizacion.validaHasta),
     creadoEn: new Date(d.cotizacion.creadoEn),
     actualizadoEn: new Date(d.cotizacion.actualizadoEn),
+    enviadaEn: f(d.cotizacion.enviadaEn),
+    respondidaEn: f(d.cotizacion.respondidaEn),
   } as DetalleCotizacion,
   acciones: d.acciones,
   emisor: d.emisor,
@@ -225,4 +238,15 @@ export const useNuevaVersion = (slug: string) =>
 export const useAnularCotizacion = (slug: string) =>
   useMutacion("cotizaciones", slug, (id: string) =>
     api(`${base(slug)}/cotizaciones/${id}/anular`, json("POST", {})),
+  );
+
+export type ResultadoEnvio = {
+  id: string;
+  enlace: string;
+  correo: { enviado: boolean; a?: string };
+};
+
+export const useEnviarCotizacion = (slug: string) =>
+  useMutacion("cotizaciones", slug, (id: string) =>
+    api<ResultadoEnvio>(`${base(slug)}/cotizaciones/${id}/enviar`, json("POST", {})),
   );

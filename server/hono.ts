@@ -3,6 +3,7 @@ import { catalogoHandlers } from "./api/catalogo";
 import { cotizacionesHandlers } from "./api/cotizaciones";
 import { healthHandler } from "./api/health";
 import { negociosHandlers } from "./api/negocios";
+import { publicaHandlers } from "./api/publica";
 import { authSessionMiddleware } from "./auth/middleware";
 import { dbMiddleware } from "./db-middleware";
 import vike from "@vikejs/hono";
@@ -26,6 +27,7 @@ function getApp() {
     ...negociosHandlers,
     ...catalogoHandlers,
     ...cotizacionesHandlers,
+    ...publicaHandlers,
   ]);
 
   return app;
