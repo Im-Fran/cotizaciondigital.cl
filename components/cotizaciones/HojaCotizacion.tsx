@@ -21,6 +21,8 @@ export type DatosHoja = {
   condiciones: string | null;
   /** Si se pasa, se muestra la insignia de estado junto al código. */
   estado?: EstadoCotizacion;
+  /** Registro de aceptación del cliente (vista pública): segunda firma, en verde. */
+  aceptacion?: { nombre: string; fecha: Date } | null;
 };
 
 /**
@@ -150,6 +152,16 @@ export function HojaCotizacion(d: DatosHoja) {
           <section>
             <h3 className="t-etiqueta text-tinta-suave">Condiciones y notas</h3>
             <p className="mt-1 break-words whitespace-pre-line">{d.condiciones}</p>
+          </section>
+        ) : null}
+        {d.aceptacion ? (
+          <section
+            aria-label="Aceptación del cliente"
+            className="rounded-md border border-exito/30 bg-exito-suave px-4 py-3"
+          >
+            <p className="t-etiqueta text-exito">Aceptada por el cliente</p>
+            <p className="font-semibold break-words">{d.aceptacion.nombre}</p>
+            <p className="t-pequeno text-tinta-suave">{fechaLarga(d.aceptacion.fecha)}</p>
           </section>
         ) : null}
       </div>

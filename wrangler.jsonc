@@ -6,7 +6,7 @@
   "account_id": "7e9888a3e347f55f7a576ff1a86f460d",
   "compatibility_date": "2026-03-12",
   "compatibility_flags": ["nodejs_compat"],
-  "main": "vike:server",
+  "main": "worker.ts",
   "observability": { "enabled": true },
 
   // Nombres de los secretos, no sus valores. Fuente de `Env` para `wrangler types`.
@@ -21,6 +21,9 @@
     "SSO_ISSUER": "https://api-dev.franciscosolis.cl/auth",
     "SSO_CLIENT_ID": "cotizaciondigital",
     "EMAIL_DOMAIN": "mail-dev.cotizaciondigital.cl",
+    // Fuera de producción el correo solo sale a estas direcciones o dominios (`@dominio`), separados por
+    // coma; vacío = no sale ninguno. Así una prueba en dev nunca escribe a un contacto real.
+    "EMAIL_ALLOWLIST": "",
   },
 
   // Ids locales: Miniflare los emula en `.wrangler/state` sin tocar ninguna cuenta real.
@@ -37,6 +40,10 @@
   // `.wrangler/state`. Los env.* repiten el binding con su bucket real (no se heredan).
   "r2_buckets": [{ "binding": "LOGOS", "bucket_name": "cotizaciondigital-logos-local" }],
 
+  // Cloudflare Email Service (PROMPT.md §7). El dominio de envío sale de EMAIL_DOMAIN. Localmente
+  // wrangler simula el binding. No se hereda: cada env.* lo repite.
+  "send_email": [{ "name": "EMAIL" }],
+
   // Los bloques env.* repiten TODO (vars, secrets, bindings): no se heredan y el deploy sale "OK"
   // con el binding perdido. Los ids reales de D1 los entrega `wrangler d1 create` (ver PROJECT.md).
   "env": {
@@ -51,6 +58,7 @@
         "SSO_ISSUER": "https://api-dev.franciscosolis.cl/auth",
         "SSO_CLIENT_ID": "cotizaciondigital",
         "EMAIL_DOMAIN": "mail-dev.cotizaciondigital.cl",
+        "EMAIL_ALLOWLIST": "",
       },
       "d1_databases": [
         {
@@ -61,6 +69,9 @@
         },
       ],
       "r2_buckets": [{ "binding": "LOGOS", "bucket_name": "cotizaciondigital-logos-dev" }],
+      "send_email": [{ "name": "EMAIL" }],
+      // Recordatorios diarios, 12:00 UTC (08:00–09:00 en Santiago). `triggers` tampoco se hereda.
+      "triggers": { "crons": ["0 12 * * *"] },
     },
     "prod": {
       "name": "cotizaciondigital",
@@ -72,6 +83,7 @@
         "SSO_ISSUER": "https://api.franciscosolis.cl/auth",
         "SSO_CLIENT_ID": "cotizaciondigital",
         "EMAIL_DOMAIN": "mail.cotizaciondigital.cl",
+        "EMAIL_ALLOWLIST": "",
       },
       "d1_databases": [
         {
@@ -82,6 +94,8 @@
         },
       ],
       "r2_buckets": [{ "binding": "LOGOS", "bucket_name": "cotizaciondigital-logos" }],
+      "send_email": [{ "name": "EMAIL" }],
+      "triggers": { "crons": ["0 12 * * *"] },
     },
   },
 }
