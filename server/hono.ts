@@ -17,6 +17,11 @@ function getApp() {
   // envuelve a los handlers registrados después. La CSP NO va acá: la emite
   // pages/+headersResponse.ts con el nonce por request (secureHeaders la sobrescribiría).
   app.use("*", secureHeaders({ xFrameOptions: "DENY" }));
+  // Versión desplegada en cada respuesta, para depurar errores y comprobar un deploy con curl.
+  app.use("*", async (c, next) => {
+    await next();
+    c.res.headers.set("X-App-Version", __APP_VERSION__);
+  });
 
   // Todo se registra dentro de `vike(...)` para que toda respuesta pase por el mismo pipeline.
   vike(app, [
