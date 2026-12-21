@@ -55,7 +55,7 @@ docs/             PROMPT.md (encargo), PROJECT.md, PROGRESS.md, design/, marca/,
 | Pieza        | Elección                                                                          | Por qué esta y no otra                                                                       |
 | ------------ | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | Runtime      | Cloudflare Workers (`compatibility_date` 2026-03-12, `nodejs_compat`)             | Un solo Worker sirve SSR, API y cron; mismo modelo que YoAgendo                              |
-| Framework    | Vike `0.4.270` **exacto** + `vike-react`                                          | SSR con control por página; sus minors mueven APIs, por eso se pinea                         |
+| Framework    | Vike `0.5.1` **exacto** + `vike-react`                                          | SSR con control por página; sus minors mueven APIs, por eso se pinea                         |
 | Servidor     | Hono `4.13` + `@vikejs/hono`                                                      | Web Standards, arranque casi nulo                                                            |
 | Base         | D1 + Drizzle `0.45` + drizzle-kit                                                 | SQL plano tipado, migraciones `.sql` revisables; Prisma no corre en Workers                  |
 | Estilos      | Tailwind `4.3` (config en CSS, **sin `tailwind.config.js`**)                      | Los tokens de marca se mapean con `@theme inline`                                            |
@@ -65,7 +65,7 @@ docs/             PROMPT.md (encargo), PROJECT.md, PROGRESS.md, design/, marca/,
 | Lint/formato | oxlint (`--type-aware`) + oxfmt                                                   | Una pasada en milisegundos; reemplaza a ESLint y Prettier                                    |
 | Tests        | Vitest **`^4.1`** + `@cloudflare/vitest-pool-workers`                             | El pool exige Vitest 4 (ver trampa 2)                                                        |
 | TypeScript   | `7.0` (`strict`)                                                                  | —                                                                                            |
-| Paquetes     | pnpm `12.6`                                                                       | `pnpm-workspace.yaml` con `allowBuilds` (esbuild, workerd)                                   |
+| Paquetes     | pnpm `12.30`                                                                      | `pnpm-workspace.yaml` con `allowBuilds` (esbuild, workerd)                                   |
 
 Opt-in aún **sin añadir** (se agregan cuando su fase lo pida): R2 (logos, firma, PDF), KV (indicadores UF/USD), Cron (vencimiento y recordatorios), Email Service, Browser Rendering (PDF), Durable Object (folio), Rate limiting y Turnstile (vista pública). Prohibido: ESLint/Prettier, Prisma, `axios`, `nodemailer`, `moment`/`date-fns`, MUI/Chakra, Google Fonts en producción.
 
