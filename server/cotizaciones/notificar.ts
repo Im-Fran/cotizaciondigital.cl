@@ -6,6 +6,7 @@ import { negocio } from "../../database/drizzle/schema/negocios";
 import { avisoDeHoy, leerAvisos } from "../../shared/recordatorios";
 import { enviarCorreo, type EntornoCorreo, type ResultadoCorreo } from "../correo/enviar";
 import { correoCotizacion, correoRecordatorio, correoRespuesta } from "../correo/plantillas";
+import { leerPdfGuardado, MAX_ADJUNTO, MAX_ADJUNTO_RECORDATORIO, type Pdf } from "../pdf/pdf";
 import type { DatosEnvio } from "./envio";
 import type { Aviso } from "./publica";
 
@@ -17,6 +18,7 @@ export function enviarCorreoCotizacion(
   siteUrl: string,
   e: DatosEnvio,
   n: { nombre: string; correoRespuesta: string | null },
+  pdf: Pdf | null = null,
 ): Promise<ResultadoCorreo> {
   const p = correoCotizacion({
     negocio: n.nombre,
@@ -38,6 +40,11 @@ export function enviarCorreoCotizacion(
     asunto: `${n.nombre} te envió la cotización ${e.codigo}`,
     html: p.html,
     texto: p.texto,
+    // El PDF va adjunto (decidido por Fran) salvo que pese demasiado: entonces solo el enlace.
+    adjuntos:
+      pdf && pdf.bytes.byteLength <= MAX_ADJUNTO
+        ? [{ nombre: pdf.nombre, tipo: "application/pdf", contenido: pdf.bytes }]
+        : [],
   });
 }
 
@@ -77,10 +84,12 @@ export async function enviarRecordatorios(
   entorno: EntornoCorreo,
   siteUrl: string,
   ahora = new Date(),
+  pdfs?: R2Bucket,
 ): Promise<{ revisadas: number; enviados: number }> {
   const filas = await db
     .select({
       id: cotizacion.id,
+      negocioId: cotizacion.negocioId,
       codigo: cotizacion.codigo,
       total: cotizacion.total,
       token: cotizacion.tokenPublico,
@@ -145,6 +154,8 @@ export async function enviarRecordatorios(
       dias,
       url: enlacePublico(siteUrl, f.token),
     });
+    // Solo se adjunta el PDF si ya está guardado y es liviano; el cron nunca genera uno.
+    const pdf = await leerPdfGuardado(pdfs, f, MAX_ADJUNTO_RECORDATORIO);
     const r = await enviarCorreo(entorno, {
       area: "cotizaciones",
       deNombre: `${f.negocio} vía CotizacionDigital`,
@@ -154,6 +165,7 @@ export async function enviarRecordatorios(
       asunto: `Recordatorio: la cotización ${f.codigo} vence ${dias === 1 ? "mañana" : `en ${dias} días`}`,
       html: p.html,
       texto: p.texto,
+      adjuntos: pdf ? [{ nombre: pdf.nombre, tipo: "application/pdf", contenido: pdf.bytes }] : [],
     });
     if (r.ok) enviados++;
   }

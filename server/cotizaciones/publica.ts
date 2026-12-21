@@ -27,6 +27,7 @@ export class ErrorPublico extends Error {
 
 export type VistaPublica = {
   id: string;
+  negocioId: string;
   codigo: string;
   estadoVisible: EstadoCotizacion;
   /** Hay una versión más nueva: esta no admite respuesta. */
@@ -99,6 +100,7 @@ export async function obtenerVistaPublica(
   const datos = { estado: c.estado, validaHasta: c.validaHasta, reemplazada: !!c.reemplazadaPorId };
   return {
     id: c.id,
+    negocioId: c.negocioId,
     codigo: c.codigo,
     estadoVisible: estadoEfectivo(c, ahora),
     desactualizada: datos.reemplazada,

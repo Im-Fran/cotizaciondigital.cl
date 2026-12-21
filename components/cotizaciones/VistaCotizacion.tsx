@@ -85,7 +85,7 @@ export function VistaCotizacion({
           <p className="font-semibold text-exito">Cotización enviada</p>
           <p>
             {envioReciente.correo.enviado
-              ? `Le enviamos el correo a ${envioReciente.correo.a}. Si quieres, también puedes mandarle el enlace por WhatsApp.`
+              ? `Le enviamos el correo a ${envioReciente.correo.a}${envioReciente.correo.conPdf ? ", con el PDF adjunto" : " (sin PDF: no pudimos generarlo, pero el enlace funciona)"}. Si quieres, también puedes mandarle el enlace por WhatsApp.`
               : "La cotización quedó enviada, pero no pudimos mandar el correo. Copia el enlace y envíaselo a tu cliente."}
           </p>
         </output>

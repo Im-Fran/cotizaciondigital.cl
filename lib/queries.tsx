@@ -243,7 +243,7 @@ export const useAnularCotizacion = (slug: string) =>
 export type ResultadoEnvio = {
   id: string;
   enlace: string;
-  correo: { enviado: boolean; a?: string };
+  correo: { enviado: boolean; a?: string; conPdf?: boolean };
 };
 
 export const useEnviarCotizacion = (slug: string) =>

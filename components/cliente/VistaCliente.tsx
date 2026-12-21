@@ -36,9 +36,7 @@ export function VistaCliente({ vista: v, token }: { vista: VistaPublica; token: 
               <p className="t-pequeno text-tinta-suave">Te envió una cotización</p>
             </div>
           </div>
-          <Button variant="secundario" onClick={() => window.print()}>
-            Descargar PDF
-          </Button>
+          <DescargarPdf token={token} />
         </div>
       </header>
 
@@ -123,6 +121,39 @@ export function VistaCliente({ vista: v, token }: { vista: VistaPublica; token: 
         </p>
       </footer>
     </div>
+  );
+}
+
+/** Descarga el PDF guardado; si el servidor no puede generarlo, cae a la impresión del navegador. */
+function DescargarPdf({ token }: { token: string }) {
+  const [ocupado, setOcupado] = useState(false);
+  return (
+    <Button
+      variant="secundario"
+      disabled={ocupado}
+      onClick={async () => {
+        setOcupado(true);
+        try {
+          const res = await fetch(`/api/c/${token}/pdf`);
+          if (!res.ok) throw new Error(String(res.status));
+          const url = URL.createObjectURL(await res.blob());
+          const a = document.createElement("a");
+          a.href = url;
+          a.download =
+            /filename="([^"]+)"/.exec(res.headers.get("content-disposition") ?? "")?.[1] ??
+            "cotizacion.pdf";
+          a.click();
+          URL.revokeObjectURL(url);
+        } catch {
+          toast.error("No pudimos generar el PDF. Abrimos la impresión para que lo guardes tú.");
+          window.print();
+        } finally {
+          setOcupado(false);
+        }
+      }}
+    >
+      {ocupado ? "Preparando PDF…" : "Descargar PDF"}
+    </Button>
   );
 }
 
