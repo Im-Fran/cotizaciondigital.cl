@@ -55,7 +55,7 @@ docs/             PROMPT.md (encargo), PROJECT.md, PROGRESS.md, design/, marca/,
 | Pieza        | Elección                                                                          | Por qué esta y no otra                                                                       |
 | ------------ | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | Runtime      | Cloudflare Workers (`compatibility_date` 2026-03-12, `nodejs_compat`)             | Un solo Worker sirve SSR, API y cron; mismo modelo que YoAgendo                              |
-| Framework    | Vike `0.5.1` **exacto** + `vike-react`                                          | SSR con control por página; sus minors mueven APIs, por eso se pinea                         |
+| Framework    | Vike `0.5.1` **exacto** + `vike-react`                                            | SSR con control por página; sus minors mueven APIs, por eso se pinea                         |
 | Servidor     | Hono `4.13` + `@vikejs/hono`                                                      | Web Standards, arranque casi nulo                                                            |
 | Base         | D1 + Drizzle `0.45` + drizzle-kit                                                 | SQL plano tipado, migraciones `.sql` revisables; Prisma no corre en Workers                  |
 | Estilos      | Tailwind `4.3` (config en CSS, **sin `tailwind.config.js`**)                      | Los tokens de marca se mapean con `@theme inline`                                            |
