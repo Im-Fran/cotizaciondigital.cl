@@ -2,10 +2,11 @@
 // asociación label/ayuda/error resueltos por la librería; aquí solo se estilizan con los tokens.
 // Los campos con formato chileno (RUT, teléfono, monto, SKU) son wrappers de `CampoTexto` con la
 // máscara de `shared/mascaras.ts`: la máscara es comodidad, el servidor valida siempre.
-import { ChevronDown, Minus, Plus } from "lucide-react";
+import { Check, ChevronDown, Minus, Plus } from "lucide-react";
 import type { ReactNode } from "react";
 import {
   Button,
+  Checkbox,
   ComboBox,
   FieldError,
   Group,
@@ -268,6 +269,44 @@ export function Interruptor({
       </span>
       {children}
     </Switch>
+  );
+}
+
+/** Casilla con área táctil de 44 px; el texto de la etiqueta es parte del control. */
+export function Casilla({
+  children,
+  isSelected,
+  onChange,
+  error,
+}: {
+  children: ReactNode;
+  isSelected: boolean;
+  onChange: (v: boolean) => void;
+  error?: string | null;
+}) {
+  return (
+    <div className="grid gap-1">
+      <Checkbox
+        isSelected={isSelected}
+        onChange={onChange}
+        isInvalid={!!error}
+        validationBehavior="aria"
+        className="group flex min-h-11 cursor-default items-start gap-3 py-2"
+      >
+        <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-sm border-2 border-borde-campo bg-blanco transition-colors duration-150 group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-naranjo-700 group-data-[invalid]:border-peligro group-data-[selected]:border-naranjo-700 group-data-[selected]:bg-naranjo-700">
+          <Check
+            aria-hidden
+            className="size-4 text-blanco opacity-0 group-data-[selected]:opacity-100"
+          />
+        </span>
+        <span className="text-[15px] leading-6">{children}</span>
+      </Checkbox>
+      {error ? (
+        <p role="alert" className="t-pequeno text-peligro">
+          {error}
+        </p>
+      ) : null}
+    </div>
   );
 }
 

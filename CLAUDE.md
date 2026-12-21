@@ -71,14 +71,15 @@ Opt-in aún **sin añadir** (se agregan cuando su fase lo pida): R2 (logos, firm
 
 ## 5. Comandos
 
-| Qué                 | Comando                                                                                                   |
-| ------------------- | --------------------------------------------------------------------------------------------------------- |
-| Servidor local      | `pnpm dev` (reutiliza el que ya corra; no abras un segundo)                                               |
-| Tipos de Cloudflare | `pnpm generate-types` (regenera `worker-configuration.d.ts`; no se edita)                                 |
-| Calidad             | `pnpm typecheck` · `pnpm lint` · `pnpm format:check` · `pnpm test`                                        |
-| Migración           | cambiar `database/drizzle/schema/` → `pnpm drizzle:generate` (**lee el `.sql`**) → `pnpm drizzle:migrate` |
-| Build/Preview       | `pnpm build` · `pnpm preview`                                                                             |
-| Deploy              | `pnpm run deploy:dev` / `pnpm run deploy:prod` (nunca `pnpm deploy`: es un comando propio de pnpm)        |
+| Qué                 | Comando                                                                                                                                                                                    |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Servidor local      | `pnpm dev` (reutiliza el que ya corra; no abras un segundo)                                                                                                                                |
+| Tipos de Cloudflare | `pnpm generate-types` (regenera `worker-configuration.d.ts`; no se edita)                                                                                                                  |
+| Calidad             | `pnpm typecheck` · `pnpm lint` · `pnpm format:check` · `pnpm test`                                                                                                                         |
+| Migración           | cambiar `database/drizzle/schema/` → `pnpm drizzle:generate` (**lee el `.sql`**) → `pnpm drizzle:migrate`                                                                                  |
+| Build/Preview       | `pnpm build` · `pnpm preview`                                                                                                                                                              |
+| Deploy              | `pnpm run deploy:dev` / `pnpm run deploy:prod` (nunca `pnpm deploy`: es un comando propio de pnpm)                                                                                         |
+| Publicar versión    | `pnpm tag` (terminal interactiva: ambiente, mayor/menor/parche, versión, push). Un tag `X.Y.Z.dev` despliega a dev con `.github/workflows/deploy-dev.yml`; `X.Y.Z` (prod) aún no despliega |
 
 ## 6. Entorno y secretos
 
@@ -91,6 +92,7 @@ Opt-in aún **sin añadir** (se agregan cuando su fase lo pida): R2 (logos, firm
 - **Endpoints bajo un negocio:** se declaran SIEMPRE con `negocioHandler` (`server/api/negocio-handler.ts`), que exige sesión, origen válido y membresía (y rol si `escribe`). Los servicios de `server/catalogo/` reciben el `negocioId` ya autorizado y lo ponen en todo `WHERE`.
 - **Respuesta de la API:** siempre `{ data }` o `{ error: { code, message } }` con `code` en `SCREAMING_SNAKE_CASE` (`server/api/response.ts`). No uses `Response.redirect()` en handlers: usa el helper `redirect()`.
 - **CSP:** la emite `pages/+headersResponse.ts` con nonce por request. No la declares en `secureHeaders`.
+- **Versión:** la app muestra su versión (el tag, o `local`) en el footer, en `<html data-app-version>`, en `<meta name="app-version">` y en la cabecera `X-App-Version`. Sale de `APP_VERSION` (Vite `define`, ver `vite.config.ts`); el workflow la fija con el tag.
 - **Git:** ramas `im-fran/<tipo>/<descripcion-kebab>`; Conventional Commits en español. Antes de cada commit revisa el diff (sin secretos ni `.env`).
 - **Accesibilidad AA:** foco visible, labels asociados, `aria-*` en steppers/radios/toggles, objetivos táctiles ≥ 44 px, `prefers-reduced-motion`.
 - **Responsive:** mobile first; verifica a 375, 768 y 1280 px. Las tablas pasan a tarjetas en móvil.

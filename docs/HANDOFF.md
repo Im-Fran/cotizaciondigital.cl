@@ -2,6 +2,8 @@
 
 > Para el agente que retome el proyecto. Escrito el 2026-12-15 al cerrar la fase 4. Léelo entero y luego `CLAUDE.md` (cómo se trabaja), `docs/PROJECT.md` (estado actual) y `docs/PROMPT.md` (el encargo de producto). Si algo de aquí contradice el código o la rama `dev`, manda lo que ves en el repo: verifica antes de afirmar.
 
+> **Actualización 2026-12-18:** la fase 5 está avanzada (envío, vista del cliente, aceptar/rechazar, correos, recordatorios y cron), sin desplegar. Lo que falta de ella (PDF y adjunto, correo real en dev, E2E, HIG) está en `docs/PROJECT.md` → "Gaps abiertos" y en la última entrada de `docs/PROGRESS.md`. Las secciones 2 y 6 de abajo describen el estado al cierre de la fase 4.
+
 ## 1. Qué es esto
 
 **CotizacionDigital** (`cotizaciondigital.cl`) es una web app **gratuita** para MiPymes chilenas: arman cotizaciones con su marca, las envían por correo y siguen cada una hasta que el cliente la acepta o rechaza desde un enlace público. Dueño: FranciscoSolis E.I.R.L. (Fran). Todo en español de Chile, trato de **tú**. Acceso solo con el SSO de FranciscoSolis (OIDC con PKCE, `client_id` `cotizaciondigital`).

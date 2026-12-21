@@ -1,0 +1,70 @@
+name: Deploy dev
+
+# Solo despliega un tag `X.Y.Z.dev` (p. ej. 0.0.1.dev). Se crea con `pnpm tag`.
+# Los tags sin sufijo (`0.0.1`) son de producción y todavía NO despliegan nada.
+on:
+  push:
+    tags: ["[0-9]+.[0-9]+.[0-9]+.dev"]
+
+permissions:
+  contents: read
+
+# Un deploy a la vez: dos tags seguidos no migran ni despliegan en paralelo.
+concurrency:
+  group: deploy-dev
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Secreto requerido en el repo: CLOUDFLARE_API_TOKEN (Workers Scripts, D1 y DNS/rutas del dominio).
+    # La cuenta (`account_id`) ya está en wrangler.jsonc.
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      # Versión que muestra la app en el footer, el HTML y la cabecera X-App-Version.
+      APP_VERSION: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # Nada llega a dev sin pasar por la rama `dev` (CLAUDE.md: todo entra por PR).
+      - name: El commit del tag debe estar en origin/dev
+        run: |
+          git fetch origin dev
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/dev; then
+            echo "::error::El commit de $GITHUB_REF_NAME no está en la rama dev. Fusiona el PR a dev y crea el tag desde ahí."
+            exit 1
+          fi
+
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm generate-types
+      - run: pnpm typecheck
+      - run: pnpm test
+
+      # Orden de CLAUDE.md §5/PROJECT.md: migraciones remotas ANTES del deploy.
+      - name: Migrar la D1 de dev
+        run: pnpm drizzle:migrate:dev
+
+      - name: Desplegar a dev
+        run: pnpm run deploy:dev
+
+      - name: Comprobar el deploy
+        run: |
+          for i in 1 2 3 4 5 6; do
+            cabeceras=$(curl -fsS -D - -o /tmp/health.json https://dev.cotizaciondigital.cl/api/health || true)
+            if echo "$cabeceras" | grep -qi "^x-app-version: ${GITHUB_REF_NAME}\s*$"; then
+              cat /tmp/health.json
+              exit 0
+            fi
+            echo "Esperando a que dev sirva ${GITHUB_REF_NAME} (intento $i)…"
+            sleep 10
+          done
+          echo "::error::dev no responde con la versión ${GITHUB_REF_NAME}."
+          exit 1

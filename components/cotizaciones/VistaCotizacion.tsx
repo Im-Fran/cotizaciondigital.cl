@@ -1,6 +1,10 @@
+import { Copy } from "lucide-react";
+import { toast } from "sonner";
 import { Insignia } from "@/components/ui/badge";
-import type { AccionesCotizacion, DetalleCotizacion, Emisor } from "@/lib/queries";
+import { Button } from "@/components/ui/button";
+import type { AccionesCotizacion, DetalleCotizacion, Emisor, ResultadoEnvio } from "@/lib/queries";
 import { fechaLarga } from "@/shared/fechas";
+import { MOTIVOS_RECHAZO } from "@/shared/schemas/respuesta";
 import { AnularCotizacion, NuevaVersion } from "./AccionesCotizacion";
 import { HojaCotizacion } from "./HojaCotizacion";
 
@@ -20,13 +24,29 @@ export function VistaCotizacion({
   cotizacion: c,
   emisor,
   acciones,
+  envioReciente,
 }: {
   slug: string;
   cotizacion: DetalleCotizacion;
   emisor: Emisor;
   acciones: AccionesCotizacion;
+  /** Resultado del envío que se acaba de hacer desde el editor (solo en esa visita). */
+  envioReciente?: ResultadoEnvio | null;
 }) {
   const desactualizada = c.reemplazadaPorId !== null;
+  const enlace =
+    c.tokenPublico && c.estado !== "anulada" && !desactualizada
+      ? `${window.location.origin}/c/${c.tokenPublico}`
+      : null;
+  const copiar = async () => {
+    if (!enlace) return;
+    try {
+      await navigator.clipboard.writeText(enlace);
+      toast.success("Enlace copiado");
+    } catch {
+      toast.error("No pudimos copiar el enlace. Selecciónalo y cópialo a mano.");
+    }
+  };
   return (
     <>
       <a
@@ -59,6 +79,50 @@ export function VistaCotizacion({
       ) : (
         <p className="mt-4 max-w-3xl text-tinta-suave">{MENSAJE[c.estadoVisible]}</p>
       )}
+
+      {envioReciente ? (
+        <output className="mt-4 block rounded-md border border-exito/30 bg-exito-suave px-4 py-3">
+          <p className="font-semibold text-exito">Cotización enviada</p>
+          <p>
+            {envioReciente.correo.enviado
+              ? `Le enviamos el correo a ${envioReciente.correo.a}. Si quieres, también puedes mandarle el enlace por WhatsApp.`
+              : "La cotización quedó enviada, pero no pudimos mandar el correo. Copia el enlace y envíaselo a tu cliente."}
+          </p>
+        </output>
+      ) : null}
+
+      {enlace ? (
+        <div className="mt-4 flex max-w-3xl flex-wrap items-center gap-3 rounded-md border border-borde bg-blanco p-3">
+          <div className="min-w-0 flex-1">
+            <p className="t-etiqueta text-tinta-suave">Enlace para tu cliente</p>
+            <p className="t-pequeno break-all">{enlace}</p>
+          </div>
+          <Button variant="secundario" onClick={() => void copiar()}>
+            <Copy aria-hidden />
+            Copiar enlace
+          </Button>
+        </div>
+      ) : null}
+
+      {c.respuesta ? (
+        <section className="mt-4 max-w-3xl rounded-md border border-borde bg-blanco p-4">
+          <h2 className="t-subtitulo">Respuesta del cliente</h2>
+          {c.estado === "aceptada" ? (
+            <p>
+              {c.respuesta.nombre ?? "Tu cliente"} aceptó
+              {c.respondidaEn ? ` el ${fechaLarga(c.respondidaEn)}` : ""}.
+              {c.respuesta.ordenCompra ? ` Orden de compra: ${c.respuesta.ordenCompra}.` : ""}
+            </p>
+          ) : (
+            <p>
+              Rechazó
+              {c.respondidaEn ? ` el ${fechaLarga(c.respondidaEn)}` : ""}
+              {c.respuesta.motivo ? `: ${MOTIVOS_RECHAZO[c.respuesta.motivo]}` : ""}.
+              {c.respuesta.comentario ? ` “${c.respuesta.comentario}”` : ""}
+            </p>
+          )}
+        </section>
+      ) : null}
 
       {acciones.nuevaVersion || acciones.anular ? (
         <div className="mt-5 flex flex-wrap gap-3">

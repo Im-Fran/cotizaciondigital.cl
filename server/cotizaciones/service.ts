@@ -29,7 +29,9 @@ export type CodigoErrorCotizacion =
   | "NO_VERSIONABLE"
   | "NO_ANULABLE"
   | "CONTACTO_INVALIDO"
-  | "PRODUCTO_INVALIDO";
+  | "PRODUCTO_INVALIDO"
+  | "CONTACTO_SIN_CORREO"
+  | "SIN_LINEAS";
 
 export class ErrorCotizacion extends Error {
   constructor(readonly codigo: CodigoErrorCotizacion) {
@@ -70,6 +72,17 @@ export type CotizacionDetalle = {
   condiciones: string | null;
   creadoEn: Date;
   actualizadoEn: Date;
+  enviadaEn: Date | null;
+  respondidaEn: Date | null;
+  /** Enlace público `/c/:token`; solo lo ve quien administra el negocio. */
+  tokenPublico: string | null;
+  /** Lo que respondió el cliente (aceptó o rechazó), si ya respondió. */
+  respuesta: {
+    nombre: string | null;
+    ordenCompra: string | null;
+    motivo: "precio" | "plazos" | "otra_opcion" | "otro" | null;
+    comentario: string | null;
+  } | null;
   lineas: LineaDatos[];
 };
 
@@ -151,8 +164,41 @@ export async function obtenerCotizacion(
     condiciones: c.condiciones,
     creadoEn: c.creadoEn,
     actualizadoEn: c.actualizadoEn,
+    enviadaEn: c.enviadaEn,
+    respondidaEn: c.respondidaEn,
+    tokenPublico: c.tokenPublico,
+    respuesta: c.respondidaEn
+      ? {
+          nombre: c.respuestaNombre,
+          ordenCompra: c.respuestaOc,
+          motivo: c.rechazoMotivo,
+          comentario: c.rechazoComentario,
+        }
+      : null,
     lineas,
   };
+}
+
+/** Datos del emisor (el negocio) para la hoja de la cotización, la vista interna y la pública. */
+export async function obtenerEmisor(db: Db, negocioId: string) {
+  const [n] = await db
+    .select({
+      id: negocio.id,
+      nombre: negocio.nombre,
+      rut: negocio.rut,
+      razonSocial: negocio.razonSocial,
+      giro: negocio.giro,
+      direccion: negocio.direccion,
+      telefono: negocio.telefono,
+      correoRespuesta: negocio.correoRespuesta,
+      logoTipo: negocio.logoTipo,
+      logoVariante: negocio.logoVariante,
+      impuestoModo: negocio.impuestoModo,
+    })
+    .from(negocio)
+    .where(eq(negocio.id, negocioId))
+    .limit(1);
+  return n!;
 }
 
 const escapeLike = (s: string) => s.replace(/[\\%_]/g, (c) => `\\${c}`);

@@ -8,6 +8,7 @@ export function Head() {
       <link rel="icon" type="image/png" sizes="32x32" href="/icono-32.png" />
       <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
       <meta name="theme-color" content="#ff6a13" />
+      <meta name="app-version" content={`${__APP_VERSION__} (${__APP_COMMIT__})`} />
     </>
   );
 }
