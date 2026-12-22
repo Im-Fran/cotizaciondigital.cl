@@ -5,8 +5,9 @@ import { aceptarSchema, rechazarSchema } from "../../shared/schemas/respuesta";
 import { origenValido } from "../csrf";
 import { env } from "../env";
 import { avisarRespuesta } from "../cotizaciones/notificar";
-import { ErrorPublico, responder, tokenValido } from "../cotizaciones/publica";
+import { ErrorPublico, obtenerVistaPublica, responder, tokenValido } from "../cotizaciones/publica";
 import { superaLimite } from "../limite";
+import { obtenerPdf } from "../pdf/pdf";
 import { leerJson } from "./negocio-handler";
 import { jsonData, jsonError } from "./response";
 
@@ -80,4 +81,52 @@ function crear(accion: "aceptar" | "rechazar"): UniversalHandler {
   );
 }
 
-export const publicaHandlers = [crear("aceptar"), crear("rechazar")];
+/** GET /api/c/:token/pdf: descarga el PDF (se genera la primera vez y queda guardado). */
+const descargarPdf: UniversalHandler = enhance(
+  async (request, _context, runtime) => {
+    const m = /^\/api\/c\/([^/]+)\/pdf\/?$/.exec(new URL(request.url).pathname);
+    const token = m?.[1];
+    if (!tokenValido(token))
+      return jsonError("NO_ENCONTRADO", "No encontramos esta cotización.", 404);
+    const db = dbD1(await getDbFromRuntime(runtime));
+    // Generar un PDF cuesta tiempo de navegador: límite más bajo que el de responder.
+    if (
+      await superaLimite(
+        db,
+        `pdf:${request.headers.get("cf-connecting-ip") ?? "desconocida"}`,
+        6,
+        60,
+      )
+    )
+      return jsonError("DEMASIADAS_PETICIONES", "Espera un momento e inténtalo otra vez.", 429);
+    const vista = await obtenerVistaPublica(db, token);
+    if (!vista) return jsonError("NO_ENCONTRADO", "No encontramos esta cotización.", 404);
+    const pdf = await obtenerPdf(env, {
+      negocioId: vista.negocioId,
+      id: vista.id,
+      codigo: vista.codigo,
+      token,
+    });
+    if (!pdf)
+      return jsonError(
+        "PDF_NO_DISPONIBLE",
+        "No pudimos generar el PDF en este momento. Inténtalo otra vez en unos minutos.",
+        503,
+      );
+    return new Response(pdf.bytes, {
+      headers: {
+        "content-type": "application/pdf",
+        "content-disposition": `attachment; filename="${pdf.nombre}"`,
+        "cache-control": "private, no-store",
+      },
+    });
+  },
+  {
+    name: "cotizaciondigital:publica-pdf",
+    path: `${RUTA}/pdf`,
+    method: "GET",
+    immutable: false,
+  },
+);
+
+export const publicaHandlers = [crear("aceptar"), crear("rechazar"), descargarPdf];

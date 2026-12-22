@@ -21,6 +21,7 @@ import {
   type CotizacionDetalle,
 } from "../cotizaciones/service";
 import { env } from "../env";
+import { obtenerPdf } from "../pdf/pdf";
 import { enviarCotizacion } from "../cotizaciones/envio";
 import { enviarCorreoCotizacion } from "../cotizaciones/notificar";
 import { leerJson, negocioHandler } from "./negocio-handler";
@@ -170,11 +171,20 @@ const enviar = negocioHandler(
       const envio = await enviarCotizacion(db, negocio.id, params.id!);
       const emisorNegocio = await obtenerEmisor(db, negocio.id);
       // Si el correo falla la cotización sigue enviada: la persona copia el enlace y lo manda ella.
-      const correo = await enviarCorreoCotizacion(env, env.SITE_URL, envio, emisorNegocio);
+      // El PDF también es opcional: sin navegador (local) o si falla, el correo lleva solo el enlace.
+      const pdf = await obtenerPdf(env, {
+        negocioId: negocio.id,
+        id: envio.id,
+        codigo: envio.codigo,
+        token: envio.token,
+      });
+      const correo = await enviarCorreoCotizacion(env, env.SITE_URL, envio, emisorNegocio, pdf);
       return jsonData({
         id: envio.id,
         enlace: `${env.SITE_URL}/c/${envio.token}`,
-        correo: correo.ok ? { enviado: true, a: envio.contacto.correo } : { enviado: false },
+        correo: correo.ok
+          ? { enviado: true, a: envio.contacto.correo, conPdf: pdf !== null }
+          : { enviado: false },
       });
     } catch (e) {
       return error(e);
