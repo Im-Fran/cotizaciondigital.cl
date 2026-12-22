@@ -11,7 +11,7 @@ export default {
     const db = dbD1(env.DB);
     ctx.waitUntil(
       (async () => {
-        const r = await enviarRecordatorios(db, env, env.SITE_URL);
+        const r = await enviarRecordatorios(db, env, env.SITE_URL, new Date(), env.PDFS);
         await limpiarLimites(db);
         console.log("cron_recordatorios", r);
       })(),

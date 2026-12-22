@@ -67,7 +67,7 @@ docs/             PROMPT.md (encargo), PROJECT.md, PROGRESS.md, design/, marca/,
 | TypeScript   | `7.0` (`strict`)                                                                  | —                                                                                            |
 | Paquetes     | pnpm `12.30`                                                                      | `pnpm-workspace.yaml` con `allowBuilds` (esbuild, workerd)                                   |
 
-Opt-in aún **sin añadir** (se agregan cuando su fase lo pida): R2 (logos, firma, PDF), KV (indicadores UF/USD), Cron (vencimiento y recordatorios), Email Service, Browser Rendering (PDF), Durable Object (folio), Rate limiting y Turnstile (vista pública). Prohibido: ESLint/Prettier, Prisma, `axios`, `nodemailer`, `moment`/`date-fns`, MUI/Chakra, Google Fonts en producción.
+Opt-in aún **sin añadir** (se agregan cuando su fase lo pida): R2 (firma), KV (indicadores UF/USD), Durable Object (folio), Rate limiting y Turnstile (vista pública). Prohibido: ESLint/Prettier, Prisma, `axios`, `nodemailer`, `moment`/`date-fns`, MUI/Chakra, Google Fonts en producción.
 
 ## 5. Comandos
 

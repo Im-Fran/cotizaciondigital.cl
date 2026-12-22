@@ -38,7 +38,15 @@
 
   // Logos de negocio subidos por el usuario (PROMPT.md §6.4). Bucket local: Miniflare lo emula en
   // `.wrangler/state`. Los env.* repiten el binding con su bucket real (no se heredan).
-  "r2_buckets": [{ "binding": "LOGOS", "bucket_name": "cotizaciondigital-logos-local" }],
+  "r2_buckets": [
+    { "binding": "LOGOS", "bucket_name": "cotizaciondigital-logos-local" },
+    // PDF de cada cotización enviada (privado, sin URL pública; solo lo sirve el Worker).
+    { "binding": "PDFS", "bucket_name": "cotizaciondigital-pdfs-local" },
+  ],
+
+  // Browser Rendering: genera el PDF a partir de la misma hoja que ve el cliente (PROMPT.md §3).
+  // Localmente no hay navegador remoto: sin PDF, el correo sale solo con el enlace.
+  "browser": { "binding": "BROWSER" },
 
   // Cloudflare Email Service (PROMPT.md §7). El dominio de envío sale de EMAIL_DOMAIN. Localmente
   // wrangler simula el binding. No se hereda: cada env.* lo repite.
@@ -68,7 +76,11 @@
           "migrations_dir": "database/migrations",
         },
       ],
-      "r2_buckets": [{ "binding": "LOGOS", "bucket_name": "cotizaciondigital-logos-dev" }],
+      "r2_buckets": [
+        { "binding": "LOGOS", "bucket_name": "cotizaciondigital-logos-dev" },
+        { "binding": "PDFS", "bucket_name": "cotizaciondigital-pdfs-dev" },
+      ],
+      "browser": { "binding": "BROWSER" },
       "send_email": [{ "name": "EMAIL" }],
       // Recordatorios diarios, 12:00 UTC (08:00–09:00 en Santiago). `triggers` tampoco se hereda.
       "triggers": { "crons": ["0 12 * * *"] },
@@ -93,7 +105,11 @@
           "migrations_dir": "database/migrations",
         },
       ],
-      "r2_buckets": [{ "binding": "LOGOS", "bucket_name": "cotizaciondigital-logos" }],
+      "r2_buckets": [
+        { "binding": "LOGOS", "bucket_name": "cotizaciondigital-logos" },
+        { "binding": "PDFS", "bucket_name": "cotizaciondigital-pdfs" },
+      ],
+      "browser": { "binding": "BROWSER" },
       "send_email": [{ "name": "EMAIL" }],
       "triggers": { "crons": ["0 12 * * *"] },
     },

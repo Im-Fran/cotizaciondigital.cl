@@ -18,7 +18,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # Secreto requerido en el repo: CLOUDFLARE_API_TOKEN (Workers Scripts, D1 y DNS/rutas del dominio).
+    # Secreto requerido en el repo: CLOUDFLARE_API_TOKEN (Workers Scripts, D1, R2, Browser Rendering y DNS/rutas del dominio).
     # La cuenta (`account_id`) ya está en wrangler.jsonc.
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -47,6 +47,10 @@ jobs:
       - run: pnpm generate-types
       - run: pnpm typecheck
       - run: pnpm test
+
+      # El bucket privado de PDFs no existe hasta el primer deploy: se crea si falta (idempotente).
+      - name: Crear el bucket de PDFs de dev si falta
+        run: pnpm exec wrangler r2 bucket info cotizaciondigital-pdfs-dev || pnpm exec wrangler r2 bucket create cotizaciondigital-pdfs-dev
 
       # Orden de CLAUDE.md §5/PROJECT.md: migraciones remotas ANTES del deploy.
       - name: Migrar la D1 de dev

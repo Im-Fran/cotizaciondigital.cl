@@ -21,6 +21,7 @@ export type Correo = {
   asunto: string;
   html: string;
   texto: string;
+  adjuntos?: { nombre: string; tipo: string; contenido: ArrayBuffer }[];
 };
 
 export type ResultadoCorreo = { ok: true; enviados: number } | { ok: false; motivo: string };
@@ -59,6 +60,16 @@ export async function enviarCorreo(entorno: EntornoCorreo, c: Correo): Promise<R
       subject: prod ? c.asunto : `[DEV] ${c.asunto}`,
       html: c.html,
       text: c.texto,
+      ...(c.adjuntos?.length
+        ? {
+            attachments: c.adjuntos.map((a) => ({
+              disposition: "attachment" as const,
+              filename: a.nombre,
+              type: a.tipo,
+              content: a.contenido,
+            })),
+          }
+        : {}),
     });
     return { ok: true, enviados: para.length + cc.length };
   } catch (e) {
