@@ -64,6 +64,8 @@ Propuesta completa en `docs/PROMPT.md` §5. **Implementado hoy:** `cotizacion` (
 Cuenta de Cloudflare: **Fran Account** (`account_id` en `wrangler.jsonc`; el login de wrangler también ve la cuenta de UTEM, así que sin `account_id` falla en modo no interactivo). Los Custom Domains los crea el propio deploy con `routes` (`custom_domain: true`) en cada `env.*`, sin pasos en el dashboard. Orden de un despliegue: `pnpm drizzle:migrate:<env>` (usa `--remote`, **antes** del deploy) → `pnpm run deploy:<env>` → `curl <dominio>/api/health`. Dev está desplegado con la fase 4 (la fase 5 trae la migración 0004 y aún no se despliega); prod falta (su D1 y su bucket `cotizaciondigital-logos` ya existen, sin migrar).
 
 ## Gaps abiertos
+
+- [ ] **Saltos mayores de dependencias pendientes (2026-12-21):** Hono 5, `@cloudflare/vite-plugin` 2 y Vitest 5 (este último atado a la migración del pool a `@cloudflare/vitest-plugin`, trampa 9). El resto está al día (pnpm 12.30.1, Vike 0.5.1). Verificación: `pnpm outdated` solo lista esos tres.
 - [ ] Recursos de **producción** sin desplegar: la D1 `cotizaciondigital` existe y está en `wrangler.jsonc`, pero falta `pnpm drizzle:migrate:prod` y `pnpm run deploy:prod` (crea el Custom Domain `cotizaciondigital.cl`) — verificación: `curl https://cotizaciondigital.cl/api/health` devuelve `environment: "prod"`.
 - [ ] Comprobar que el CI **falla** de verdad: el job `check` ya pasó en verde en el PR #1; falta romper un test a propósito en una rama de prueba y ver el job en rojo.
 - [ ] Proteger `dev` y `prod` en GitHub (PR obligatorio, job `check` requerido). Ambas ya existen en el remoto (sembradas en el commit `c18b4ac`) y `dev` es la rama por defecto.
