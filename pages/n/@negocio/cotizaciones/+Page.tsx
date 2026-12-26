@@ -1,11 +1,11 @@
-import { Plus, Search } from "lucide-react";
+import { Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 import { usePageContext } from "vike-react/usePageContext";
 import { SeccionNegocio, useNegocio } from "@/components/app/SeccionNegocio";
 import { Insignia } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { CampoTexto } from "@/components/ui/campos";
+import { CampoBusqueda } from "@/components/ui/campos";
 import { Table, Td, Th } from "@/components/ui/table";
 import { useIniciarCotizacion } from "@/lib/iniciar-cotizacion";
 import { useCotizaciones, type ResumenCotizacion } from "@/lib/queries";
@@ -113,7 +113,7 @@ export default function Page() {
           valor={ind ? formatoCLP(ind.aceptadoMes.monto) : "—"}
           detalle={
             ind
-              ? `${ind.aceptadoMes.cantidad} cotización${ind.aceptadoMes.cantidad === 1 ? "" : "es"}`
+              ? `${ind.aceptadoMes.cantidad} ${ind.aceptadoMes.cantidad === 1 ? "cotización" : "cotizaciones"}`
               : ""
           }
           detalleClase="text-exito"
@@ -158,20 +158,13 @@ export default function Page() {
               );
             })}
           </fieldset>
-          <div className="relative w-full sm:w-72">
-            <Search
-              aria-hidden
-              className="pointer-events-none absolute top-1/2 left-3 z-10 size-5 -translate-y-1/2 text-tinta-suave"
-            />
-            <CampoTexto
-              label="Buscar cotizaciones"
-              type="search"
-              value={busqueda}
-              onChange={setBusqueda}
-              placeholder="Buscar por cliente o folio"
-              className="[&>label]:sr-only [&_input]:pl-10"
-            />
-          </div>
+          <CampoBusqueda
+            label="Buscar cotizaciones"
+            value={busqueda}
+            onChange={setBusqueda}
+            placeholder="Buscar por cliente o folio"
+            className="w-full sm:w-72"
+          />
         </div>
 
         {isPending ? (

@@ -271,22 +271,17 @@ export function EditorCotizacion({
       <Card className="grid gap-5">
         <h2 className="t-titulo-2">Cliente y condiciones</h2>
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="grid gap-2 sm:col-span-2">
+          <div className="flex flex-wrap items-end gap-3 sm:col-span-2">
             <ComboOpciones
               label="Contacto"
               value={form.contactoId}
               onChange={(id) => set("contactoId", id)}
               opciones={opcionesContacto}
               placeholder="Busca por nombre"
+              className="flex-[1_1_16rem]"
             />
-            <Button
-              type="button"
-              variant="fantasma"
-              size="sm"
-              className="justify-self-start"
-              onClick={() => setNuevoContacto(true)}
-            >
-              <Plus aria-hidden className="size-4" /> Nuevo contacto
+            <Button type="button" variant="secundario" onClick={() => setNuevoContacto(true)}>
+              <Plus aria-hidden /> Nuevo contacto
             </Button>
           </div>
           <Selector
@@ -299,30 +294,30 @@ export function EditorCotizacion({
               { id: "30", etiqueta: "30 días" },
             ]}
           />
-          <div className="grid gap-3">
-            <Selector
-              label="Descuento"
-              value={form.descuento}
-              onChange={(v) => set("descuento", v as Descuento)}
-              opciones={[
-                { id: "0", etiqueta: "Sin descuento" },
-                { id: "5", etiqueta: "5 %" },
-                { id: "10", etiqueta: "10 %" },
-                { id: "15", etiqueta: "15 %" },
-                { id: "otro", etiqueta: "Otro porcentaje" },
-              ]}
+          <Selector
+            label="Descuento"
+            value={form.descuento}
+            onChange={(v) => set("descuento", v as Descuento)}
+            opciones={[
+              { id: "0", etiqueta: "Sin descuento" },
+              { id: "5", etiqueta: "5 %" },
+              { id: "10", etiqueta: "10 %" },
+              { id: "15", etiqueta: "15 %" },
+              { id: "otro", etiqueta: "Otro porcentaje" },
+            ]}
+          />
+          {form.descuento === "otro" ? (
+            <CampoTexto
+              label="Porcentaje de descuento"
+              value={form.descuentoOtro}
+              onChange={(v) => set("descuentoOtro", v.replace(/\D/g, "").slice(0, 3))}
+              inputMode="numeric"
+              sufijo="%"
+              description="Un número de 0 a 100."
+              autoComplete="off"
+              className="sm:col-start-2"
             />
-            {form.descuento === "otro" ? (
-              <CampoTexto
-                label="Porcentaje de descuento"
-                value={form.descuentoOtro}
-                onChange={(v) => set("descuentoOtro", v.replace(/\D/g, "").slice(0, 3))}
-                inputMode="numeric"
-                description="Un número de 0 a 100."
-                autoComplete="off"
-              />
-            ) : null}
-          </div>
+          ) : null}
         </div>
       </Card>
 
@@ -352,7 +347,7 @@ export function EditorCotizacion({
                         <p className="t-pequeno text-tinta-suave">{l.unidad}</p>
                       </div>
                     ) : (
-                      <div className="grid min-w-0 flex-1 gap-2 sm:grid-cols-[1fr_160px]">
+                      <div className="grid min-w-0 flex-1 gap-3 sm:grid-cols-[minmax(0,1fr)_160px]">
                         <CampoTexto
                           label="Nombre"
                           value={l.nombre}
@@ -369,10 +364,6 @@ export function EditorCotizacion({
                         />
                       </div>
                     )}
-                    <p className="monto shrink-0 pt-2 font-semibold">
-                      <span className="sr-only">Subtotal </span>
-                      {formatoCLP(subtotal)}
-                    </p>
                     <button
                       type="button"
                       onClick={() =>
@@ -382,23 +373,37 @@ export function EditorCotizacion({
                         )
                       }
                       aria-label={`Quitar ${l.nombre || "la línea"}`}
-                      className="inline-flex size-11 shrink-0 items-center justify-center rounded-md text-peligro outline-none hover:bg-peligro-suave focus-visible:outline-2 focus-visible:outline-naranjo-700"
+                      // En la línea libre baja los 24 px de la etiqueta para quedar junto al campo.
+                      className={cn(
+                        "inline-flex size-11 shrink-0 items-center justify-center rounded-md text-peligro outline-none hover:bg-peligro-suave focus-visible:outline-2 focus-visible:outline-naranjo-700",
+                        !l.productoId && "mt-6",
+                      )}
                     >
                       <Trash2 aria-hidden className="size-5" />
                     </button>
                   </div>
-                  <div className="grid grid-cols-[minmax(0,150px)_minmax(0,1fr)] gap-3">
+                  <div className="grid grid-cols-[minmax(0,150px)_minmax(0,1fr)] gap-3 sm:grid-cols-[150px_minmax(0,1fr)_minmax(7rem,auto)]">
                     <CampoCantidad
-                      label={`Cantidad de ${l.nombre || "la línea"}`}
+                      label={
+                        <>
+                          Cantidad<span className="sr-only"> de {l.nombre || "la línea"}</span>
+                        </>
+                      }
                       value={l.cantidad}
                       onChange={(n) => setLinea(l.key, { cantidad: n })}
                     />
                     <CampoMonto
-                      label="Precio"
+                      label="Precio unitario"
                       value={l.precio}
                       onChange={(v) => setLinea(l.key, { precio: v })}
-                      className="[&>label]:sr-only"
+                      placeholder="$0"
                     />
+                    <div className="col-span-2 flex items-baseline justify-between gap-1.5 sm:col-span-1 sm:grid sm:content-start sm:justify-items-end">
+                      <span className="t-pequeno font-medium">Subtotal</span>
+                      <span className="monto font-semibold sm:flex sm:h-11 sm:items-center">
+                        {formatoCLP(subtotal)}
+                      </span>
+                    </div>
                   </div>
                 </li>
               );

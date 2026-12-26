@@ -6,6 +6,7 @@ import { Insignia, type EstadoCotizacion } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
+  CampoBusqueda,
   CampoMonto,
   CampoRut,
   CampoSku,
@@ -42,6 +43,7 @@ export default function Page() {
   const [categoria, setCategoria] = useState("");
   const [tipo, setTipo] = useState("a");
   const [notas, setNotas] = useState("");
+  const [busqueda, setBusqueda] = useState("");
   return (
     <AppShell
       negocio={{
@@ -136,6 +138,12 @@ export default function Page() {
             <OpcionTarjeta value="b" titulo="Opción B" texto="Se elige con las flechas" />
           </GrupoOpciones>
           <CampoTexto label="Notas" value={notas} onChange={setNotas} multiline />
+          <CampoBusqueda
+            label="Buscar"
+            value={busqueda}
+            onChange={setBusqueda}
+            placeholder="Buscar por nombre"
+          />
         </Card>
         <Card className="grid content-start gap-4 md:col-span-2">
           <h2 className="t-subtitulo">Interruptor, modal y aviso</h2>
