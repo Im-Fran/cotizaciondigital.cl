@@ -1,5 +1,10 @@
 # Bitácora
 
+## 2026-12-26 — fsolism/beautiful-heisenberg-45hivh (primer deploy por tag)
+**Qué se hizo y por qué.** Fran creó `CLOUDFLARE_API_TOKEN` y lanzó `0.0.1.dev`. La token no lleva permiso de Browser Rendering, así que se corrigió el comentario del workflow y `PROJECT.md`, que lo pedían sin necesidad.
+**Qué se verificó.** El workflow “Deploy dev” de `0.0.1.dev` terminó en éxito y `dev.cotizaciondigital.cl/api/health` responde 200 con `X-App-Version: 0.0.1.dev`. Fran informa que funciona.
+**Qué quedó pendiente.** El agente no probó en dev el PDF, el adjunto ni un correo real; workflow de producción, E2E, reenviar correo y revisión HIG.
+
 ## 2026-12-21 — fsolism/nifty-davinci-3e5fqx (pnpm y dependencias)
 **Qué se hizo y por qué.** Pedido de Fran: subir pnpm a la última versión y actualizar dependencias. `packageManager` pasó de `pnpm@12.6.0` a `pnpm@12.30.1`. Se actualizaron todas las dependencias a su última versión (lockfile y rangos de `package.json`): TanStack Query, `@vikejs/hono`, `vike-react` 0.6.35, radix-ui, lucide-react, tailwind-merge, vite 8.4.4, TypeScript 7.1.2, wrangler 4.176, oxlint/oxfmt y otras menores. `vike-react` 0.6.35 exige `vike >=0.5`, así que Vike subió de `0.4.270` a `0.5.1` (sigue pineado exacto). Se regeneró `worker-configuration.d.ts`.
 **Qué se verificó.** `generate-types`, typecheck, lint, format:check, 116 tests y build en verde; con `pnpm preview`, `/api/health`, `/componentes` y `/ingresar` responden 200 y `/` redirige a ingresar. No se probó en el navegador ni en dev.

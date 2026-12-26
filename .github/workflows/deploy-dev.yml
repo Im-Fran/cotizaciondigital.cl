@@ -18,7 +18,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # Secreto requerido en el repo: CLOUDFLARE_API_TOKEN (Workers Scripts, D1, R2, Browser Rendering y DNS/rutas del dominio).
+    # Secreto requerido en el repo: CLOUDFLARE_API_TOKEN (Workers Scripts, D1, R2 y DNS/rutas del dominio).
     # La cuenta (`account_id`) ya está en wrangler.jsonc.
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
