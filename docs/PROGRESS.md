@@ -1,5 +1,10 @@
 # Bitácora
 
+## 2026-12-27 — fsolism/beautiful-heisenberg-45hivh (environments de GitHub y baseline)
+**Qué se hizo y por qué.** A pedido de Fran, el deploy de dev usa el environment `dev` de GitHub y lee ahí `CLOUDFLARE_API_TOKEN` y `EMAIL_ALLOWLIST`, para no tener secretos compartidos entre ambientes. Se corrió `/github-baseline`.
+**Qué se verificó.** Por API: rama por defecto, ajustes de merge, topics, rulesets de `dev`, `prod` y tags, labels, commits firmados, archivos de comunidad y reporte privado ya cumplen; no hubo nada que aplicar. No se pudieron revisar (el proxy o el token lo impiden): secretos, environments, permisos de Actions, alertas de Dependabot, secret scanning, releases inmutables y la configuración de CodeQL (sus checks sí corren).
+**Qué quedó pendiente.** Que Fran cree los environments y cargue sus secretos; después borrar `CLOUDFLARE_API_TOKEN` del repo. El workflow con `environment` no se ha ejecutado.
+
 ## 2026-12-27 — fsolism/beautiful-heisenberg-45hivh (correo en dev y plan de bitácora)
 **Qué se hizo y por qué.** Fran probó `0.0.1.dev`: el PDF funciona pero no llegó correo. La causa en el repo es `EMAIL_ALLOWLIST` vacía en dev. Como el repo es público, el workflow la pasa al deploy desde el secreto `DEV_EMAIL_ALLOWLIST`. A pedido de Fran se agregó al plan la bitácora por cotización (`PROMPT.md` §6.13), sin implementarla.
 **Qué se verificó.** Solo `deploy --dry-run` con `--var` y el formato de los archivos.

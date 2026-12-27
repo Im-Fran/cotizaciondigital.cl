@@ -18,8 +18,12 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # Secreto requerido en el repo: CLOUDFLARE_API_TOKEN (Workers Scripts, D1, R2 y DNS/rutas del dominio).
-    # La cuenta (`account_id`) ya está en wrangler.jsonc.
+    # Los secretos viven en el environment `dev` de GitHub, no en el repo: cada ambiente tiene los suyos
+    # con el mismo nombre. CLOUDFLARE_API_TOKEN (Workers Scripts, D1, R2 y DNS/rutas del dominio) y
+    # EMAIL_ALLOWLIST. La cuenta (`account_id`) ya está en wrangler.jsonc.
+    environment:
+      name: dev
+      url: https://dev.cotizaciondigital.cl
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       # Versión que muestra la app en el footer, el HTML y la cabecera X-App-Version.
@@ -60,8 +64,8 @@ jobs:
       # (GitHub lo oculta en los logs). Sin el secreto, dev no envía ningún correo.
       - name: Desplegar a dev
         env:
-          DEV_EMAIL_ALLOWLIST: ${{ secrets.DEV_EMAIL_ALLOWLIST }}
-        run: pnpm run deploy:dev --var "EMAIL_ALLOWLIST:${DEV_EMAIL_ALLOWLIST}"
+          EMAIL_ALLOWLIST: ${{ secrets.EMAIL_ALLOWLIST }}
+        run: pnpm run deploy:dev --var "EMAIL_ALLOWLIST:${EMAIL_ALLOWLIST}"
 
       - name: Comprobar el deploy
         run: |
