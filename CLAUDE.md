@@ -33,7 +33,7 @@ Raíz plana, sin `src/`. La capa decide qué puede importar.
 pages/            Rutas de Vike (+config, +Layout, +headersResponse, tailwind.css, <ruta>/+Page.tsx)
 server/           Todo lo que solo corre en el Worker (hono.ts, db-middleware, api/<recurso>.ts)
 shared/           Código PURO cliente/servidor: formato CLP/RUT/totales, logo semilla, csp, schemas Zod
-components/ui/    Primitivas (botón, insignia, tarjeta, tabla, modal, toast) y `campos.tsx` (React Aria: texto, RUT, teléfono, monto, SKU, selector, sugerido, interruptor, opciones)
+components/ui/    Primitivas (botón, insignia, tarjeta, tabla, modal, toast) y `campos.tsx` (React Aria: texto, RUT, teléfono, monto, SKU, búsqueda, cantidad, selector, sugerido, interruptor, opciones)
 components/app/   Piezas de la app (Header, BarraInferior, AppShell, LogoNegocio, SeccionNegocio)
 components/catalogo/ Formularios y diálogos de contactos y productos
 lib/              Utilidades de cliente (cn)

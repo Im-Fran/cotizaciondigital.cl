@@ -1,4 +1,4 @@
-import { Plus, Search } from "lucide-react";
+import { Plus } from "lucide-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { SeccionNegocio, useNegocio } from "@/components/app/SeccionNegocio";
@@ -6,7 +6,7 @@ import { FormContacto } from "@/components/catalogo/FormContacto";
 import { ImportarContactos } from "@/components/catalogo/ImportarContactos";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { CampoTexto, Interruptor } from "@/components/ui/campos";
+import { CampoBusqueda, Interruptor } from "@/components/ui/campos";
 import { useArchivarContacto, useContactos, type ContactoDatos } from "@/lib/queries";
 import { useIniciarCotizacion } from "@/lib/iniciar-cotizacion";
 import { cn } from "@/lib/utils";
@@ -71,20 +71,12 @@ export default function Page() {
       <div className="mt-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-[1fr_380px]">
         <Card className="overflow-hidden p-0">
           <div className="grid gap-3 border-b border-borde p-4">
-            <div className="relative">
-              <Search
-                aria-hidden
-                className="pointer-events-none absolute top-1/2 left-3 z-10 size-5 -translate-y-1/2 text-tinta-suave"
-              />
-              <CampoTexto
-                label="Buscar contactos"
-                type="search"
-                value={q}
-                onChange={setQ}
-                placeholder="Buscar por nombre, RUT o correo"
-                className="[&>label]:sr-only [&_input]:pl-10"
-              />
-            </div>
+            <CampoBusqueda
+              label="Buscar contactos"
+              value={q}
+              onChange={setQ}
+              placeholder="Buscar por nombre, RUT o correo"
+            />
             <Interruptor isSelected={archivados} onChange={setArchivados}>
               Ver archivados
             </Interruptor>

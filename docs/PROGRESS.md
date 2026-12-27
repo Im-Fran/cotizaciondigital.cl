@@ -1,5 +1,10 @@
 # Bitácora
 
+## 2026-12-26 — fsolism/nifty-bohr-eq5lgx (orden y altura de los campos)
+**Qué se hizo y por qué.** Pedido de Fran: los inputs se veían de distintas alturas y desordenados, y usar React Aria. Causas: en filas de dos columnas el campo con ayuda estiraba al vecino y le bajaba el input; el selector de cantidad medía 46 px y el resto 44; en las líneas de la cotización precio y cantidad no tenían etiqueta visible y el subtotal flotaba arriba. En `components/ui/campos.tsx` se unificaron medidas y estilos; se sumaron `CampoBusqueda` (`SearchField`, con botón para borrar), sufijo (`%`) y botón de despliegue en los combobox; `CampoCantidad` tiene etiqueta visible. Se reordenaron las líneas del editor (Cantidad, Precio unitario, Subtotal) y "Nuevo contacto" quedó junto al campo. De paso se corrigió el plural "cotizaciónes".
+**Qué se verificó.** typecheck, lint, format:check, 122 tests y build. En Chromium contra `pnpm dev` con datos ficticios, a 1280, 768 y 375 px: cajas de 44 px, sin desborde horizontal, borrar búsqueda, descuento "otro" y opciones de los combobox (en móvil con toque).
+**Qué quedó pendiente.** No se revisó a la vista el formulario de aceptar/rechazar del cliente (hereda los cambios) ni el modal de importar CSV; sin pasada `/hig-review`; no probado en dev.
+
 ## 2026-12-26 — fsolism/beautiful-heisenberg-45hivh (primer deploy por tag)
 **Qué se hizo y por qué.** Fran creó `CLOUDFLARE_API_TOKEN` y lanzó `0.0.1.dev`. La token no lleva permiso de Browser Rendering, así que se corrigió el comentario del workflow y `PROJECT.md`, que lo pedían sin necesidad.
 **Qué se verificó.** El workflow “Deploy dev” de `0.0.1.dev` terminó en éxito y `dev.cotizaciondigital.cl/api/health` responde 200 con `X-App-Version: 0.0.1.dev`. Fran informa que funciona.

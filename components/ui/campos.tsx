@@ -2,7 +2,7 @@
 // asociación label/ayuda/error resueltos por la librería; aquí solo se estilizan con los tokens.
 // Los campos con formato chileno (RUT, teléfono, monto, SKU) son wrappers de `CampoTexto` con la
 // máscara de `shared/mascaras.ts`: la máscara es comodidad, el servidor valida siempre.
-import { Check, ChevronDown, Minus, Plus } from "lucide-react";
+import { Check, ChevronDown, Minus, Plus, Search, X } from "lucide-react";
 import type { ReactNode } from "react";
 import {
   Button,
@@ -18,6 +18,7 @@ import {
   Popover,
   Radio,
   RadioGroup,
+  SearchField,
   Select,
   SelectValue,
   Switch,
@@ -28,14 +29,47 @@ import {
 import { cn } from "@/lib/utils";
 import { mascaraMonto, mascaraRut, mascaraSku, mascaraTelefono } from "@/shared/mascaras";
 
-// Borde `borde-campo` (contraste de control), radio 10, foco naranjo-700 + anillo naranjo-100.
-const control =
-  "w-full rounded-md border border-borde-campo bg-blanco px-3 text-[15px] text-tinta outline-none transition-colors duration-150 placeholder:text-tinta-suave data-[focused]:border-naranjo-700 data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-naranjo-100 data-[invalid]:border-peligro data-[disabled]:opacity-45";
+// Medidas únicas para todo el formulario: los controles de una línea miden 44 px (`h-11`, borde
+// incluido) y cada campo apila etiqueta → control → ayuda o error desde arriba (`content-start`),
+// así dos campos vecinos quedan alineados aunque solo uno tenga texto de ayuda.
+const campo = "group grid min-w-0 content-start gap-1.5";
+const superficie =
+  "w-full rounded-md border border-borde-campo bg-blanco text-[15px] text-tinta transition-colors duration-150";
+// Control de una sola pieza (input, textarea, botón del selector).
+const control = cn(
+  superficie,
+  "px-3 outline-none placeholder:text-tinta-suave data-[focused]:border-naranjo-700 data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-naranjo-100 data-[invalid]:border-peligro data-[disabled]:opacity-45",
+);
+// Caja con adornos dentro del borde (ícono, sufijo, botones); el `input` de adentro va sin borde.
+const caja = cn(
+  superficie,
+  "flex h-11 items-center data-[focus-within]:border-naranjo-700 data-[focus-within]:ring-[3px] data-[focus-within]:ring-naranjo-100 group-data-[disabled]:opacity-45 group-data-[invalid]:border-peligro",
+);
+const entrada =
+  "h-full w-full min-w-0 flex-1 rounded-md bg-transparent px-3 text-ellipsis outline-none placeholder:text-tinta-suave";
+// 44 × 44: sobresale 1 px sobre el borde de la caja para no perder área táctil.
+const botonCaja =
+  "inline-flex size-11 shrink-0 cursor-default items-center justify-center rounded-md text-tinta-suave outline-none transition-colors duration-150 hover:bg-naranjo-50 data-[disabled]:opacity-45 data-[focus-visible]:outline-2 data-[focus-visible]:outline-naranjo-700";
+const flotante = "w-(--trigger-width) rounded-md border border-borde bg-blanco p-1 shadow-flotante";
+const lista = "max-h-60 overflow-auto outline-none";
 const etiqueta = "text-[13px] leading-[18px] font-medium text-tinta";
-const ayuda = "t-pequeno text-tinta-suave";
+
+/** Ayuda o error bajo el control (nunca los dos a la vez). */
+function Pie({ description, error }: { description?: string; error?: string | null }) {
+  return (
+    <>
+      {description && !error ? (
+        <Text slot="description" className="t-pequeno text-tinta-suave">
+          {description}
+        </Text>
+      ) : null}
+      <FieldError className="t-pequeno text-peligro">{error}</FieldError>
+    </>
+  );
+}
 
 type CampoBase = {
-  label: string;
+  label: ReactNode;
   value: string;
   onChange: (valor: string) => void;
   /** Texto de ayuda bajo el campo. */
@@ -57,6 +91,8 @@ type CampoTextoProps = CampoBase & {
   maxLength?: number;
   /** Máscara aplicada en cada cambio (p. ej. `mascaraRut`). */
   mask?: (entrada: string) => string;
+  /** Texto fijo al final de la caja, como `%`. */
+  sufijo?: string;
 };
 
 export function CampoTexto({
@@ -71,6 +107,8 @@ export function CampoTexto({
   maxLength,
   inputMode,
   type,
+  sufijo,
+  placeholder,
   ...resto
 }: CampoTextoProps) {
   return (
@@ -83,20 +121,22 @@ export function CampoTexto({
       type={type}
       inputMode={inputMode}
       maxLength={maxLength}
-      className={cn("grid gap-1.5", className)}
+      className={cn(campo, className)}
     >
       <Label className={etiqueta}>{label}</Label>
       {multiline ? (
-        <TextArea className={cn(control, "min-h-24 py-2")} />
+        <TextArea placeholder={placeholder} className={cn(control, "min-h-24 resize-y py-2")} />
+      ) : sufijo ? (
+        <Group className={caja}>
+          <Input placeholder={placeholder} className={entrada} />
+          <span aria-hidden className="pr-3 text-tinta-suave">
+            {sufijo}
+          </span>
+        </Group>
       ) : (
-        <Input className={cn(control, "h-11")} />
+        <Input placeholder={placeholder} className={cn(control, "h-11")} />
       )}
-      {description && !error ? (
-        <Text slot="description" className={ayuda}>
-          {description}
-        </Text>
-      ) : null}
-      <FieldError className="t-pequeno text-peligro">{error}</FieldError>
+      <Pie description={description} error={error} />
     </TextField>
   );
 }
@@ -126,6 +166,41 @@ export const CampoMonto = (p: CampoFormato) => (
 export const CampoSku = (p: CampoFormato) => (
   <CampoTexto {...p} mask={mascaraSku} autoComplete="off" maxLength={20} />
 );
+
+/** Buscador con lupa y botón para limpiar (también con Escape). La etiqueta es solo accesible. */
+export function CampoBusqueda({
+  label,
+  value,
+  onChange,
+  placeholder,
+  className,
+}: {
+  label: string;
+  value: string;
+  onChange: (valor: string) => void;
+  placeholder?: string;
+  className?: string;
+}) {
+  return (
+    <SearchField
+      aria-label={label}
+      value={value}
+      onChange={onChange}
+      className={cn(campo, className)}
+    >
+      <Group className={caja}>
+        <Search aria-hidden className="ml-3 size-5 shrink-0 text-tinta-suave" />
+        <Input
+          placeholder={placeholder}
+          className={cn(entrada, "pl-2 [&::-webkit-search-cancel-button]:hidden")}
+        />
+        <Button aria-label="Borrar búsqueda" className={cn(botonCaja, "group-data-[empty]:hidden")}>
+          <X aria-hidden className="size-4" />
+        </Button>
+      </Group>
+    </SearchField>
+  );
+}
 
 // ───────────────────────── Selector ─────────────────────────
 
@@ -161,21 +236,21 @@ export function Selector({
       onSelectionChange={(k) => k != null && onChange(String(k))}
       isInvalid={!!error}
       isDisabled={isDisabled}
-      className={cn("grid gap-1.5", className)}
+      className={cn(campo, className)}
     >
       <Label className={etiqueta}>{label}</Label>
-      <Button className={cn(control, "flex h-11 items-center justify-between text-left")}>
-        <SelectValue />
-        <ChevronDown aria-hidden className="size-4 text-tinta-suave" />
+      <Button
+        className={cn(
+          control,
+          "flex h-11 items-center justify-between gap-2 text-left group-data-[invalid]:border-peligro",
+        )}
+      >
+        <SelectValue className="truncate" />
+        <ChevronDown aria-hidden className="size-4 shrink-0 text-tinta-suave" />
       </Button>
-      {description && !error ? (
-        <Text slot="description" className={ayuda}>
-          {description}
-        </Text>
-      ) : null}
-      <FieldError className="t-pequeno text-peligro">{error}</FieldError>
-      <Popover className="w-(--trigger-width) rounded-md border border-borde bg-blanco p-1 shadow-flotante">
-        <ListBox className="max-h-60 overflow-auto outline-none">
+      <Pie description={description} error={error} />
+      <Popover className={flotante}>
+        <ListBox className={lista}>
           {opciones.map((o) => (
             <ListBoxItem key={o.id} id={o.id} textValue={o.etiqueta} className={opcionClase}>
               {o.etiqueta}
@@ -184,6 +259,18 @@ export function Selector({
         </ListBox>
       </Popover>
     </Select>
+  );
+}
+
+/** Entrada de un combobox con su botón para ver todas las opciones. */
+function CajaCombo({ placeholder }: { placeholder?: string }) {
+  return (
+    <Group className={caja}>
+      <Input placeholder={placeholder} className={entrada} />
+      <Button className={botonCaja}>
+        <ChevronDown aria-hidden className="size-4" />
+      </Button>
+    </Group>
   );
 }
 
@@ -220,18 +307,13 @@ export function CampoSugerido({
       onSelectionChange={(k) => k != null && onChange(String(k))}
       items={filtradas.map((s) => ({ id: s }))}
       isInvalid={!!error}
-      className={cn("grid gap-1.5", className)}
+      className={cn(campo, className)}
     >
       <Label className={etiqueta}>{label}</Label>
-      <Input placeholder={placeholder} className={cn(control, "h-11")} />
-      {description && !error ? (
-        <Text slot="description" className={ayuda}>
-          {description}
-        </Text>
-      ) : null}
-      <FieldError className="t-pequeno text-peligro">{error}</FieldError>
-      <Popover className="w-(--trigger-width) rounded-md border border-borde bg-blanco p-1 shadow-flotante">
-        <ListBox className="max-h-60 overflow-auto outline-none">
+      <CajaCombo placeholder={placeholder} />
+      <Pie description={description} error={error} />
+      <Popover className={flotante}>
+        <ListBox className={lista}>
           {(item: { id: string }) => (
             <ListBoxItem id={item.id} textValue={item.id} className={opcionClase}>
               {item.id}
@@ -386,19 +468,14 @@ export function ComboOpciones({
       defaultItems={opciones}
       isInvalid={!!error}
       isDisabled={isDisabled}
-      className={cn("grid gap-1.5", className)}
+      className={cn(campo, className)}
     >
       <Label className={etiqueta}>{label}</Label>
-      <Input placeholder={placeholder} className={cn(control, "h-11")} />
-      {description && !error ? (
-        <Text slot="description" className={ayuda}>
-          {description}
-        </Text>
-      ) : null}
-      <FieldError className="t-pequeno text-peligro">{error}</FieldError>
-      <Popover className="w-(--trigger-width) rounded-md border border-borde bg-blanco p-1 shadow-flotante">
+      <CajaCombo placeholder={placeholder} />
+      <Pie description={description} error={error} />
+      <Popover className={flotante}>
         <ListBox
-          className="max-h-60 overflow-auto outline-none"
+          className={lista}
           renderEmptyState={() => <p className="px-3 py-2 text-tinta-suave">Sin resultados</p>}
         >
           {(o: Opcion) => (
@@ -422,7 +499,7 @@ export function CampoCantidad({
   isDisabled,
   className,
 }: {
-  label: string;
+  label: ReactNode;
   value: number;
   onChange: (n: number) => void;
   min?: number;
@@ -430,11 +507,8 @@ export function CampoCantidad({
   isDisabled?: boolean;
   className?: string;
 }) {
-  const boton =
-    "inline-flex size-11 shrink-0 items-center justify-center rounded-md text-tinta outline-none transition-colors duration-150 hover:bg-naranjo-50 data-[disabled]:opacity-45 data-[focus-visible]:outline-2 data-[focus-visible]:outline-naranjo-700";
   return (
     <NumberField
-      aria-label={label}
       value={value}
       onChange={(n) => onChange(Number.isFinite(n) ? n : min)}
       minValue={min}
@@ -442,17 +516,15 @@ export function CampoCantidad({
       step={1}
       isDisabled={isDisabled}
       formatOptions={{ maximumFractionDigits: 0, useGrouping: false }}
-      className={className}
+      className={cn(campo, className)}
     >
-      <Group className="flex items-center rounded-md border border-borde-campo bg-blanco data-[focus-within]:border-naranjo-700 data-[focus-within]:ring-[3px] data-[focus-within]:ring-naranjo-100">
-        <Button slot="decrement" aria-label="Menos" className={boton}>
+      <Label className={etiqueta}>{label}</Label>
+      <Group className={caja}>
+        <Button slot="decrement" aria-label="Menos" className={cn(botonCaja, "text-tinta")}>
           <Minus aria-hidden className="size-4" />
         </Button>
-        <Input
-          className="monto h-11 w-full min-w-0 bg-transparent text-center text-[15px] outline-none"
-          inputMode="numeric"
-        />
-        <Button slot="increment" aria-label="Más" className={boton}>
+        <Input className={cn(entrada, "monto px-0 text-center")} inputMode="numeric" />
+        <Button slot="increment" aria-label="Más" className={cn(botonCaja, "text-tinta")}>
           <Plus aria-hidden className="size-4" />
         </Button>
       </Group>

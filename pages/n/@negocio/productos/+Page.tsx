@@ -131,7 +131,7 @@ export default function Page() {
                 </div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="t-pequeno text-tinta-suave">
-                    Usado en {p.usos} cotización{p.usos === 1 ? "" : "es"}
+                    Usado en {p.usos} {p.usos === 1 ? "cotización" : "cotizaciones"}
                   </span>
                   {puedeEditar ? (
                     <div className="flex">
