@@ -1,0 +1,20 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule: { interval: weekly }
+    commit-message: { prefix: "ci" }
+    labels: ["dependencies"]
+  - package-ecosystem: npm
+    directory: "/"
+    schedule: { interval: weekly }
+    commit-message: { prefix: "build" }
+    labels: ["dependencies"]
+    # Saltos mayores que se migran a mano (ver docs/PROJECT.md, gaps).
+    ignore:
+      - dependency-name: vitest
+        update-types: ["version-update:semver-major"]
+      - dependency-name: hono
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@cloudflare/vite-plugin"
+        update-types: ["version-update:semver-major"]
