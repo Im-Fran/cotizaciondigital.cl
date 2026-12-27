@@ -63,7 +63,7 @@ docs/             PROMPT.md (encargo), PROJECT.md, PROGRESS.md, design/, marca/,
 | Componentes  | Propios; modal con React Aria, menú de usuario con Radix (`radix-ui`) + `cva`     | Ver trampa 3: el CLI de shadcn pisó los tokens; el patrón es el mismo                        |
 | Validación   | Zod `4`                                                                           | Un schema por recurso, usado por formulario y handler                                        |
 | Lint/formato | oxlint (`--type-aware`) + oxfmt                                                   | Una pasada en milisegundos; reemplaza a ESLint y Prettier                                    |
-| Tests        | Vitest **`^4.1`** + `@cloudflare/vitest-plugin`                             | El salto a Vitest 5 está pendiente (ver trampa 1)                                                        |
+| Tests        | Vitest **`^4.1`** + `@cloudflare/vitest-plugin`                                   | El salto a Vitest 5 está pendiente (ver trampa 1)                                            |
 | TypeScript   | `7.0` (`strict`)                                                                  | —                                                                                            |
 | Paquetes     | pnpm `12.30`                                                                      | `pnpm-workspace.yaml` con `allowBuilds` (esbuild, workerd)                                   |
 
