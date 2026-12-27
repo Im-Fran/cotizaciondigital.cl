@@ -9,6 +9,11 @@ on:
 permissions:
   contents: read
 
+# Un push nuevo cancela la corrida anterior de la misma rama o PR.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-latest
