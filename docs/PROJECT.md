@@ -54,6 +54,9 @@ Ver `CLAUDE.md` §3. Lo no evidente: `docs/` trae el paquete de diseño (captura
 ## Modelo de dominio
 Propuesta completa en `docs/PROMPT.md` §5. **Implementado hoy:** `cotizacion` (con `folio`, `version`, `codigo`, `reemplazada_por_id`, totales), `cotizacion_linea` y `evento_cotizacion` (migración `0003`), `contacto` y `producto` (migración `0002`; RUT único por contacto dentro de un negocio y SKU único por negocio, ambos opcionales), `usuario` (con `ultimo_negocio_id`), `negocio` (con `formato_folio`, `siguiente_folio`, `recordatorios_dias`), `miembro`, `sesion` y `login_estado` (`database/drizzle/schema/`, migraciones `0000` a `0003`). Invariantes: aislamiento por negocio; folio correlativo y nunca reutilizado; `(negocio_id, folio, version)` único; `codigo` único por negocio; siempre al menos un administrador.
 
+## Repositorio en GitHub
+Rulesets sin bypass en `dev` y `prod`: solo por PR con merge commit, commits firmados, check `check` obligatorio, conversaciones resueltas, sin borrado ni force-push. Los tags no se pueden borrar ni reescribir (rehacer un release fallido exige un tag nuevo). Activos: secret scanning con push protection, Dependabot, CodeQL, reporte privado de vulnerabilidades y releases inmutables. Sin licencia ni README (decisión pendiente).
+
 ## Entornos y despliegue
 | Entorno | URL | Recursos | Cómo se despliega |
 | --- | --- | --- | --- |
@@ -68,7 +71,6 @@ Cuenta de Cloudflare: **Fran Account** (`account_id` en `wrangler.jsonc`; el log
 - [ ] **Saltos mayores de dependencias pendientes (2026-12-21):** Hono 5, `@cloudflare/vite-plugin` 2 y Vitest 5 (este último atado a la migración del pool a `@cloudflare/vitest-plugin`, trampa 9). El resto está al día (pnpm 12.30.1, Vike 0.5.1). Verificación: `pnpm outdated` solo lista esos tres.
 - [ ] Recursos de **producción** sin desplegar: la D1 `cotizaciondigital` existe y está en `wrangler.jsonc`, pero falta `pnpm drizzle:migrate:prod` y `pnpm run deploy:prod` (crea el Custom Domain `cotizaciondigital.cl`) — verificación: `curl https://cotizaciondigital.cl/api/health` devuelve `environment: "prod"`.
 - [ ] Comprobar que el CI **falla** de verdad: el job `check` ya pasó en verde en el PR #1; falta romper un test a propósito en una rama de prueba y ver el job en rojo.
-- [ ] Proteger `dev` y `prod` en GitHub (PR obligatorio, job `check` requerido). Ambas ya existen en el remoto (sembradas en el commit `c18b4ac`) y `dev` es la rama por defecto.
 - [ ] **Deploy a producción por tag:** el de dev funciona (`0.0.1.dev`, 2026-12-26). `.github/workflows/deploy-dev.yml` corre con un tag `X.Y.Z.dev` (se crea con `pnpm tag`), exige que el commit esté en `origin/dev`, corre typecheck y tests, migra la D1 de dev (`drizzle:migrate:dev`), despliega con la versión del tag y comprueba `X-App-Version` en `dev.cotizaciondigital.cl`. El secreto `CLOUDFLARE_API_TOKEN` ya está en el repo (Workers Scripts, D1, R2 y rutas/DNS/zona). Los tags de producción (`X.Y.Z`) todavía no despliegan: falta su workflow (`deploy:prod` + `drizzle:migrate:prod`).
 - [ ] **Login real contra el SSO:** Fran informó que probó dev y "todo funciona"; el agente nunca pudo iniciar sesión por él. Falta repetirlo en producción tras desplegarla. Si falla, el log trae `sso_callback_error` con la causa.
 - [ ] Registrar `http://localhost:3000/auth/callback` (y `/ingresar` como post-logout) en el cliente **dev** del SSO: hoy responde "redirect_uri is not registered for this client", así que el login local no funciona (las pantallas sí, con una sesión de prueba).
@@ -106,7 +108,7 @@ Las del stack están en `CLAUDE.md` §8. Propias del proyecto: el ejemplo de RUT
 
 ## Siguientes pasos
 1. **Cerrar la fase 5:** probar en dev el PDF y un correo real con `EMAIL_ALLOWLIST`, E2E de Playwright del flujo completo y pasada `/hig-review`.
-2. Registrar `http://localhost:3000/auth/callback` en el SSO de dev y proteger `dev` y `prod` en GitHub.
+2. Registrar `http://localhost:3000/auth/callback` en el SSO de dev.
 3. Fase 6 (ajustes, firma, equipo, UF/USD, formato del identificador).
 4. Desplegar producción cuando Fran lo decida.
 
