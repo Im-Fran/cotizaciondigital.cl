@@ -63,7 +63,7 @@ docs/             PROMPT.md (encargo), PROJECT.md, PROGRESS.md, design/, marca/,
 | Componentes  | Propios; modal con React Aria, menú de usuario con Radix (`radix-ui`) + `cva`     | Ver trampa 3: el CLI de shadcn pisó los tokens; el patrón es el mismo                        |
 | Validación   | Zod `4`                                                                           | Un schema por recurso, usado por formulario y handler                                        |
 | Lint/formato | oxlint (`--type-aware`) + oxfmt                                                   | Una pasada en milisegundos; reemplaza a ESLint y Prettier                                    |
-| Tests        | Vitest **`^4.1`** + `@cloudflare/vitest-pool-workers`                             | El pool exige Vitest 4 (ver trampa 2)                                                        |
+| Tests        | Vitest **`^4.1`** + `@cloudflare/vitest-plugin`                                   | El salto a Vitest 5 está pendiente (ver trampa 1)                                            |
 | TypeScript   | `7.0` (`strict`)                                                                  | —                                                                                            |
 | Paquetes     | pnpm `12.30`                                                                      | `pnpm-workspace.yaml` con `allowBuilds` (esbuild, workerd)                                   |
 
@@ -102,7 +102,7 @@ Opt-in aún **sin añadir** (se agregan cuando su fase lo pida): R2 (firma), KV 
 
 Formato: **síntoma → causa → regla**. Añade una entrada por cada depuración que cueste más de una hora.
 
-1. **Tests no arrancan: `SyntaxError: Unexpected identifier 'file'` al iniciar el worker del pool.** `pnpm add vitest` instala la 5.x y `@cloudflare/vitest-pool-workers@0.23` solo soporta `^4.1`. → Mantén `vitest@^4.1` hasta que el pool declare soporte para 5.
+1. **Tests no arrancan: `SyntaxError: Unexpected identifier 'file'` al iniciar el worker.** Pasó con Vitest 5 y el antiguo `@cloudflare/vitest-pool-workers`. → Sigue en `vitest@^4.1`; `@cloudflare/vitest-plugin` declara soporte para 5, pero el salto aún no se ha probado.
 2. **El CLI de shadcn (`shadcn@4`, estilo `radix-nova`) reescribió `pages/tailwind.css` con colores neutros, instaló `@fontsource-variable/geist` y un paquete `cn` ajeno, y cambió `lib/utils.ts` a `export { cn } from "cn"`.** → No corras `shadcn init/add` en este repo. Los componentes de `components/ui/` se mantienen a mano; `lib/utils.ts` define `cn()` con `clsx` + `tailwind-merge`.
 3. **`pnpm preview` deja el servidor anterior vivo y el nuevo no puede usar el puerto 3000: los assets con hash nuevo devuelven 500 y la página sale sin estilos.** → Mata el preview previo (`pkill -f vike; pkill -f workerd`) antes de lanzar otro.
 4. **Desbordamiento horizontal en móvil con grids de tarjetas.** `grid` sin `grid-cols-1` deja el ancho mínimo del contenido y empuja la página. → En móvil usa `grid-cols-1` explícito y `min-w-0` en hijos flex.
@@ -110,7 +110,7 @@ Formato: **síntoma → causa → regla**. Añade una entrada por cada depuraci�
 6. **`wrangler types` sin `secrets.required` deriva `Env` del `.dev.vars` local** y borra claves si está incompleto. → Declara siempre los secretos en `secrets.required`.
 7. **Un Worker desplegado no puede abrir SMTP**: el correo va por Cloudflare Email Service (HTTP/binding).
 8. **`throw render(404)` en un hook `+data.ts` responde 500 si no hay `pages/_error/+Page.tsx`** (Vike muestra "An error occurred"). → Mantén la página de error; un negocio ajeno y uno inexistente deben verse idénticos (404).
-9. **`@cloudflare/vitest-pool-workers` fue renombrado a `@cloudflare/vitest-plugin`** (aviso al correr los tests); el pool viejo no recibe actualizaciones y es por eso que está atado a Vitest 4. → Migrar con `npx @cloudflare/codemods vitest:pool-workers-to-vitest-plugin` y revisar si permite Vitest 5 (pendiente, ver `docs/PROJECT.md`).
+9. **El paquete de tests de Workers es `@cloudflare/vitest-plugin`.** El antiguo `@cloudflare/vitest-pool-workers` está deprecado y arrastraba `undici` y `sharp` vulnerables. → No lo vuelvas a instalar.
 10. **Un `+data.ts` en una subcarpeta REEMPLAZA al del padre (no se combinan).** Si `pages/n/@negocio/<sección>/+data.ts` existiera, `pages/n/@negocio/+data.ts` (la autorización por negocio) dejaría de correr en esa ruta. → Las secciones del negocio no definen `+data.ts`: cargan sus datos por la API con TanStack Query (`lib/queries.tsx`), que pasa por `negocioHandler` en cada petición.
 11. **React Aria valida con el navegador por defecto** (mensajes nativos en otro idioma, sobre los nuestros). → Los campos de `campos.tsx` usan `validationBehavior="aria"` y muestran solo el `error` que les pasas; `FieldError` no acepta `role`.
 12. **Un `Select`/`ComboBox` de React Aria dentro de un modal de Radix no registra el clic en las opciones** (su popover va en un portal que Radix trata como exterior; el valor no se asigna). → Todo modal usa `components/ui/dialog.tsx` (React Aria `Modal`); no vuelvas a un `Dialog` de Radix mientras haya selectores dentro.
