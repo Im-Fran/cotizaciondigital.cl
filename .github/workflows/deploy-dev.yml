@@ -56,8 +56,12 @@ jobs:
       - name: Migrar la D1 de dev
         run: pnpm drizzle:migrate:dev
 
+      # Direcciones o @dominios a los que dev puede escribir. Va como secreto porque el repo es público
+      # (GitHub lo oculta en los logs). Sin el secreto, dev no envía ningún correo.
       - name: Desplegar a dev
-        run: pnpm run deploy:dev
+        env:
+          DEV_EMAIL_ALLOWLIST: ${{ secrets.DEV_EMAIL_ALLOWLIST }}
+        run: pnpm run deploy:dev --var "EMAIL_ALLOWLIST:${DEV_EMAIL_ALLOWLIST}"
 
       - name: Comprobar el deploy
         run: |

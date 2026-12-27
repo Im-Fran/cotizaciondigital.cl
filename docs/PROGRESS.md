@@ -1,5 +1,10 @@
 # Bitácora
 
+## 2026-12-27 — fsolism/beautiful-heisenberg-45hivh (correo en dev y plan de bitácora)
+**Qué se hizo y por qué.** Fran probó `0.0.1.dev`: el PDF funciona pero no llegó correo. La causa en el repo es `EMAIL_ALLOWLIST` vacía en dev. Como el repo es público, el workflow la pasa al deploy desde el secreto `DEV_EMAIL_ALLOWLIST`. A pedido de Fran se agregó al plan la bitácora por cotización (`PROMPT.md` §6.13), sin implementarla.
+**Qué se verificó.** Solo `deploy --dry-run` con `--var` y el formato de los archivos.
+**Qué quedó pendiente.** Crear el secreto, desplegar un tag nuevo y confirmar que llega el correo (si no, revisar `correo_error` en los logs del Worker: el envío por Email Service nunca se ha probado en dev).
+
 ## 2026-12-26 — im-fran/security/dependencias-vulnerables (alertas de Dependabot)
 **Qué se hizo y por qué.** Pedido de Fran: corregir las alertas que aparecieron al activar Dependabot. `undici` y `sharp` vulnerables venían de `@cloudflare/vitest-pool-workers` (deprecado): se reemplazó por `@cloudflare/vitest-plugin`, cambiando solo el nombre en la configuración y los tipos. `esbuild` venía de `drizzle-kit` → `@esbuild-kit/core-utils`: se forzó `^0.25` con un `override`. `hono` ya se había subido con el PR #11.
 **Qué se verificó.** `pnpm why` sin versiones vulnerables; typecheck, lint, format:check, 122 tests, build y `drizzle:generate` (sin cambios de esquema).

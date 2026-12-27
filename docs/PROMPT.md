@@ -287,6 +287,16 @@ Contrato revisado en `https://api.franciscosolis.cl/landing/openapi.json` (OpenA
 - **Modelo:** `negocio.verificacion_estado`, `negocio.verificado_en`; tabla `verificacion` (id, negocio_id, estado, enviada_en, revisada_en, revisor_id, motivo_rechazo) y `documento_verificacion` (id, verificacion_id, tipo, r2_key, nombre, bytes, sha256, borrado_en); evento de auditoría de acceso a documentos.
 - **Pendiente de definir con Fran:** quién revisa y en qué plazo; si la verificación será obligatoria para enviar a partir de cierto volumen; si se ofrece validación automática contra el SII; cuánto tiempo se retienen los documentos.
 
+### 6.13 Historial de una cotización (bitácora, pendiente)
+
+Quien crea cotizaciones ve, en el detalle de un folio, **todo lo que le pasó a esa cotización** en una sola línea de tiempo, sin importar cuántas versiones tenga. Pedido por Fran.
+
+- **Versiones:** se puede abrir cada versión anterior (solo lectura, con su `codigo` y PDF) y ver **qué cambió** respecto de la anterior: líneas agregadas, quitadas o modificadas (nombre, cantidad, precio), descuento, validez, contacto, condiciones y total.
+- **Acciones:** creada, versión nueva, enviada o reenviada, vista por el cliente (`abierta`), PDF descargado, aceptada, rechazada (con motivo y comentario), cambio de respuesta, recordatorio enviado, correo enviado o fallido, vencida y anulada. Cada una con fecha y hora (America/Santiago) y quién la hizo (miembro del negocio, cliente o sistema).
+- **Fuente:** `evento_cotizacion` de todas las filas del mismo `(negocio_id, folio)`. Hoy faltan el autor en los eventos del negocio y los eventos de correo y de descarga de PDF; lo anterior a agregarlos no se puede reconstruir.
+- **Acceso:** solo miembros del negocio (incluido Solo lectura). El cliente no ve la bitácora; no se muestran IP, user-agent ni tokens.
+- `abierta` es aproximada: se registra como mucho una vez por hora y un antivirus de correo puede abrir el enlace.
+
 ---
 
 ## 7. Correos
