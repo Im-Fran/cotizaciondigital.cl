@@ -1,3 +1,6 @@
 allowBuilds:
   esbuild: true
   workerd: true
+overrides:
+  # drizzle-kit arrastra @esbuild-kit con un esbuild vulnerable (GHSA-67mh-4wv8-2f99).
+  "@esbuild-kit/core-utils>esbuild": ^0.25.0

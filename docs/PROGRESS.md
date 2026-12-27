@@ -1,5 +1,10 @@
 # Bitácora
 
+## 2026-12-26 — im-fran/security/dependencias-vulnerables (alertas de Dependabot)
+**Qué se hizo y por qué.** Pedido de Fran: corregir las alertas que aparecieron al activar Dependabot. `undici` y `sharp` vulnerables venían de `@cloudflare/vitest-pool-workers` (deprecado): se reemplazó por `@cloudflare/vitest-plugin`, cambiando solo el nombre en la configuración y los tipos. `esbuild` venía de `drizzle-kit` → `@esbuild-kit/core-utils`: se forzó `^0.25` con un `override`. `hono` ya se había subido con el PR #11.
+**Qué se verificó.** `pnpm why` sin versiones vulnerables; typecheck, lint, format:check, 122 tests, build y `drizzle:generate` (sin cambios de esquema).
+**Qué quedó pendiente.** Las alertas se cierran al fusionar el PR a `dev`. Vitest 5, Hono 5 y `@cloudflare/vite-plugin` 2 siguen aparte.
+
 ## 2026-12-26 — im-fran/chore/github-baseline (configuración de GitHub)
 **Qué se hizo y por qué.** Pedido de Fran: aplicar el baseline de GitHub. Solo merge commit, auto-merge y borrado de rama; descripción y topics; Dependabot, CodeQL, reporte privado y releases inmutables; rulesets en `dev`, `prod` y tags (ver `PROJECT.md`). Por PR: archivos de comunidad en `.github/`, `dependabot.yml` (sin los saltos mayores pendientes) y `concurrency` en el CI.
 **Qué se verificó.** Ajustes y rulesets releídos por la API; `format:check` en verde.
