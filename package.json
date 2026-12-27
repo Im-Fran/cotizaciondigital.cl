@@ -46,7 +46,7 @@
   },
   "devDependencies": {
     "@clack/prompts": "^1.9.0",
-    "@cloudflare/vite-plugin": "^1.70.2",
+    "@cloudflare/vite-plugin": "^1.72.4",
     "@cloudflare/vitest-plugin": "^1.13.2",
     "@tailwindcss/vite": "^4.3.5",
     "@types/luxon": "^3.7.6",
