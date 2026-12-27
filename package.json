@@ -62,7 +62,7 @@
     "tsx": "^4.23.16",
     "tw-animate-css": "^1.5.0",
     "typescript": "^7.1.2",
-    "vite": "^8.4.4",
+    "vite": "^8.4.5",
     "vitest": "^4.1.12",
     "wrangler": "^4.176.0"
   },
