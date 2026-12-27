@@ -1,0 +1,17 @@
+name: ✨ Proponer una mejora
+description: Sugiere una función o un cambio.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qué falta
+      description: El problema que tienes, antes que la solución.
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Qué te gustaría
+    validations:
+      required: true
