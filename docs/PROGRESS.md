@@ -1,5 +1,10 @@
 # Bitácora
 
+## 2026-12-28 — fsolism/beautiful-heisenberg-45hivh (traspaso)
+**Qué se hizo y por qué.** Fran informó que `0.0.2.dev` funciona y quiere seguir en otra sesión. Se reescribió `docs/HANDOFF.md` y se puso al día `PROJECT.md`.
+**Qué se verificó.** El workflow de `0.0.2.dev` terminó en éxito. El funcionamiento del correo y el PDF es informe de Fran; el agente no lo probó en dev.
+**Qué quedó pendiente.** Reenviar correo, E2E, revisión HIG, bitácora por cotización, fase 6 y producción.
+
 ## 2026-12-27 — fsolism/beautiful-heisenberg-45hivh (environments de GitHub y baseline)
 **Qué se hizo y por qué.** A pedido de Fran, el deploy de dev usa el environment `dev` de GitHub y lee ahí `CLOUDFLARE_API_TOKEN` y `EMAIL_ALLOWLIST`, para no tener secretos compartidos entre ambientes. Se corrió `/github-baseline`.
 **Qué se verificó.** Por API: rama por defecto, ajustes de merge, topics, rulesets de `dev`, `prod` y tags, labels, commits firmados, archivos de comunidad y reporte privado ya cumplen; no hubo nada que aplicar. No se pudieron revisar (el proxy o el token lo impiden): secretos, environments, permisos de Actions, alertas de Dependabot, secret scanning, releases inmutables y la configuración de CodeQL (sus checks sí corren).
